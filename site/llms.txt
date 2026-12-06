@@ -2,7 +2,7 @@
 
 > 100% local, zero-telemetry GitHub Actions CI/CD supply-chain security auditor, 40-char SHA auto-pinner, 2025–2026 IOC retro-scanner (CVE-2025-30066 `tj-actions/changed-files`, CVE-2025-30154 `reviewdog/action-setup`, GhostAction, Shai-Hulud), SARIF 2.1.0 exporter, and tamper-evident SOC 2 CC8.1 / SLSA v1.0 / EU CRA Art. 14 / ISO 27001 evidence kit.
 
-Publisher: Sébastien Borne — Entrepreneur Individuel (d/b/a Oriancy), SIREN 889 882 015, Saint-Symphorien-d'Ozon, 69360, France.
+Publisher: Sébastien Borne — Entrepreneur Individuel (d/b/a Oriancy · https://oriancy.com/), SIREN 889 882 015, Saint-Symphorien-d'Ozon, 69360, France.
 Contact: support@oriancy.com
 Website: https://runnerproof.oriancy.com/
 
@@ -17,6 +17,8 @@ Website: https://runnerproof.oriancy.com/
 - [RunnerProof Interactive 0-Upload Auditor](https://runnerproof.oriancy.com/): Paste or drop `.github/workflows/*.yml` files for instant 32-rule audit, blast-radius summary, and offline hardened YAML diff.
 - [GitHub Actions Security Scanner — 32-Rule Catalog (GHA001–GHA032)](https://runnerproof.oriancy.com/github-actions-security-scanner.html): Complete reference of all 32 deterministic rules with CWE and EU CRA / SOC 2 / SLSA / ISO 27001 mappings.
 - [GitHub Actions SHA Pinning & Supply-Chain IOC Checker](https://runnerproof.oriancy.com/github-actions-sha-pinning-checker.html): Dedicated guide and retro-scanner for CVE-2025-30066 (`tj-actions/changed-files`), CVE-2025-30154 (`reviewdog/action-setup`), GhostAction, Shai-Hulud, and 40-char SHA pinning.
+- [Free `pull_request_target` & Script Injection RCE Checker (0 Upload)](https://runnerproof.oriancy.com/pull-request-target-rce-checker.html): Pre-loaded browser scanner for `pull_request_target` PR head checkout RCE (`GHA011`), `workflow_run` artifact execution (`GHA012`), `${{ github.event.* }}` script injection (`GHA013`), and `$GITHUB_ENV`/`$GITHUB_PATH` poisoning (`GHA014–GHA015`).
+- [2026 EU CRA Art. 14 & SOC 2 CC8.1 CI/CD Supply-Chain Evidence Checklist](https://runnerproof.oriancy.com/eu-cra-cicd-compliance-2026.html): Embedded zero-upload browser scanner + complete 32-rule control matrix (`GHA001–GHA032`) mapped to EU CRA Art. 14 (active since September 11, 2026), SOC 2 CC8.1 / CC6.8, SLSA v1.0, and ISO 27001.
 - [CLI Documentation & Support](https://runnerproof.oriancy.com/support.html): Local CLI installation, `--fix --resolve-remote` auto-pinner, SARIF GitHub Code Scanning gate, and license management.
 - [Zero-Telemetry Privacy Policy](https://runnerproof.oriancy.com/privacy.html): Data controller details and zero-egress guarantee.
 

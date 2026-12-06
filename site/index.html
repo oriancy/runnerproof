@@ -49,7 +49,9 @@
         <nav class="top-nav" aria-label="Primary">
           <a href="#scanner">Scanner</a>
           <a href="/github-actions-security-scanner.html">32 Rules</a>
-          <a href="/github-actions-sha-pinning-checker.html">SHA Pinning &amp; IOCs</a>
+          <a href="/github-actions-sha-pinning-checker.html">SHA &amp; IOCs</a>
+          <a href="/pull-request-target-rce-checker.html">PR Target RCE</a>
+          <a href="/eu-cra-cicd-compliance-2026.html">EU CRA / SOC 2</a>
           <a href="#pricing">CLI &amp; Pro</a>
           <a href="/support.html">Support</a>
         </nav>
@@ -218,6 +220,44 @@
         </div>
       </div>
 
+      <h2>Specialized 0-Upload Checkers &amp; 2026 Compliance Guides</h2>
+      <div class="pricing-grid">
+        <div class="price-card">
+          <div>
+            <span class="kicker" style="margin-bottom:8px;">Pwn Request &amp; Injection</span>
+            <h3><code>pull_request_target</code> RCE Checker</h3>
+            <p class="finding-msg">
+              Pre-loaded browser audit for <code>pull_request_target</code> + PR head checkout (<code>GHA011</code>),
+              <code>workflow_run</code> artifact RCE (<code>GHA012</code>), <code>${{ github.event.* }}</code> script
+              injection (<code>GHA013</code>), and <code>$GITHUB_ENV</code> poisoning.
+            </p>
+          </div>
+          <a class="btn btn-secondary" href="/pull-request-target-rce-checker.html">Open PR Target RCE Checker</a>
+        </div>
+        <div class="price-card">
+          <div>
+            <span class="kicker" style="margin-bottom:8px;">EU CRA Art. 14 · SOC 2 · SLSA</span>
+            <h3>2026 EU CRA &amp; SOC 2 Evidence Checklist</h3>
+            <p class="finding-msg">
+              Exact 32-rule control matrix (<code>GHA001–GHA032</code>) mapped to EU CRA Art. 14 (active Sept 11,
+              2026), SOC 2 CC8.1 / CC6.8, SLSA v1.0, and ISO 27001—plus embedded browser scanner.
+            </p>
+          </div>
+          <a class="btn btn-secondary" href="/eu-cra-cicd-compliance-2026.html">Open EU CRA / SOC 2 Checklist</a>
+        </div>
+        <div class="price-card">
+          <div>
+            <span class="kicker" style="margin-bottom:8px;">CVE-2025-30066 · IOCs</span>
+            <h3>SHA Pinning &amp; Supply-Chain IOC Checker</h3>
+            <p class="finding-msg">
+              Detect mutable tags, <code>tj-actions/changed-files</code>, <code>reviewdog/action-setup</code>,
+              GhostAction, and Shai-Hulud IOCs with instant 40-char SHA pinning diffs.
+            </p>
+          </div>
+          <a class="btn btn-secondary" href="/github-actions-sha-pinning-checker.html">Open SHA &amp; IOC Checker</a>
+        </div>
+      </div>
+
       <h2>Honest Comparison: When to Use FOSS (zizmor / pinact) vs RunnerProof</h2>
       <div class="table-scroll">
         <table class="data-table">
@@ -262,12 +302,14 @@
     <footer class="site-footer">
       <div class="wrap footer-row">
         <div>
-          Sébastien Borne — EI (d/b/a Oriancy) · SIREN 889 882 015 · Saint-Symphorien-d'Ozon, 69360, France ·
+          Sébastien Borne — EI (d/b/a <a href="https://oriancy.com/">Oriancy</a>) · SIREN 889 882 015 · Saint-Symphorien-d'Ozon, 69360, France ·
           <a href="mailto:support@oriancy.com">support@oriancy.com</a>
         </div>
         <div class="footer-links">
           <a href="/github-actions-security-scanner.html">32 Rules</a>
           <a href="/github-actions-sha-pinning-checker.html">SHA Pinning</a>
+          <a href="/pull-request-target-rce-checker.html">PR Target RCE</a>
+          <a href="/eu-cra-cicd-compliance-2026.html">EU CRA / SOC 2</a>
           <a href="/privacy.html">Privacy</a>
           <a href="/support.html">Support</a>
           <a href="/llms.txt">llms.txt</a>

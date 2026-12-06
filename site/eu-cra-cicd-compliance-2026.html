@@ -1,0 +1,583 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>2026 EU CRA Art. 14 &amp; SOC 2 CC8.1 CI/CD Supply-Chain Evidence Checklist | RunnerProof</title>
+    <meta
+      name="description"
+      content="Free 0-upload GitHub Actions compliance scanner and complete GHA001–GHA032 control matrix mapping every CI/CD rule to EU CRA Article 14 (active since September 11, 2026), SOC 2 CC8.1 / CC6.8, SLSA v1.0, and ISO 27001."
+    />
+    <link rel="canonical" href="https://runnerproof.oriancy.com/eu-cra-cicd-compliance-2026.html" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://runnerproof.oriancy.com/eu-cra-cicd-compliance-2026.html" />
+    <meta
+      property="og:title"
+      content="2026 EU CRA Art. 14 &amp; SOC 2 CC8.1 CI/CD Supply-Chain Evidence Checklist"
+    />
+    <meta
+      property="og:description"
+      content="Interactive 0-upload GitHub Actions scanner + exact 32-rule mapping (GHA001–GHA032) to EU CRA Art. 14, SOC 2 CC8.1, SLSA v1.0, and tamper-evident MANIFEST.sha256 audit packs."
+    />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="stylesheet" href="/styles.css" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "RunnerProof EU CRA Art. 14 & SOC 2 CC8.1 CI/CD Compliance Auditor",
+        "url": "https://runnerproof.oriancy.com/eu-cra-cicd-compliance-2026.html",
+        "applicationCategory": "SecurityApplication",
+        "operatingSystem": "Any (Browser / Node.js 20+ CLI)",
+        "description": "Zero-upload GitHub Actions compliance scanner and complete 32-rule control matrix (GHA001-GHA032) mapped to EU CRA Article 14 (in force since September 11, 2026), SOC 2 CC8.1 / CC6.8, SLSA v1.0, and ISO 27001.",
+        "offers": [
+          { "@type": "Offer", "name": "Free Browser Compliance Scanner", "price": "0", "priceCurrency": "USD" },
+          { "@type": "Offer", "name": "RunnerProof Pro — Solo CI/CD Auditor & CLI", "price": "49", "priceCurrency": "USD" },
+          { "@type": "Offer", "name": "RunnerProof Team — Org CI/CD Auditor & CRA/SOC 2 Pack", "price": "99", "priceCurrency": "USD" }
+        ],
+        "publisher": {
+          "@type": "Organization",
+          "name": "Oriancy (Sébastien Borne — EI)",
+          "url": "https://oriancy.com/"
+        }
+      }
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What does EU CRA Article 14 require for CI/CD pipelines since September 11, 2026?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "EU Cyber Resilience Act Article 14 reporting obligations entered into force on September 11, 2026. Manufacturers of products with digital elements must submit an early warning within 24 hours and a full notification within 72 hours to CSIRT/ENISA for actively exploited vulnerabilities or severe supply-chain incidents affecting their software. Deterministic CI/CD IOC scanning (GHA007-GHA010), 40-char SHA pinning (GHA001, GHA003), and SLSA provenance (GHA031) provide auditable proof of preventive controls and rapid triage."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Which GitHub Actions controls satisfy SOC 2 CC8.1 change-management audits?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "SOC 2 CC8.1 auditors verify that changes to build and deployment pipelines are authorized, immutable, and tamper-resistant. Key automated checks include 40-char SHA pinning for actions and reusable workflows (GHA001-GHA005), blocking pull_request_target RCE and script injection (GHA011-GHA015), least-privilege GITHUB_TOKEN scopes (GHA017-GHA019), protected deployment environments (GHA030), SLSA provenance (GHA031), and concurrency guards (GHA032)."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I produce tamper-evident CI/CD audit evidence without giving a SaaS vendor GitHub App OAuth?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Run RunnerProof locally in your browser or via runnerproof-cli (--format pack --out ./auditor-evidence). It audits private .github/workflows/*.yml files offline and outputs a Markdown Auditor Dossier, anti-injection CSV findings register, SARIF 2.1.0 report, and a cryptographic MANIFEST.sha256 seal with 0 bytes uploaded to any third-party server."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does the RunnerProof Team Pack ($99 one-time) cover multi-repo organizations?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. The $99 one-time Team Pack includes 15 machine activations across workstations and CI runners, multi-repo --repos-dir scanning, an EU CRA Art. 14 / SOC 2 CC8.1 crosswalk, 15 pre-written Enterprise RFP security answers, GitHub Org SHA-pinning policy checklists, Renovate/Dependabot 7-day anti-worm cooldown configs, and a ready-to-drop SARIF PR gate workflow."
+            }
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body data-default-example="supplyChainIoc">
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="/">
+          <img src="/favicon.svg" alt="RunnerProof logo" width="28" height="28" />
+          <span>RunnerProof</span>
+        </a>
+        <nav class="top-nav" aria-label="Primary">
+          <a href="/">Scanner</a>
+          <a href="/github-actions-security-scanner.html">32 Rules</a>
+          <a href="/github-actions-sha-pinning-checker.html">SHA &amp; IOCs</a>
+          <a href="/pull-request-target-rce-checker.html">PR Target RCE</a>
+          <a href="/eu-cra-cicd-compliance-2026.html">EU CRA / SOC 2</a>
+          <a href="/support.html">Support</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <span class="kicker">EU CRA Art. 14 (In Force Sept 11, 2026) · SOC 2 CC8.1 / CC6.8 · SLSA v1.0</span>
+      <h1>2026 EU CRA Art. 14 &amp; SOC 2 CC8.1 CI/CD Supply-Chain Evidence Checklist</h1>
+      <p class="lead">
+        Audit private GitHub Actions pipelines against <strong>EU Cyber Resilience Act Article 14</strong> (mandatory
+        24h/72h ENISA reporting in force since <strong>September 11, 2026</strong>), <strong>SOC 2 CC8.1 / CC6.8</strong>,
+        <strong>SLSA v1.0</strong>, and <strong>ISO 27001</strong>—directly in your browser with
+        <strong>0 bytes uploaded</strong> and cryptographic SHA-256 report seals.
+      </p>
+
+      <div class="trust-bar" aria-label="Compliance and privacy guarantees">
+        <span class="trust-pill">13 EU CRA Art. 14 rules</span>
+        <span class="trust-pill">22 SOC 2 CC8.1 rules</span>
+        <span class="trust-pill">15 SLSA v1.0 rules</span>
+        <span class="trust-pill">0 bytes uploaded · MANIFEST.sha256 ready</span>
+      </div>
+
+      <section id="scanner" class="scanner-shell" aria-label="Interactive EU CRA and SOC 2 CI/CD compliance scanner">
+        <div class="example-row">
+          <button type="button" class="btn btn-secondary btn-sm" data-example="supplyChainIoc">
+            Load Release Workflow (EU CRA IOCs + Missing SLSA &amp; Env Gate)
+          </button>
+          <button type="button" class="btn btn-secondary btn-sm" data-example="pwnRequest">
+            Load PR Workflow (Pwn Request + write-all + Self-Hosted)
+          </button>
+          <button type="button" class="btn btn-secondary btn-sm" data-example="hardenedClean">
+            Load Audit-Ready Hardened Workflow (0 findings · Grade A)
+          </button>
+        </div>
+
+        <div id="drop-zone" class="drop-zone">
+          <div>
+            <strong>Drop one or more <code>.github/workflows/*.yml</code> files</strong> or paste YAML below to generate
+            EU CRA Art. 14 / SOC 2 CC8.1 control findings locally.
+          </div>
+          <label class="btn btn-secondary btn-sm" for="workflow-file-input">
+            Choose YAML file(s)
+            <input id="workflow-file-input" type="file" accept=".yml,.yaml" multiple hidden />
+          </label>
+        </div>
+
+        <div style="margin-bottom:8px;">
+          <label for="filename-input" class="finding-meta" style="display:block;margin-bottom:4px;">Workflow path</label>
+          <input
+            id="filename-input"
+            class="pro-input"
+            type="text"
+            value=".github/workflows/release-supply-chain.yml"
+            style="width:100%;max-width:420px;"
+          />
+        </div>
+
+        <label for="yaml-input" class="finding-meta" style="display:block;margin-bottom:4px;">Workflow YAML</label>
+        <textarea id="yaml-input" class="yaml-input" spellcheck="false" aria-label="GitHub Actions workflow YAML"></textarea>
+
+        <div class="scanner-actions">
+          <div style="display:flex;flex-wrap:wrap;gap:8px;">
+            <button id="run-scan-btn" type="button" class="btn btn-primary">Run EU CRA / SOC 2 Audit (Local)</button>
+            <button id="download-json-btn" type="button" class="btn btn-secondary">Download SHA-256 JSON Summary</button>
+            <button id="copy-diff-btn" type="button" class="btn btn-secondary">Copy Hardened YAML Diff</button>
+          </div>
+          <span class="finding-meta">0 network requests · 0 GitHub App OAuth</span>
+        </div>
+
+        <div id="scan-results" aria-live="polite" style="margin-top:16px;"></div>
+
+        <h3 style="margin-top:22px;">Offline Hardened YAML Patch (Unified Diff)</h3>
+        <p id="diff-meta" class="finding-meta" style="margin:0 0 8px;"></p>
+        <pre id="yaml-diff-output" class="diff-block"></pre>
+      </section>
+
+      <h2>5-Point CI/CD Audit Evidence Checklist (EU CRA Art. 14 &amp; SOC 2 CC8.1)</h2>
+      <div class="card">
+        <ol style="margin:0;padding-left:20px;">
+          <li style="margin-bottom:8px;">
+            <strong>2025–2026 Active Supply-Chain IOC Clearance (<code>GHA007–GHA010</code>):</strong>
+            Prove zero exposure to <code>tj-actions/changed-files</code> (CVE-2025-30066, CISA KEV),
+            <code>reviewdog/action-setup</code> (CVE-2025-30154), GhostAction secret dumps, and Shai-Hulud persistent
+            runners—critical for the EU CRA Art. 14 24h early-warning / 72h notification SLA.
+          </li>
+          <li style="margin-bottom:8px;">
+            <strong>Immutable 40-Char Commit SHA Pinning (<code>GHA001–GHA005</code>):</strong>
+            Pin every third-party action, reusable workflow, and container image to full 40-char Git SHAs or
+            <code>@sha256:</code> digests with inline version comments so Renovate/Dependabot updates stay auditable.
+          </li>
+          <li style="margin-bottom:8px;">
+            <strong>Untrusted Input &amp; Runner Isolation (<code>GHA011–GHA016</code>, <code>GHA027</code>):</strong>
+            Eliminate <code>pull_request_target</code> PR head checkouts, <code>${{ github.event.* }}</code> shell
+            injection, <code>$GITHUB_ENV</code> / <code>$GITHUB_PATH</code> poisoning, and self-hosted PR execution.
+          </li>
+          <li style="margin-bottom:8px;">
+            <strong>Least-Privilege Tokens, Protected Environments &amp; SLSA Provenance (<code>GHA017–GHA024</code>, <code>GHA030–GHA032</code>):</strong>
+            Enforce read-only default <code>permissions:</code>, <code>persist-credentials: false</code>, OIDC over
+            static cloud keys, GitHub <code>environment:</code> approval gates on releases, and
+            <code>actions/attest-build-provenance</code>.
+          </li>
+          <li style="margin-bottom:0;">
+            <strong>Tamper-Evident Evidence Bundle (<code>MANIFEST.sha256</code> + SARIF 2.1.0):</strong>
+            Archive deterministic Markdown dossiers, anti-injection CSV registers, and SARIF 2.1.0 PR gate snapshots
+            sealed with SHA-256 hashes for external SOC 2 auditors and Enterprise RFPs.
+          </li>
+        </ol>
+      </div>
+
+      <h2>Exact Rule-to-Framework Matrix (GHA001–GHA032)</h2>
+      <p>
+        Every mapping below mirrors RunnerProof's deterministic rule catalog (<code>GHA001–GHA032</code>) verbatim across
+        <strong>EU CRA Art. 14</strong>, <strong>SOC 2 (CC8.1 / CC6.8)</strong>, <strong>SLSA v1.0</strong>, and
+        <strong>ISO 27001</strong>.
+      </p>
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Rule</th>
+              <th>Sev.</th>
+              <th>Control / Risk Checked</th>
+              <th>EU CRA Art. 14</th>
+              <th>SOC 2</th>
+              <th>SLSA v1.0</th>
+              <th>ISO 27001</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>GHA001</code></td>
+              <td><span class="badge badge-error">error</span></td>
+              <td>Third-party action not pinned to a full 40-char commit SHA (<code>CWE-829</code>)</td>
+              <td><span class="badge badge-pass">Art. 14</span></td>
+              <td>CC8.1</td>
+              <td><span class="badge badge-info">SLSA v1.0</span></td>
+              <td>A.8.25</td>
+            </tr>
+            <tr>
+              <td><code>GHA002</code></td>
+              <td><span class="badge badge-error">error</span></td>
+              <td>Action pinned to a truncated commit SHA (&lt; 40 hex chars) (<code>CWE-829</code>)</td>
+              <td>—</td>
+              <td>CC8.1</td>
+              <td><span class="badge badge-info">SLSA v1.0</span></td>
+              <td>A.8.25</td>
+            </tr>
+            <tr>
+              <td><code>GHA003</code></td>
+              <td><span class="badge badge-error">error</span></td>
+              <td>Reusable workflow not pinned to a full 40-char commit SHA (<code>CWE-829</code>)</td>
+              <td><span class="badge badge-pass">Art. 14</span></td>
+              <td>CC8.1</td>
+              <td><span class="badge badge-info">SLSA v1.0</span></td>
+              <td>A.8.32</td>
+            </tr>
+            <tr>
+              <td><code>GHA004</code></td>
+              <td><span class="badge badge-error">error</span></td>
+              <td>Docker action or job container uses mutable image tag (<code>CWE-829</code>)</td>
+              <td>—</td>
+              <td>CC8.1</td>
+              <td><span class="badge badge-info">SLSA v1.0</span></td>
+              <td>A.8.25</td>
+            </tr>
+            <tr>
+              <td><code>GHA005</code></td>
+              <td><span class="badge badge-warning">warning</span></td>
+              <td>Pinned commit SHA missing human-readable version tag comment (<code>CWE-829</code>)</td>
+              <td>—</td>
+              <td>CC8.1</td>
+              <td>—</td>
+              <td>A.8.32</td>
+            </tr>
+            <tr>
+              <td><code>GHA006</code></td>
+              <td><span class="badge badge-warning">warning</span></td>
+              <td>Unverified third-party action runs in job with write permissions or secrets (<code>CWE-829</code>)</td>
+              <td><span class="badge badge-pass">Art. 14</span></td>
+              <td>CC6.8</td>
+              <td><span class="badge badge-info">SLSA v1.0</span></td>
+              <td>—</td>
+            </tr>
+            <tr>
+              <td><code>GHA007</code></td>
+              <td><span class="badge badge-error">error</span></td>
+              <td>Known compromised <code>tj-actions/changed-files</code> IOC (CVE-2025-30066) (<code>CWE-506</code>)</td>
+              <td><span class="badge badge-pass">Art. 14</span></td>
+              <td>CC6.8, CC8.1</td>
+              <td>—</td>
+              <td>A.8.25</td>
+            </tr>
+            <tr>
+              <td><code>GHA008</code></td>
+              <td><span class="badge badge-error">error</span></td>
+              <td>Known compromised <code>reviewdog/action-setup</code> IOC (CVE-2025-30154) (<code>CWE-506</code>)</td>
+              <td><span class="badge badge-pass">Art. 14</span></td>
+              <td>CC6.8, CC8.1</td>
+              <td>—</td>
+              <td>A.8.25</td>
+            </tr>
+            <tr>
+              <td><code>GHA009</code></td>
+              <td><span class="badge badge-error">error</span></td>
+              <td>GhostAction / CI secret exfiltration pattern detected (<code>CWE-506</code>)</td>
+              <td><span class="badge badge-pass">Art. 14</span></td>
+              <td>CC6.8</td>
+              <td>—</td>
+              <td>A.8.25</td>
+            </tr>
+            <tr>
+              <td><code>GHA010</code></td>
+              <td><span class="badge badge-error">error</span></td>
+              <td>Shai-Hulud / malicious persistent runner or webhook C2 IOC (<code>CWE-506</code>)</td>
+              <td><span class="badge badge-pass">Art. 14</span></td>
+              <td>CC6.8</td>
+              <td>—</td>
+              <td>A.8.25</td>
+            </tr>
+            <tr>
+              <td><code>GHA011</code></td>
+              <td><span class="badge badge-error">error</span></td>
+              <td><code>pull_request_target</code> combined with untrusted PR head checkout (<code>CWE-94</code>)</td>
+              <td><span class="badge badge-pass">Art. 14</span></td>
+              <td>CC8.1</td>
+              <td><span class="badge badge-info">SLSA v1.0</span></td>
+              <td>A.8.25</td>
+            </tr>
+            <tr>
+              <td><code>GHA012</code></td>
+              <td><span class="badge badge-error">error</span></td>
+              <td>Privileged <code>workflow_run</code> downloads or executes untrusted artifacts (<code>CWE-94</code>)</td>
+              <td>—</td>
+              <td>CC8.1</td>
+              <td><span class="badge badge-info">SLSA v1.0</span></td>
+              <td>A.8.25</td>
+            </tr>
+            <tr>
+              <td><code>GHA013</code></td>
+              <td><span class="badge badge-error">error</span></td>
+              <td>Script injection via untrusted GitHub context expression in <code>run:</code> (<code>CWE-78</code>)</td>
+              <td><span class="badge badge-pass">Art. 14</span></td>
+              <td>CC8.1</td>
+              <td>—</td>
+              <td>A.8.25</td>
+            </tr>
+            <tr>
+              <td><code>GHA014</code></td>
+              <td><span class="badge badge-error">error</span></td>
+              <td>Unvalidated write to <code>$GITHUB_ENV</code> (environment variable poisoning) (<code>CWE-74</code>)</td>
+              <td>—</td>
+              <td>CC8.1</td>
+              <td>—</td>
+              <td>A.8.25</td>
+            </tr>
+            <tr>
+              <td><code>GHA015</code></td>
+              <td><span class="badge badge-error">error</span></td>
+              <td>Unvalidated write to <code>$GITHUB_PATH</code> (PATH hijacking) (<code>CWE-426</code>)</td>
+              <td>—</td>
+              <td>CC8.1</td>
+              <td>—</td>
+              <td>A.8.25</td>
+            </tr>
+            <tr>
+              <td><code>GHA016</code></td>
+              <td><span class="badge badge-warning">warning</span></td>
+              <td>GitHub Actions cache poisoning risk on privileged or untrusted trigger (<code>CWE-494</code>)</td>
+              <td>—</td>
+              <td>CC8.1</td>
+              <td><span class="badge badge-info">SLSA v1.0</span></td>
+              <td>A.8.25</td>
+            </tr>
+            <tr>
+              <td><code>GHA017</code></td>
+              <td><span class="badge badge-error">error</span></td>
+              <td>Missing explicit <code>permissions:</code> block (default token blast radius) (<code>CWE-250</code>)</td>
+              <td>—</td>
+              <td>CC6.8, CC8.1</td>
+              <td><span class="badge badge-info">SLSA v1.0</span></td>
+              <td>A.8.25</td>
+            </tr>
+            <tr>
+              <td><code>GHA018</code></td>
+              <td><span class="badge badge-error">error</span></td>
+              <td>Overly broad <code>permissions: write-all</code> granted to workflow or job (<code>CWE-250</code>)</td>
+              <td>—</td>
+              <td>CC6.8, CC8.1</td>
+              <td><span class="badge badge-info">SLSA v1.0</span></td>
+              <td>A.8.25</td>
+            </tr>
+            <tr>
+              <td><code>GHA019</code></td>
+              <td><span class="badge badge-error">error</span></td>
+              <td>High-risk write permission granted on untrusted pull request trigger (<code>CWE-269</code>)</td>
+              <td>—</td>
+              <td>CC6.8, CC8.1</td>
+              <td>—</td>
+              <td>A.8.25</td>
+            </tr>
+            <tr>
+              <td><code>GHA020</code></td>
+              <td><span class="badge badge-warning">warning</span></td>
+              <td><code>actions/checkout</code> does not set <code>persist-credentials: false</code> (<code>CWE-522</code>)</td>
+              <td>—</td>
+              <td>CC6.8</td>
+              <td><span class="badge badge-info">SLSA v1.0</span></td>
+              <td>A.8.25</td>
+            </tr>
+            <tr>
+              <td><code>GHA021</code></td>
+              <td><span class="badge badge-error">error</span></td>
+              <td><code>secrets: inherit</code> passed to reusable workflow (<code>CWE-200</code>)</td>
+              <td>—</td>
+              <td>CC6.8</td>
+              <td>—</td>
+              <td>A.8.25, A.8.32</td>
+            </tr>
+            <tr>
+              <td><code>GHA022</code></td>
+              <td><span class="badge badge-warning">warning</span></td>
+              <td><code>id-token: write</code> granted globally at workflow top-level (<code>CWE-269</code>)</td>
+              <td>—</td>
+              <td>CC6.8</td>
+              <td><span class="badge badge-info">SLSA v1.0</span></td>
+              <td>A.8.25</td>
+            </tr>
+            <tr>
+              <td><code>GHA023</code></td>
+              <td><span class="badge badge-warning">warning</span></td>
+              <td>Static long-lived cloud credentials used instead of OIDC (<code>CWE-798</code>)</td>
+              <td>—</td>
+              <td>CC6.8</td>
+              <td>—</td>
+              <td>A.8.25</td>
+            </tr>
+            <tr>
+              <td><code>GHA024</code></td>
+              <td><span class="badge badge-error">error</span></td>
+              <td>Secret interpolated directly in shell <code>run:</code> command or logged output (<code>CWE-532</code>)</td>
+              <td><span class="badge badge-pass">Art. 14</span></td>
+              <td>CC6.8</td>
+              <td>—</td>
+              <td>A.8.25</td>
+            </tr>
+            <tr>
+              <td><code>GHA025</code></td>
+              <td><span class="badge badge-error">error</span></td>
+              <td>Unverified remote script piped directly to shell (<code>curl/wget | sh</code>) (<code>CWE-829</code>)</td>
+              <td><span class="badge badge-pass">Art. 14</span></td>
+              <td>—</td>
+              <td><span class="badge badge-info">SLSA v1.0</span></td>
+              <td>A.8.25</td>
+            </tr>
+            <tr>
+              <td><code>GHA026</code></td>
+              <td><span class="badge badge-warning">warning</span></td>
+              <td>Unpinned package manager execution in CI step (<code>CWE-829</code>)</td>
+              <td><span class="badge badge-pass">Art. 14</span></td>
+              <td>CC8.1</td>
+              <td><span class="badge badge-info">SLSA v1.0</span></td>
+              <td>—</td>
+            </tr>
+            <tr>
+              <td><code>GHA027</code></td>
+              <td><span class="badge badge-error">error</span></td>
+              <td>Self-hosted runner exposed to untrusted pull request trigger (<code>CWE-250</code>)</td>
+              <td>—</td>
+              <td>CC6.8, CC8.1</td>
+              <td>—</td>
+              <td>A.8.25</td>
+            </tr>
+            <tr>
+              <td><code>GHA028</code></td>
+              <td><span class="badge badge-warning">warning</span></td>
+              <td>Job missing explicit <code>timeout-minutes</code> limit (<code>CWE-400</code>)</td>
+              <td>—</td>
+              <td>CC8.1</td>
+              <td>—</td>
+              <td>A.8.32</td>
+            </tr>
+            <tr>
+              <td><code>GHA029</code></td>
+              <td><span class="badge badge-warning">warning</span></td>
+              <td>Overly broad or sensitive artifact upload path / excessive retention (<code>CWE-200</code>)</td>
+              <td>—</td>
+              <td>CC6.8</td>
+              <td>—</td>
+              <td>A.8.25</td>
+            </tr>
+            <tr>
+              <td><code>GHA030</code></td>
+              <td><span class="badge badge-warning">warning</span></td>
+              <td>Deployment or release job missing GitHub <code>environment:</code> protection gate (<code>CWE-269</code>)</td>
+              <td>—</td>
+              <td>CC8.1</td>
+              <td>—</td>
+              <td>A.8.32</td>
+            </tr>
+            <tr>
+              <td><code>GHA031</code></td>
+              <td><span class="badge badge-warning">warning</span></td>
+              <td>Release/publish workflow missing SLSA build provenance attestation (<code>CWE-345</code>)</td>
+              <td><span class="badge badge-pass">Art. 14</span></td>
+              <td>CC8.1</td>
+              <td><span class="badge badge-info">SLSA v1.0</span></td>
+              <td>—</td>
+            </tr>
+            <tr>
+              <td><code>GHA032</code></td>
+              <td><span class="badge badge-info">info</span></td>
+              <td>Workflow missing <code>concurrency:</code> group guard (<code>CWE-693</code>)</td>
+              <td>—</td>
+              <td>CC8.1</td>
+              <td>—</td>
+              <td>A.8.32</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Generate Auditor-Ready EU CRA &amp; SOC 2 Packs Locally (No Subscription)</h2>
+      <p>
+        Need to hand an auditor or enterprise customer a complete, cryptographic evidence binder across every private
+        repository—without installing a third-party GitHub App? Export SARIF 2.1.0, Markdown dossiers, anti-injection
+        CSV registers, and <code>MANIFEST.sha256</code> seals in one local CLI run:
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://buy.polar.sh/polar_cl_0hOgebsvGIL4pPcvVWDS0m5LC7EIFxrVRcalc416Y0j">
+          Buy Team &amp; CRA/SOC 2 Evidence Pack ($99 One-Time · 15 Seats)
+        </a>
+        <a class="btn btn-secondary" href="https://buy.polar.sh/polar_cl_R1Dv8vy1a8cYwpaF0p3oyocRHiqEk0jpfm6Cu1Jpv4n">
+          Buy Solo CLI License ($49 One-Time · 3 Seats)
+        </a>
+      </div>
+
+      <h2>Frequently Asked Questions</h2>
+      <div class="card">
+        <h3>What does EU CRA Article 14 require for CI/CD pipelines since September 11, 2026?</h3>
+        <p>
+          EU Cyber Resilience Act Article 14 entered into force on September 11, 2026, requiring manufacturers of
+          products with digital elements to issue a 24-hour early warning and 72-hour notification to CSIRT/ENISA for
+          actively exploited vulnerabilities or severe supply-chain compromises. Continuous CI/CD IOC auditing
+          (<code>GHA007–GHA010</code>), immutable 40-char SHA pinning, and SLSA build provenance provide verifiable
+          evidence of preventive controls and rapid triage.
+        </p>
+        <h3>Which GitHub Actions rules map to SOC 2 CC8.1 change management?</h3>
+        <p>
+          22 of RunnerProof's 32 rules map directly to SOC 2 CC8.1, covering immutable action/workflow/container
+          pinning (<code>GHA001–GHA005</code>), supply-chain IOC screening (<code>GHA007–GHA008</code>), PR injection
+          and runner tampering (<code>GHA011–GHA016</code>), least-privilege token controls (<code>GHA017–GHA019</code>),
+          self-hosted PR isolation (<code>GHA027</code>), deployment environment gates (<code>GHA030</code>), SLSA
+          provenance (<code>GHA031</code>), and concurrency guards (<code>GHA032</code>).
+        </p>
+        <h3>How do I seal CI/CD audit evidence without uploading private workflows?</h3>
+        <p style="margin-bottom:0;">
+          Run <code>runnerproof-cli . --format pack --out ./auditor-evidence</code> (or unlock Pro exports locally in
+          your browser) to produce a Markdown dossier, CSV findings register, SARIF 2.1.0 report, and
+          <code>MANIFEST.sha256</code> file with zero outbound workflow egress.
+        </p>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap footer-row">
+        <div>
+          Sébastien Borne — EI (d/b/a <a href="https://oriancy.com/">Oriancy</a>) · SIREN 889 882 015 · Saint-Symphorien-d'Ozon, 69360, France ·
+          <a href="mailto:support@oriancy.com">support@oriancy.com</a>
+        </div>
+        <div class="footer-links">
+          <a href="/">Scanner</a>
+          <a href="/github-actions-security-scanner.html">32 Rules</a>
+          <a href="/github-actions-sha-pinning-checker.html">SHA Pinning</a>
+          <a href="/pull-request-target-rce-checker.html">PR Target RCE</a>
+          <a href="/privacy.html">Privacy</a>
+          <a href="/support.html">Support</a>
+          <a href="/llms.txt">llms.txt</a>
+        </div>
+      </div>
+    </footer>
+
+    <script src="/runnerproof-bundle.js"></script>
+    <script src="/scanner-ui.js"></script>
+  </body>
+</html>
