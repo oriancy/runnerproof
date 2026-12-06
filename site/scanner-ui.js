@@ -1,0 +1,281 @@
+(function () {
+  "use strict";
+
+  const rp = window.RunnerProofScanner;
+  if (!rp) return;
+
+  const yamlEl = document.getElementById("yaml-input");
+  const filenameEl = document.getElementById("filename-input");
+  const fileInputEl = document.getElementById("workflow-file-input");
+  const dropZoneEl = document.getElementById("drop-zone");
+  const runBtn = document.getElementById("run-scan-btn");
+  const resultsEl = document.getElementById("scan-results");
+  const diffEl = document.getElementById("yaml-diff-output");
+  const diffMetaEl = document.getElementById("diff-meta");
+  const downloadJsonBtn = document.getElementById("download-json-btn");
+  const copyDiffBtn = document.getElementById("copy-diff-btn");
+
+  const licenseInputEl = document.getElementById("polar-license-input");
+  const licenseBtn = document.getElementById("validate-license-btn");
+  const licenseStatusEl = document.getElementById("license-status");
+  const proExportRowEl = document.getElementById("pro-export-row");
+  const exportSarifBtn = document.getElementById("export-sarif-btn");
+  const exportMdBtn = document.getElementById("export-md-btn");
+  const exportCsvBtn = document.getElementById("export-csv-btn");
+  const exportManifestBtn = document.getElementById("export-manifest-btn");
+
+  if (!yamlEl || !resultsEl) return;
+
+  let lastAudit = null;
+  let lastPatch = null;
+  let proUnlocked = false;
+  let uploadedBatch = [];
+
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function downloadBlob(filename, content, mime) {
+    const blob = new Blob([content], { type: mime });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+
+  async function runAudit() {
+    const fileLabel = (filenameEl && filenameEl.value.trim()) || ".github/workflows/ci.yml";
+    const inputs =
+      uploadedBatch.length > 0
+        ? uploadedBatch
+        : [{ file: fileLabel, content: yamlEl.value }];
+
+    lastAudit = await rp.auditWorkflowsSealed(inputs);
+    lastPatch = rp.generateHardenedPatch(inputs[0].content, inputs[0].file);
+    renderResults(lastAudit, lastPatch);
+  }
+
+  function renderResults(audit, patch) {
+    const gradeClass = "grade-" + audit.totals.grade.toLowerCase();
+    const firstWf = audit.files[0];
+
+    let html = "";
+    html += `<div class="summary-grid">`;
+    html += `<div class="metric-box"><div class="metric-label">Security Score</div><div class="metric-val ${gradeClass}">${audit.totals.averageScore}/100 (${audit.totals.grade})</div></div>`;
+    html += `<div class="metric-box"><div class="metric-label">Critical / Errors</div><div class="metric-val">${audit.totals.error}</div></div>`;
+    html += `<div class="metric-box"><div class="metric-label">Warnings / Info</div><div class="metric-val">${audit.totals.warning} / ${audit.totals.info}</div></div>`;
+    html += `<div class="metric-box"><div class="metric-label">Workflows Scanned</div><div class="metric-val">${audit.totals.files}</div></div>`;
+    html += `</div>`;
+
+    if (firstWf && firstWf.parseError) {
+      html += `<div class="finding-card sev-error"><strong>YAML Parse Error:</strong> ${escapeHtml(firstWf.parseError)}</div>`;
+    }
+
+    if (firstWf && !firstWf.parseError) {
+      const br = firstWf.blastRadius;
+      html += `<div class="blast-grid">`;
+      html += `<div class="blast-item"><strong>Triggers:</strong> ${escapeHtml(br.triggers.join(", ") || "none")}</div>`;
+      html += `<div class="blast-item"><strong>Top Permissions:</strong> ${escapeHtml(br.topLevelPermissions)}</div>`;
+      html += `<div class="blast-item"><strong>Unpinned Actions:</strong> ${br.unpinnedActions.length}</div>`;
+      html += `<div class="blast-item"><strong>Supply-Chain IOCs:</strong> ${br.compromisedIocs.length > 0 ? escapeHtml(br.compromisedIocs.join(", ")) : "0 detected"}</div>`;
+      html += `<div class="blast-item"><strong>Secrets Referenced:</strong> ${escapeHtml(br.referencedSecrets.join(", ") || "none")}</div>`;
+      html += `<div class="blast-item"><strong>SHA-256 Report Seal:</strong> <code>${escapeHtml((audit.sha256 || "").slice(0, 16))}…</code></div>`;
+      html += `</div>`;
+    }
+
+    if (audit.findings.length === 0 && (!firstWf || !firstWf.parseError)) {
+      html += `<div class="finding-card" style="border-left-color: var(--green);">`;
+      html += `<div class="finding-head"><span class="badge badge-pass">PASS · 0 FINDINGS</span><strong>Hardened workflow verified across all 32 rules (GHA001–GHA032)</strong></div>`;
+      html += `<p class="finding-msg">Zero unpinned actions, zero 2025–2026 supply-chain IOCs, least-privilege permissions, and hardened checkout verified locally in-browser.</p>`;
+      html += `</div>`;
+    } else {
+      html += `<div class="finding-list">`;
+      for (const f of audit.findings) {
+        const badgeCls = f.severity === "error" ? "badge-error" : f.severity === "warning" ? "badge-warning" : "badge-info";
+        html += `<div class="finding-card sev-${f.severity}">`;
+        html += `<div class="finding-head">`;
+        html += `<span class="badge ${badgeCls}">${escapeHtml(f.severity)}</span>`;
+        html += `<code>${escapeHtml(f.ruleId)}</code>`;
+        html += `<strong>${escapeHtml(f.title)}</strong>`;
+        html += `<span class="finding-meta">${escapeHtml(f.file)}:${f.line} · ${escapeHtml(f.cwe)}</span>`;
+        html += `</div>`;
+        html += `<p class="finding-msg">${escapeHtml(f.message)}</p>`;
+        html += `<p class="finding-fix"><strong>Fix:</strong> ${escapeHtml(f.remediation)} <strong>Controls:</strong> ${escapeHtml(f.compliance.join(", "))}</p>`;
+        html += `</div>`;
+      }
+      html += `</div>`;
+    }
+
+    resultsEl.innerHTML = html;
+
+    if (diffEl) {
+      if (patch && patch.changed && patch.unifiedDiff) {
+        diffEl.textContent = patch.unifiedDiff;
+        if (diffMetaEl) {
+          const unresolvedNote =
+            patch.unresolvedActions.length > 0
+              ? ` · ${patch.unresolvedActions.length} custom/third-party action(s) require local CLI (--fix --resolve-remote): ${patch.unresolvedActions.join(", ")}`
+              : "";
+          diffMetaEl.textContent = `${patch.changes.length} deterministic hardening edit(s) generated offline (curated official SHA snapshot ${rp.KNOWN_ACTIONS_SNAPSHOT_DATE})${unresolvedNote}`;
+        }
+      } else {
+        diffEl.textContent = "# No automated YAML diff needed for this workflow.";
+        if (diffMetaEl) {
+          diffMetaEl.textContent = "Workflow already passes automated SHA-pinning and permissions hardening.";
+        }
+      }
+    }
+  }
+
+  function loadExample(key) {
+    const ex = rp.WORKFLOW_EXAMPLES[key];
+    if (!ex) return;
+    uploadedBatch = [];
+    yamlEl.value = ex.content;
+    if (filenameEl) filenameEl.value = ex.file;
+    runAudit();
+  }
+
+  document.querySelectorAll("[data-example]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      loadExample(btn.getAttribute("data-example"));
+    });
+  });
+
+  if (runBtn) {
+    runBtn.addEventListener("click", () => {
+      uploadedBatch = [];
+      runAudit();
+    });
+  }
+
+  async function handleFiles(fileList) {
+    const items = [];
+    for (const file of Array.from(fileList)) {
+      if (!/\.ya?ml$/i.test(file.name)) continue;
+      const text = await file.text();
+      items.push({ file: `.github/workflows/${file.name}`, content: text });
+    }
+    if (items.length === 0) return;
+    uploadedBatch = items;
+    yamlEl.value = items[0].content;
+    if (filenameEl) filenameEl.value = items[0].file;
+    runAudit();
+  }
+
+  if (fileInputEl) {
+    fileInputEl.addEventListener("change", (e) => {
+      if (e.target.files) handleFiles(e.target.files);
+    });
+  }
+
+  if (dropZoneEl) {
+    dropZoneEl.addEventListener("dragover", (e) => {
+      e.preventDefault();
+      dropZoneEl.classList.add("drag-active");
+    });
+    dropZoneEl.addEventListener("dragleave", () => {
+      dropZoneEl.classList.remove("drag-active");
+    });
+    dropZoneEl.addEventListener("drop", (e) => {
+      e.preventDefault();
+      dropZoneEl.classList.remove("drag-active");
+      if (e.dataTransfer && e.dataTransfer.files) {
+        handleFiles(e.dataTransfer.files);
+      }
+    });
+  }
+
+  if (downloadJsonBtn) {
+    downloadJsonBtn.addEventListener("click", () => {
+      if (!lastAudit) return;
+      downloadBlob("runnerproof-audit-summary.json", JSON.stringify(lastAudit, null, 2) + "\n", "application/json");
+    });
+  }
+
+  if (copyDiffBtn) {
+    copyDiffBtn.addEventListener("click", async () => {
+      if (!lastPatch || !lastPatch.unifiedDiff) return;
+      try {
+        await navigator.clipboard.writeText(lastPatch.unifiedDiff);
+        copyDiffBtn.textContent = "Copied YAML Diff";
+        setTimeout(() => (copyDiffBtn.textContent = "Copy Hardened YAML Diff"), 1600);
+      } catch {
+        downloadBlob("runnerproof-hardened.diff", lastPatch.unifiedDiff, "text/plain");
+      }
+    });
+  }
+
+  if (licenseBtn && licenseInputEl) {
+    licenseBtn.addEventListener("click", async () => {
+      const key = licenseInputEl.value.trim();
+      if (!rp.isValidKeyFormat(key)) {
+        if (licenseStatusEl) {
+          licenseStatusEl.textContent = "Invalid format — RunnerProof Polar keys start with RNPR-.";
+        }
+        return;
+      }
+      if (licenseStatusEl) licenseStatusEl.textContent = "Validating key directly with Polar.sh Customer Portal API…";
+      try {
+        const res = await rp.validatePolarLicense(key);
+        if (res.valid) {
+          proUnlocked = true;
+          if (licenseStatusEl) licenseStatusEl.textContent = "Pro license verified — SARIF 2.1.0, Auditor Markdown, CSV & SHA-256 Manifest unlocked locally.";
+          if (proExportRowEl) proExportRowEl.hidden = false;
+        } else {
+          if (licenseStatusEl) licenseStatusEl.textContent = res.reason || "License key could not be verified.";
+        }
+      } catch {
+        if (licenseStatusEl) licenseStatusEl.textContent = "Network error reaching api.polar.sh. Retry when online or use runnerproof-cli locally.";
+      }
+    });
+  }
+
+  if (exportSarifBtn) {
+    exportSarifBtn.addEventListener("click", () => {
+      if (!proUnlocked || !lastAudit) return;
+      downloadBlob("runnerproof.sarif", JSON.stringify(rp.exportSarif210(lastAudit), null, 2) + "\n", "application/json");
+    });
+  }
+
+  if (exportMdBtn) {
+    exportMdBtn.addEventListener("click", () => {
+      if (!proUnlocked || !lastAudit) return;
+      downloadBlob("runnerproof-auditor-dossier.md", rp.exportAuditorMarkdown(lastAudit, lastAudit.sha256), "text/markdown");
+    });
+  }
+
+  if (exportCsvBtn) {
+    exportCsvBtn.addEventListener("click", () => {
+      if (!proUnlocked || !lastAudit) return;
+      downloadBlob("runnerproof-findings.csv", rp.exportFindingsCsv(lastAudit), "text/csv");
+    });
+  }
+
+  if (exportManifestBtn) {
+    exportManifestBtn.addEventListener("click", async () => {
+      if (!proUnlocked || !lastAudit) return;
+      const md = rp.exportAuditorMarkdown(lastAudit, lastAudit.sha256);
+      const csv = rp.exportFindingsCsv(lastAudit);
+      const sarif = JSON.stringify(rp.exportSarif210(lastAudit), null, 2) + "\n";
+      const manifest = await rp.buildManifestSha256({
+        "runnerproof-auditor-dossier.md": md,
+        "runnerproof-findings.csv": csv,
+        "runnerproof.sarif": sarif,
+      });
+      downloadBlob("MANIFEST.sha256", manifest, "text/plain");
+    });
+  }
+
+  // Auto-load initial example on page boot (0 network requests!)
+  const defaultExample = document.body.getAttribute("data-default-example") || "pwnRequest";
+  loadExample(defaultExample);
+})();

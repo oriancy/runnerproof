@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Privacy Policy — RunnerProof</title>
+    <meta
+      name="description"
+      content="RunnerProof zero-telemetry, zero-upload privacy policy. GitHub Actions YAML workflows are audited locally with 0 bytes uploaded."
+    />
+    <link rel="canonical" href="https://runnerproof.oriancy.com/privacy.html" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="/">
+          <img src="/favicon.svg" alt="RunnerProof logo" width="28" height="28" />
+          <span>RunnerProof</span>
+        </a>
+        <nav class="top-nav" aria-label="Primary">
+          <a href="/">Scanner</a>
+          <a href="/github-actions-security-scanner.html">32 Rules</a>
+          <a href="/github-actions-sha-pinning-checker.html">SHA Pinning</a>
+          <a href="/support.html">Support</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <span class="kicker">Last updated: December 6, 2026</span>
+      <h1>Privacy Policy</h1>
+      <p class="lead">
+        RunnerProof is built with a strict <strong>zero-telemetry, zero-code-egress</strong> architecture. Your
+        <code>.github/workflows/*.yml</code> files never leave your browser or workstation.
+      </p>
+
+      <h2>1. Data We Never Collect</h2>
+      <div class="card">
+        <ul>
+          <li>RunnerProof <strong>never uploads, logs, stores, or transmits</strong> your GitHub Actions YAML files, secret names, repository paths, or audit findings to any Oriancy or third-party server.</li>
+          <li>The browser scanner on <code>runnerproof.oriancy.com</code> runs the 32-rule deterministic engine entirely client-side inside <code>runnerproof-bundle.js</code> with <strong>0 outbound network requests during scanning</strong>.</li>
+          <li>This website uses <strong>zero cookies</strong>, zero advertising pixels, and zero third-party behavioral tracking scripts.</li>
+          <li>When running <code>runnerproof-cli --fix --resolve-remote</code> locally, <code>git ls-remote</code> talks directly from your machine to GitHub—never through any Oriancy proxy.</li>
+        </ul>
+      </div>
+
+      <h2>2. Optional Pro License Validation (Polar.sh)</h2>
+      <p>
+        If you activate a Pro license key (<code>RNPR-...</code>) in the browser or CLI, your client sends a direct HTTPS POST
+        request to Polar.sh's public Customer Portal API (<code>https://api.polar.sh/v1/customer-portal/license-keys/validate</code>
+        or <code>/activate</code>) containing only your license key, the public Oriancy organization identifier, and (during CLI
+        activation) a non-sensitive machine label (hostname + OS platform). Validated CLI licenses are cached locally under
+        <code>~/.runnerproof/license.json</code> with a 14-day offline grace window.
+      </p>
+
+      <h2>3. Payment Processing (Merchant of Record)</h2>
+      <p>
+        All one-time Pro purchases, VAT/sales tax calculations, and invoices are handled exclusively by
+        <strong>Polar Software Inc. (Polar.sh)</strong> as Merchant of Record. Oriancy never receives or stores payment card numbers.
+      </p>
+
+      <h2>4. Data Controller &amp; Contact</h2>
+      <p>
+        <strong>Sébastien Borne — EI (d/b/a Oriancy)</strong><br />
+        SIREN: 889 882 015<br />
+        Saint-Symphorien-d'Ozon, 69360, France<br />
+        Email: <a href="mailto:support@oriancy.com">support@oriancy.com</a>
+      </p>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap footer-row">
+        <div>
+          Sébastien Borne — EI (d/b/a Oriancy) · SIREN 889 882 015 · Saint-Symphorien-d'Ozon, 69360, France ·
+          <a href="mailto:support@oriancy.com">support@oriancy.com</a>
+        </div>
+        <div class="footer-links">
+          <a href="/">Home</a>
+          <a href="/support.html">Support</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,10 @@
+node_modules/
+dist/
+release/
+*.zip
+*.png
+.env
+.env.*
+.wrangler/
+deploy/site-worker/.wrangler/
+.DS_Store

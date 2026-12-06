@@ -1,0 +1,399 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>GitHub Actions Security Scanner — Complete 32-Rule Catalog (GHA001–GHA032) | RunnerProof</title>
+    <meta
+      name="description"
+      content="Complete 32-rule static security scanner for .github/workflows/*.yml (GHA001–GHA032). Catches tj-actions CVE-2025-30066, GhostAction, Shai-Hulud, pull_request_target RCE, script injection, and write-all permissions with 0 uploads."
+    />
+    <link rel="canonical" href="https://runnerproof.oriancy.com/github-actions-security-scanner.html" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://runnerproof.oriancy.com/github-actions-security-scanner.html" />
+    <meta property="og:title" content="GitHub Actions Security Scanner — 32 Deterministic Rules (GHA001–GHA032)" />
+    <meta
+      property="og:description"
+      content="Zero-upload browser &amp; CLI security scanner for GitHub Actions mapped to EU CRA Art. 14, SOC 2 CC8.1, SLSA v1.0, and ISO 27001."
+    />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="stylesheet" href="/styles.css" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "RunnerProof GitHub Actions Security Scanner",
+        "url": "https://runnerproof.oriancy.com/github-actions-security-scanner.html",
+        "applicationCategory": "SecurityApplication",
+        "operatingSystem": "Any",
+        "description": "32-rule client-side static security scanner for GitHub Actions workflows (GHA001-GHA032) with zero code upload.",
+        "offers": [
+          { "@type": "Offer", "name": "Free Browser Scanner", "price": "0", "priceCurrency": "USD" },
+          { "@type": "Offer", "name": "RunnerProof Pro Solo CLI", "price": "49", "priceCurrency": "USD" },
+          { "@type": "Offer", "name": "RunnerProof Team Pack", "price": "99", "priceCurrency": "USD" }
+        ]
+      }
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Does RunnerProof upload my .github/workflows/*.yml files to a server?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. All 32 rules (GHA001-GHA032) run 100% client-side in your browser via runnerproof-bundle.js or locally via runnerproof-cli with zero outbound network requests during scanning."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Which compliance frameworks are mapped by RunnerProof rules?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Every finding is mapped to CWE identifiers and EU CRA Art. 14 (active since September 11, 2026), SOC 2 CC8.1 / CC6.8, SLSA v1.0, and ISO 27001 A.8.25 / A.8.32."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can RunnerProof export SARIF 2.1.0 for GitHub Code Scanning?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Both the Pro browser unlock and runnerproof-cli export standard SARIF 2.1.0 ready for github/codeql-action/upload-sarif alongside Markdown dossiers, anti-injection CSVs, and MANIFEST.sha256."
+            }
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="/">
+          <img src="/favicon.svg" alt="RunnerProof logo" width="28" height="28" />
+          <span>RunnerProof</span>
+        </a>
+        <nav class="top-nav" aria-label="Primary">
+          <a href="/">Scanner</a>
+          <a href="/github-actions-security-scanner.html">32 Rules</a>
+          <a href="/github-actions-sha-pinning-checker.html">SHA Pinning &amp; IOCs</a>
+          <a href="/support.html">Support</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <span class="kicker">Deterministic Static Analysis · 32 Rules (GHA001–GHA032)</span>
+      <h1>GitHub Actions Security Scanner — Full 32-Rule Reference</h1>
+      <p class="lead">
+        Every rule below executes deterministically on your workflow YAML AST with <strong>0 bytes uploaded</strong> and
+        <strong>0 GitHub App OAuth</strong>. Each finding maps directly to CWE, <strong>EU CRA Art. 14</strong>,
+        <strong>SOC 2 CC8.1</strong>, <strong>SLSA v1.0</strong>, and <strong>ISO 27001 A.8.25–A.8.32</strong>.
+      </p>
+
+      <div class="cta-row">
+        <a class="btn btn-primary" href="/#scanner">Open Free 0-Upload Browser Scanner</a>
+        <a class="btn btn-secondary" href="https://buy.polar.sh/polar_cl_R1Dv8vy1a8cYwpaF0p3oyocRHiqEk0jpfm6Cu1Jpv4n">Get Solo CLI ($49 One-Time)</a>
+        <a class="btn btn-secondary" href="https://buy.polar.sh/polar_cl_0hOgebsvGIL4pPcvVWDS0m5LC7EIFxrVRcalc416Y0j">Get Team Pack ($99 One-Time)</a>
+      </div>
+
+      <h2>Complete 32-Rule Catalog (GHA001–GHA032)</h2>
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Rule</th>
+              <th>Severity</th>
+              <th>Vulnerability &amp; Description</th>
+              <th>CWE</th>
+              <th>Compliance Controls</th>
+              <th>Remediation</th>
+            </tr>
+          </thead>
+          <tbody>
+          <tr>
+            <td><code>GHA001</code></td>
+            <td><span class="badge badge-error">error</span></td>
+            <td><strong>Third-party action not pinned to a full 40-char commit SHA</strong><br /><span class="finding-meta">Mutable Git tags (@v4) or branches (@main, @master) can be force-pushed by an attacker after repository compromise, silently executing malicious code on every CI run (as exploited in CVE-2025-30066).</span></td>
+            <td><code>CWE-829</code></td>
+            <td>EU CRA Art. 14, SOC 2 CC8.1, SLSA v1.0, ISO 27001 A.8.25</td>
+            <td>Pin every third-party action to an immutable 40-character hexadecimal commit SHA with a version comment (e.g., uses: actions/checkout@&lt;40-hex-sha&gt; # v4.2.2).</td>
+          </tr>
+          <tr>
+            <td><code>GHA002</code></td>
+            <td><span class="badge badge-error">error</span></td>
+            <td><strong>Action pinned to a truncated commit SHA (&lt; 40 hex chars)</strong><br /><span class="finding-meta">Short commit hashes (7–39 hex characters) are not treated as immutable full-length SHAs by GitHub org SHA-pinning policies and are susceptible to prefix ambiguity.</span></td>
+            <td><code>CWE-829</code></td>
+            <td>SLSA v1.0, SOC 2 CC8.1, ISO 27001 A.8.25</td>
+            <td>Replace the short hash with the full 40-character hexadecimal Git commit SHA.</td>
+          </tr>
+          <tr>
+            <td><code>GHA003</code></td>
+            <td><span class="badge badge-error">error</span></td>
+            <td><strong>Reusable workflow not pinned to a full 40-char commit SHA</strong><br /><span class="finding-meta">Calling an external reusable workflow via a mutable ref (@main or @v1) delegates execution control and potentially secrets to mutable upstream YAML.</span></td>
+            <td><code>CWE-829</code></td>
+            <td>EU CRA Art. 14, SOC 2 CC8.1, SLSA v1.0, ISO 27001 A.8.32</td>
+            <td>Pin external reusable workflows (`owner/repo/.github/workflows/file.yml@&lt;40-hex-sha&gt;`) to a full 40-character commit SHA.</td>
+          </tr>
+          <tr>
+            <td><code>GHA004</code></td>
+            <td><span class="badge badge-error">error</span></td>
+            <td><strong>Docker action or job container uses mutable image tag</strong><br /><span class="finding-meta">Referencing `uses: docker://...` or job `container:`/`services:` without an immutable `@sha256:` digest (or with `:latest`) allows silent upstream image replacement.</span></td>
+            <td><code>CWE-829</code></td>
+            <td>SLSA v1.0, SOC 2 CC8.1, ISO 27001 A.8.25</td>
+            <td>Pin container images by immutable SHA-256 digest (e.g., `image: node:22-alpine@sha256:&lt;64-hex&gt;`).</td>
+          </tr>
+          <tr>
+            <td><code>GHA005</code></td>
+            <td><span class="badge badge-warning">warning</span></td>
+            <td><strong>Pinned commit SHA missing human-readable version tag comment</strong><br /><span class="finding-meta">A bare 40-char SHA without an inline `# vX.Y.Z` comment obscures the pinned release during security audits and breaks Dependabot/Renovate version-aware updates.</span></td>
+            <td><code>CWE-829</code></td>
+            <td>SOC 2 CC8.1, ISO 27001 A.8.32</td>
+            <td>Append an inline version comment next to the SHA (e.g., `uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2`).</td>
+          </tr>
+          <tr>
+            <td><code>GHA006</code></td>
+            <td><span class="badge badge-warning">warning</span></td>
+            <td><strong>Unverified third-party action runs in job with write permissions or secrets</strong><br /><span class="finding-meta">Third-party actions outside verified namespaces (`actions/`, `github/`, local `./`) running inside jobs that hold write permissions or access repository secrets enlarge supply-chain blast radius.</span></td>
+            <td><code>CWE-829</code></td>
+            <td>EU CRA Art. 14, SOC 2 CC6.8, SLSA v1.0</td>
+            <td>Isolate third-party actions into a separate read-only job with zero secrets, or replace them with minimal audited shell steps.</td>
+          </tr>
+          <tr>
+            <td><code>GHA007</code></td>
+            <td><span class="badge badge-error">error</span></td>
+            <td><strong>Known compromised tj-actions/changed-files IOC (CVE-2025-30066)</strong><br /><span class="finding-meta">Detects vulnerable or compromised references to `tj-actions/changed-files` (CVE-2025-30066, CISA KEV) and `tj-actions/eslint-changed-files`, where mutable tags were retroactively repointed to dump CI runner memory and secrets.</span></td>
+            <td><code>CWE-506</code></td>
+            <td>EU CRA Art. 14, SOC 2 CC6.8, SOC 2 CC8.1, ISO 27001 A.8.25</td>
+            <td>Remove `tj-actions/changed-files` (replace with native `git diff --name-only`) or pin strictly to a verified post-incident commit SHA &gt;= v46.0.1, and rotate all CI secrets exposed during the compromise window.</td>
+          </tr>
+          <tr>
+            <td><code>GHA008</code></td>
+            <td><span class="badge badge-error">error</span></td>
+            <td><strong>Known compromised reviewdog/action-setup IOC (CVE-2025-30154)</strong><br /><span class="finding-meta">Detects unpinned or known-compromised references to `reviewdog/action-setup` (CVE-2025-30154) and related `reviewdog/action-*` tags chained in the March 2025 supply-chain attack.</span></td>
+            <td><code>CWE-506</code></td>
+            <td>EU CRA Art. 14, SOC 2 CC6.8, SOC 2 CC8.1, ISO 27001 A.8.25</td>
+            <td>Pin `reviewdog/action-setup` to an audited clean 40-char commit SHA (not `@v1` or compromised SHA `639252259a29368088446c50563930381228666a`) and rotate any tokens present in affected workflows.</td>
+          </tr>
+          <tr>
+            <td><code>GHA009</code></td>
+            <td><span class="badge badge-error">error</span></td>
+            <td><strong>GhostAction / CI secret exfiltration pattern detected</strong><br /><span class="finding-meta">Detects GhostAction-style secret exfiltration commands: outbound `curl`/`wget`/`nc` POSTing `secrets`, `env`, `printenv`, `GITHUB_TOKEN`, or double-base64 (`base64 | base64`) runner dumps to external endpoints.</span></td>
+            <td><code>CWE-506</code></td>
+            <td>EU CRA Art. 14, SOC 2 CC6.8, ISO 27001 A.8.25</td>
+            <td>Immediately remove the suspicious exfiltration step, audit Git history and PATs for unauthorized workflow commits, and rotate all repository/organization secrets.</td>
+          </tr>
+          <tr>
+            <td><code>GHA010</code></td>
+            <td><span class="badge badge-error">error</span></td>
+            <td><strong>Shai-Hulud / malicious persistent runner or webhook C2 IOC</strong><br /><span class="finding-meta">Detects Shai-Hulud worm indicators: unattended self-hosted runner registration (`actions-runner`, `config.sh --unattended`, `svc.sh install`), known exfiltration sink domains (`webhook.site`, `oastify.com`, `interact.sh`, `pipedream.net`), or `shai-hulud` markers.</span></td>
+            <td><code>CWE-506</code></td>
+            <td>EU CRA Art. 14, SOC 2 CC6.8, ISO 27001 A.8.25</td>
+            <td>Quarantine the workflow immediately, revoke all GitHub PATs and runner registration tokens, inspect npm/PyPI dependencies for worm infection, and trigger EU CRA Art. 14 incident triage if active exploitation occurred.</td>
+          </tr>
+          <tr>
+            <td><code>GHA011</code></td>
+            <td><span class="badge badge-error">error</span></td>
+            <td><strong>pull_request_target combined with untrusted PR head checkout (Pwn Request RCE)</strong><br /><span class="finding-meta">Checking out `github.event.pull_request.head.*` inside a `pull_request_target` workflow executes attacker-controlled PR code with full repository write permissions and access to secrets.</span></td>
+            <td><code>CWE-94</code></td>
+            <td>EU CRA Art. 14, SOC 2 CC8.1, SLSA v1.0, ISO 27001 A.8.25</td>
+            <td>Switch to `pull_request` (unprivileged) or split into a read-only build workflow and a separate privileged `workflow_run` workflow that never executes untrusted PR code.</td>
+          </tr>
+          <tr>
+            <td><code>GHA012</code></td>
+            <td><span class="badge badge-error">error</span></td>
+            <td><strong>Privileged workflow_run downloads or executes untrusted workflow artifacts</strong><br /><span class="finding-meta">`workflow_run` executes in the context of the default branch with secrets and write tokens; downloading artifacts produced by fork PRs and passing them to shell commands or eval enables RCE.</span></td>
+            <td><code>CWE-94</code></td>
+            <td>SOC 2 CC8.1, SLSA v1.0, ISO 27001 A.8.25</td>
+            <td>Treat all artifacts downloaded in `workflow_run` as untrusted data: never execute scripts or binaries from them, strictly validate JSON/numeric outputs, and minimize token permissions.</td>
+          </tr>
+          <tr>
+            <td><code>GHA013</code></td>
+            <td><span class="badge badge-error">error</span></td>
+            <td><strong>Script injection via untrusted GitHub context expression in run step</strong><br /><span class="finding-meta">Interpolating attacker-controlled fields (`github.event.issue.title`, `pull_request.title`, `pull_request.body`, `comment.body`, `head_ref`, `commits.*.message`, `review.body`) directly inside `run:` allows arbitrary shell command injection.</span></td>
+            <td><code>CWE-78</code></td>
+            <td>EU CRA Art. 14, SOC 2 CC8.1, ISO 27001 A.8.25</td>
+            <td>Pass the expression through an intermediate step `env:` variable (e.g., `PR_TITLE: ${{ github.event.pull_request.title }}`) and reference it double-quoted as `&quot;$PR_TITLE&quot;` in the shell.</td>
+          </tr>
+          <tr>
+            <td><code>GHA014</code></td>
+            <td><span class="badge badge-error">error</span></td>
+            <td><strong>Unvalidated write to $GITHUB_ENV (environment variable poisoning)</strong><br /><span class="finding-meta">Writing untrusted or multiline input to `$GITHUB_ENV` (e.g. without a randomized heredoc delimiter) lets an attacker inject `NODE_OPTIONS`, `LD_PRELOAD`, or `BASH_ENV` into subsequent steps.</span></td>
+            <td><code>CWE-74</code></td>
+            <td>SOC 2 CC8.1, ISO 27001 A.8.25</td>
+            <td>Never write untrusted PR/issue data to `$GITHUB_ENV`; when writing dynamic values, use a unique random delimiter (`EOF=$(dd if=/dev/urandom bs=15 count=1 status=none | base64)`) and allowlist variable names.</td>
+          </tr>
+          <tr>
+            <td><code>GHA015</code></td>
+            <td><span class="badge badge-error">error</span></td>
+            <td><strong>Unvalidated write to $GITHUB_PATH (PATH hijacking)</strong><br /><span class="finding-meta">Appending unverified or workspace-relative paths to `$GITHUB_PATH` enables binary shadowing of `git`, `node`, `curl`, or `npm` in subsequent steps.</span></td>
+            <td><code>CWE-426</code></td>
+            <td>SOC 2 CC8.1, ISO 27001 A.8.25</td>
+            <td>Only prepend verified absolute directories owned by root/runner to `$GITHUB_PATH`, never untrusted expressions or PR workspace paths.</td>
+          </tr>
+          <tr>
+            <td><code>GHA016</code></td>
+            <td><span class="badge badge-warning">warning</span></td>
+            <td><strong>GitHub Actions cache poisoning risk on privileged or untrusted trigger</strong><br /><span class="finding-meta">Using `actions/cache` (or `cache: true`) on `pull_request_target` / `workflow_run` or with overly permissive `restore-keys` allows untrusted code to poison dependency caches used by default-branch builds.</span></td>
+            <td><code>CWE-494</code></td>
+            <td>SLSA v1.0, SOC 2 CC8.1, ISO 27001 A.8.25</td>
+            <td>Disable cache writes on untrusted PR contexts (`actions/cache/restore` read-only) and key caches strictly on lockfile hashes (`hashFiles('**/package-lock.json')`).</td>
+          </tr>
+          <tr>
+            <td><code>GHA017</code></td>
+            <td><span class="badge badge-error">error</span></td>
+            <td><strong>Missing explicit permissions block (default GITHUB_TOKEN blast radius)</strong><br /><span class="finding-meta">Without a top-level or job-level `permissions:` declaration, the workflow inherits repository/org defaults which may grant broad `write` scopes to `GITHUB_TOKEN`.</span></td>
+            <td><code>CWE-250</code></td>
+            <td>SOC 2 CC6.8, SOC 2 CC8.1, SLSA v1.0, ISO 27001 A.8.25</td>
+            <td>Declare `permissions: {}` or `permissions: { contents: read }` at workflow top-level and grant narrower write scopes only on the specific job that requires them.</td>
+          </tr>
+          <tr>
+            <td><code>GHA018</code></td>
+            <td><span class="badge badge-error">error</span></td>
+            <td><strong>Overly broad permissions: write-all granted to workflow or job</strong><br /><span class="finding-meta">`permissions: write-all` gives every step and third-party action write access to repository contents, packages, workflows, deployments, and OIDC tokens.</span></td>
+            <td><code>CWE-250</code></td>
+            <td>SOC 2 CC6.8, SOC 2 CC8.1, SLSA v1.0, ISO 27001 A.8.25</td>
+            <td>Replace `permissions: write-all` with least-privilege explicit scopes (e.g., `contents: read`).</td>
+          </tr>
+          <tr>
+            <td><code>GHA019</code></td>
+            <td><span class="badge badge-error">error</span></td>
+            <td><strong>High-risk write permission granted on untrusted pull request trigger</strong><br /><span class="finding-meta">Granting `contents: write`, `packages: write`, `actions: write`, `deployments: write`, or `security-events: write` on `pull_request` / `pull_request_target` / `issue_comment` amplifies any PR compromise.</span></td>
+            <td><code>CWE-269</code></td>
+            <td>SOC 2 CC6.8, SOC 2 CC8.1, ISO 27001 A.8.25</td>
+            <td>Restrict PR workflows to `contents: read` (and `pull-requests: write` only in an isolated comment job that does not execute PR code).</td>
+          </tr>
+          <tr>
+            <td><code>GHA020</code></td>
+            <td><span class="badge badge-warning">warning</span></td>
+            <td><strong>actions/checkout does not set persist-credentials: false</strong><br /><span class="finding-meta">By default, `actions/checkout` persists `GITHUB_TOKEN` in `.git/config`, allowing any subsequent build script, npm postinstall hook, or third-party action to read and abuse it.</span></td>
+            <td><code>CWE-522</code></td>
+            <td>SOC 2 CC6.8, SLSA v1.0, ISO 27001 A.8.25</td>
+            <td>Add `with: { persist-credentials: false }` to every `actions/checkout` step that does not explicitly push back to Git.</td>
+          </tr>
+          <tr>
+            <td><code>GHA021</code></td>
+            <td><span class="badge badge-error">error</span></td>
+            <td><strong>secrets: inherit passed to reusable workflow</strong><br /><span class="finding-meta">`secrets: inherit` forwards every repository and organization secret to the called reusable workflow, violating least privilege and increasing lateral exfiltration impact.</span></td>
+            <td><code>CWE-200</code></td>
+            <td>SOC 2 CC6.8, ISO 27001 A.8.25, ISO 27001 A.8.32</td>
+            <td>Replace `secrets: inherit` with explicit key-by-key secret mapping (`secrets: { DEPLOY_TOKEN: ${{ secrets.DEPLOY_TOKEN }} }`).</td>
+          </tr>
+          <tr>
+            <td><code>GHA022</code></td>
+            <td><span class="badge badge-warning">warning</span></td>
+            <td><strong>id-token: write granted globally at workflow top-level</strong><br /><span class="finding-meta">Setting `id-token: write` at top-level allows every job (including lint/test jobs running third-party actions) to mint cloud OIDC JWTs and assume cloud IAM roles.</span></td>
+            <td><code>CWE-269</code></td>
+            <td>SOC 2 CC6.8, SLSA v1.0, ISO 27001 A.8.25</td>
+            <td>Remove `id-token: write` from top-level `permissions:` and grant it exclusively inside the isolated production deploy or provenance attestation job.</td>
+          </tr>
+          <tr>
+            <td><code>GHA023</code></td>
+            <td><span class="badge badge-warning">warning</span></td>
+            <td><strong>Static long-lived cloud credentials used instead of OIDC</strong><br /><span class="finding-meta">Long-lived static keys (`AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, `GCP_SA_KEY`, `GOOGLE_CREDENTIALS`, `AZURE_CREDENTIALS`) persist after CI runs and are high-value targets for supply-chain worms.</span></td>
+            <td><code>CWE-798</code></td>
+            <td>SOC 2 CC6.8, ISO 27001 A.8.25</td>
+            <td>Migrate to short-lived GitHub OIDC federation (`id-token: write` scoped to the deploy job + `role-to-assume` / Workload Identity Federation).</td>
+          </tr>
+          <tr>
+            <td><code>GHA024</code></td>
+            <td><span class="badge badge-error">error</span></td>
+            <td><strong>Secret interpolated directly in shell run command or logged output</strong><br /><span class="finding-meta">Using `${{ secrets.* }}` directly inside a `run:` block exposes secrets to process argument tables (`ps`), shell trace (`set -x`), and accidental stdout/stderr leakage.</span></td>
+            <td><code>CWE-532</code></td>
+            <td>SOC 2 CC6.8, EU CRA Art. 14, ISO 27001 A.8.25</td>
+            <td>Bind the secret via a step-level `env:` variable (`API_KEY: ${{ secrets.API_KEY }}`) and pass it via environment or stdin rather than inline CLI flags or `echo`.</td>
+          </tr>
+          <tr>
+            <td><code>GHA025</code></td>
+            <td><span class="badge badge-error">error</span></td>
+            <td><strong>Unverified remote script piped directly to shell (curl/wget | sh)</strong><br /><span class="finding-meta">Piping a remote URL directly into `sh`, `bash`, or `iex` executes unverified upstream code with no cryptographic checksum validation.</span></td>
+            <td><code>CWE-829</code></td>
+            <td>EU CRA Art. 14, SLSA v1.0, ISO 27001 A.8.25</td>
+            <td>Download the artifact to a file, verify its expected SHA-256 checksum (`sha256sum -c`), and only then execute it.</td>
+          </tr>
+          <tr>
+            <td><code>GHA026</code></td>
+            <td><span class="badge badge-warning">warning</span></td>
+            <td><strong>Unpinned package manager execution in CI step</strong><br /><span class="finding-meta">Running unpinned `npx &lt;pkg&gt;`, `npm install -g &lt;pkg&gt;`, `pip install &lt;pkg&gt;` (without `==` or `-r` lockfile), or `go install ...@latest` in CI pulls fresh upstream packages vulnerable to Shai-Hulud-style registry worms.</span></td>
+            <td><code>CWE-829</code></td>
+            <td>EU CRA Art. 14, SLSA v1.0, SOC 2 CC8.1</td>
+            <td>Pin exact versions (`pkg@1.2.3`, `pkg==1.2.3`), use `npm ci --ignore-scripts` / lockfiles, and enforce a package cooldown (`minimumReleaseAge`).</td>
+          </tr>
+          <tr>
+            <td><code>GHA027</code></td>
+            <td><span class="badge badge-error">error</span></td>
+            <td><strong>Self-hosted runner exposed to untrusted pull request trigger</strong><br /><span class="finding-meta">Self-hosted runners often retain filesystem state, internal VPC network access, and cloud metadata endpoints; running untrusted PR code on them enables persistent infrastructure compromise.</span></td>
+            <td><code>CWE-250</code></td>
+            <td>SOC 2 CC6.8, SOC 2 CC8.1, ISO 27001 A.8.25</td>
+            <td>Use ephemeral GitHub-hosted runners (`ubuntu-latest`) for PR workflows, or isolate self-hosted runners behind strict ephemeral VMs only on protected default-branch builds.</td>
+          </tr>
+          <tr>
+            <td><code>GHA028</code></td>
+            <td><span class="badge badge-warning">warning</span></td>
+            <td><strong>Job missing explicit timeout-minutes limit</strong><br /><span class="finding-meta">Jobs without `timeout-minutes` default to 360 minutes (6 hours), creating CI billing Denial-of-Wallet exposure and stalled runner queues.</span></td>
+            <td><code>CWE-400</code></td>
+            <td>SOC 2 CC8.1, ISO 27001 A.8.32</td>
+            <td>Set a tight `timeout-minutes:` (e.g., `timeout-minutes: 15`) on every job.</td>
+          </tr>
+          <tr>
+            <td><code>GHA029</code></td>
+            <td><span class="badge badge-warning">warning</span></td>
+            <td><strong>Overly broad or sensitive artifact upload path / excessive retention</strong><br /><span class="finding-meta">Uploading `.`, `**/*`, `.git`, or `.env` with `actions/upload-artifact` (or retaining build artifacts for &gt; 30 days) risks leaking credentials, `.git/config` tokens, and build secrets.</span></td>
+            <td><code>CWE-200</code></td>
+            <td>SOC 2 CC6.8, ISO 27001 A.8.25</td>
+            <td>Restrict `path:` to an explicit build output directory (e.g., `dist/`), set `include-hidden-files: false`, and cap `retention-days: 7`.</td>
+          </tr>
+          <tr>
+            <td><code>GHA030</code></td>
+            <td><span class="badge badge-warning">warning</span></td>
+            <td><strong>Deployment or release job missing GitHub environment protection gate</strong><br /><span class="finding-meta">Production/deploy/release jobs without an `environment:` declaration bypass GitHub required reviewers, wait timers, and environment-scoped secrets required for SOC 2 CC8.1 change-control evidence.</span></td>
+            <td><code>CWE-269</code></td>
+            <td>SOC 2 CC8.1, ISO 27001 A.8.32</td>
+            <td>Attach `environment: production` (configured with required reviewers and protected branch deployment rules) to deployment and release jobs.</td>
+          </tr>
+          <tr>
+            <td><code>GHA031</code></td>
+            <td><span class="badge badge-warning">warning</span></td>
+            <td><strong>Release/publish workflow missing SLSA build provenance attestation</strong><br /><span class="finding-meta">Workflows publishing releases, npm packages, or container images without `actions/attest-build-provenance` or Cosign/SLSA attestation lack verifiable supply-chain provenance for EU CRA &amp; SLSA v1.0.</span></td>
+            <td><code>CWE-345</code></td>
+            <td>SLSA v1.0, EU CRA Art. 14, SOC 2 CC8.1</td>
+            <td>Add `actions/attest-build-provenance` (pinned to a 40-char SHA) with `attestations: write` and `id-token: write` scoped to the release job.</td>
+          </tr>
+          <tr>
+            <td><code>GHA032</code></td>
+            <td><span class="badge badge-info">info</span></td>
+            <td><strong>Workflow missing concurrency group guard</strong><br /><span class="finding-meta">Without a `concurrency:` block, rapid commits or concurrent deployments can race against each other, corrupting deployment state and wasting runner minutes.</span></td>
+            <td><code>CWE-693</code></td>
+            <td>SOC 2 CC8.1, ISO 27001 A.8.32</td>
+            <td>Add a `concurrency:` group (e.g., `group: ${{ github.workflow }}-${{ github.ref }}` with `cancel-in-progress: true` for PR/CI jobs and `false` for production deploys).</td>
+          </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Frequently Asked Questions</h2>
+      <div class="card">
+        <h3>Does RunnerProof upload my private workflows?</h3>
+        <p>No. Scanning runs 100% client-side in your browser or locally via <code>runnerproof-cli</code>. Verify 0 outbound requests in Chrome/Firefox DevTools.</p>
+        <h3>How does RunnerProof compare to zizmor and pinact?</h3>
+        <p><code>zizmor</code> (Rust) and <code>pinact</code> (Go) are great free open-source CLIs. RunnerProof adds instant zero-install browser triage, built-in 2025–2026 IOC rules (<code>GHA007–GHA010</code>), a zero-dependency Node CLI, and ready-to-submit SOC 2 / EU CRA auditor dossiers with <code>MANIFEST.sha256</code>.</p>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap footer-row">
+        <div>
+          Sébastien Borne — EI (d/b/a Oriancy) · SIREN 889 882 015 · Saint-Symphorien-d'Ozon, 69360, France ·
+          <a href="mailto:support@oriancy.com">support@oriancy.com</a>
+        </div>
+        <div class="footer-links">
+          <a href="/">Scanner</a>
+          <a href="/github-actions-sha-pinning-checker.html">SHA Pinning</a>
+          <a href="/privacy.html">Privacy</a>
+          <a href="/support.html">Support</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

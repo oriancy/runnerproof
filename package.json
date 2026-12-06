@@ -1,0 +1,29 @@
+{
+  "name": "runnerproof",
+  "version": "1.0.0",
+  "description": "100% local, zero-telemetry GitHub Actions supply-chain security auditor, SHA auto-pinner, IOC retro-scanner (CVE-2025-30066 / GhostAction / Shai-Hulud), SARIF 2.1.0 & SOC 2 CC8.1 / SLSA / EU CRA Art. 14 evidence kit.",
+  "license": "MIT",
+  "homepage": "https://runnerproof.oriancy.com/",
+  "author": "Sébastien Borne — EI (d/b/a Oriancy)",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "bin": {
+    "runnerproof-cli": "./dist/cli.js"
+  },
+  "main": "./dist/core.cjs",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "build:core": "esbuild src/index.ts --bundle --main-fields=module,main --outfile=dist/core.cjs --format=cjs --platform=node --target=node20",
+    "build:cli": "esbuild src/cli/index.ts --bundle --minify --main-fields=module,main --outfile=dist/cli.js --format=cjs --platform=node --target=node20 --banner:js=\"#!/usr/bin/env node\"",
+    "build:web": "esbuild src/web/browserScanner.ts --bundle --minify --main-fields=browser,module,main --outfile=site/runnerproof-bundle.js --format=iife --global-name=RunnerProofScanner --platform=browser --target=es2020",
+    "build": "npm run build:core && npm run build:cli && npm run build:web",
+    "test": "npm run build && node --test tests/*.test.mjs"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "esbuild": "^0.25.0",
+    "typescript": "^5.7.3",
+    "yaml": "^2.7.0"
+  }
+}

@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Support &amp; CLI Documentation — RunnerProof</title>
+    <meta
+      name="description"
+      content="RunnerProof CLI quickstart, local SHA auto-pinning (--fix --resolve-remote), SARIF 2.1.0 GitHub Code Scanning integration, Polar.sh license activation, and support."
+    />
+    <link rel="canonical" href="https://runnerproof.oriancy.com/support.html" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="/">
+          <img src="/favicon.svg" alt="RunnerProof logo" width="28" height="28" />
+          <span>RunnerProof</span>
+        </a>
+        <nav class="top-nav" aria-label="Primary">
+          <a href="/">Scanner</a>
+          <a href="/github-actions-security-scanner.html">32 Rules</a>
+          <a href="/github-actions-sha-pinning-checker.html">SHA Pinning</a>
+          <a href="/privacy.html">Privacy</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <span class="kicker">CLI Documentation &amp; Direct Support</span>
+      <h1>RunnerProof Support &amp; Quickstart</h1>
+      <p class="lead">
+        Run <code>runnerproof-cli</code> locally on Node.js &ge; 20 with zero npm dependencies, auto-pin third-party actions to
+        immutable 40-char SHAs, and generate SARIF 2.1.0 &amp; SOC 2 / EU CRA auditor evidence packs.
+      </p>
+
+      <h2>1. Get Your License Key &amp; Downloadable ZIP</h2>
+      <p>
+        After purchasing a one-time license on Polar.sh, download the ZIP bundle and copy your <code>RNPR-...</code> key directly
+        from your confirmation email or the Polar Customer Portal:
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://buy.polar.sh/polar_cl_R1Dv8vy1a8cYwpaF0p3oyocRHiqEk0jpfm6Cu1Jpv4n">
+          Solo License ($49 · 3 Seats)
+        </a>
+        <a class="btn btn-secondary" href="https://buy.polar.sh/polar_cl_0hOgebsvGIL4pPcvVWDS0m5LC7EIFxrVRcalc416Y0j">
+          Team Pack ($99 · 15 Seats)
+        </a>
+      </div>
+
+      <h2>2. Activate &amp; Run <code>runnerproof-cli</code> Locally</h2>
+      <pre class="code-block"># 1. Activate your machine seat once (cached locally with 14-day offline grace)
+node runnerproof-cli.js activate RNPR-XXXX-XXXX-XXXX
+
+# 2. Preview unified YAML diff without modifying files (free offline check)
+node runnerproof-cli.js . --dry-run
+
+# 3. Auto-pin all actions to exact 40-char SHAs locally via git ls-remote (Pro)
+node runnerproof-cli.js . --fix --resolve-remote
+
+# 4. Export SARIF 2.1.0 for GitHub Code Scanning and fail CI on errors (Pro)
+RUNNERPROOF_LICENSE_KEY="RNPR-..." node runnerproof-cli.js . --format sarif --out runnerproof.sarif --fail-on error
+
+# 5. Export full Auditor Evidence Pack (Markdown + CSV + SARIF + JSON + MANIFEST.sha256)
+node runnerproof-cli.js . --format pack --out ./auditor-evidence
+
+# 6. Multi-repo organization audit (Team Pack)
+node runnerproof-cli.js --repos-dir ./org-repos --format pack --out ./org-evidence</pre>
+
+      <h2>3. GitHub Code Scanning PR Gate</h2>
+      <p>
+        Copy <code>05-runnerproof-gate.yml</code> from your downloaded ZIP into <code>.github/workflows/runnerproof-gate.yml</code>,
+        store your <code>RNPR-...</code> key in repository secret <code>RUNNERPROOF_LICENSE_KEY</code>, and every PR modifying
+        <code>.github/workflows/**</code> will automatically upload SARIF 2.1.0 diagnostics to GitHub Security alerts.
+      </p>
+
+      <h2>4. Direct Engineering Support &amp; Refunds</h2>
+      <div class="card">
+        <p style="margin-top:0;">
+          False positive report, seat reset, custom enterprise compliance mapping, or refund request? Email
+          <a href="mailto:support@oriancy.com">support@oriancy.com</a> directly. Responses typically arrive within 1–2 business days.
+        </p>
+        <p style="margin-bottom:0;font-size:0.9rem;color:var(--ink-muted);">
+          Publisher: Sébastien Borne — EI (d/b/a Oriancy) · SIREN 889 882 015 · Saint-Symphorien-d'Ozon, 69360, France.
+        </p>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap footer-row">
+        <div>
+          Sébastien Borne — EI (d/b/a Oriancy) · SIREN 889 882 015 · Saint-Symphorien-d'Ozon, 69360, France ·
+          <a href="mailto:support@oriancy.com">support@oriancy.com</a>
+        </div>
+        <div class="footer-links">
+          <a href="/">Home</a>
+          <a href="/privacy.html">Privacy</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

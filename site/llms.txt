@@ -1,0 +1,67 @@
+# RunnerProof
+
+> 100% local, zero-telemetry GitHub Actions CI/CD supply-chain security auditor, 40-char SHA auto-pinner, 2025–2026 IOC retro-scanner (CVE-2025-30066 `tj-actions/changed-files`, CVE-2025-30154 `reviewdog/action-setup`, GhostAction, Shai-Hulud), SARIF 2.1.0 exporter, and tamper-evident SOC 2 CC8.1 / SLSA v1.0 / EU CRA Art. 14 / ISO 27001 evidence kit.
+
+Publisher: Sébastien Borne — Entrepreneur Individuel (d/b/a Oriancy), SIREN 889 882 015, Saint-Symphorien-d'Ozon, 69360, France.
+Contact: support@oriancy.com
+Website: https://runnerproof.oriancy.com/
+
+## Zero-Upload Architecture & Privacy Guarantee
+
+- Browser audits execute 100% client-side in `runnerproof-bundle.js`: **0 bytes uploaded**, **0 outbound network requests during scanning**, **0 GitHub App OAuth tokens required**.
+- Local CLI (`runnerproof-cli`) runs on Node.js >= 20 with zero runtime npm dependencies (`npm audit --omit=dev` = 0 vulnerabilities).
+- Optional Pro license keys (`RNPR-*`) validate directly against Polar.sh's public Customer Portal API (`POST https://api.polar.sh/v1/customer-portal/license-keys/validate`) with a 14-day offline grace cache. Workflow YAML never leaves your machine.
+
+## Key Pages
+
+- [RunnerProof Interactive 0-Upload Auditor](https://runnerproof.oriancy.com/): Paste or drop `.github/workflows/*.yml` files for instant 32-rule audit, blast-radius summary, and offline hardened YAML diff.
+- [GitHub Actions Security Scanner — 32-Rule Catalog (GHA001–GHA032)](https://runnerproof.oriancy.com/github-actions-security-scanner.html): Complete reference of all 32 deterministic rules with CWE and EU CRA / SOC 2 / SLSA / ISO 27001 mappings.
+- [GitHub Actions SHA Pinning & Supply-Chain IOC Checker](https://runnerproof.oriancy.com/github-actions-sha-pinning-checker.html): Dedicated guide and retro-scanner for CVE-2025-30066 (`tj-actions/changed-files`), CVE-2025-30154 (`reviewdog/action-setup`), GhostAction, Shai-Hulud, and 40-char SHA pinning.
+- [CLI Documentation & Support](https://runnerproof.oriancy.com/support.html): Local CLI installation, `--fix --resolve-remote` auto-pinner, SARIF GitHub Code Scanning gate, and license management.
+- [Zero-Telemetry Privacy Policy](https://runnerproof.oriancy.com/privacy.html): Data controller details and zero-egress guarantee.
+
+## Transparent Pricing (One-Time via Polar.sh — No Subscription)
+
+- **Free Browser Auditor ($0)**: All 32 deterministic rules (`GHA001–GHA032`), 2025–2026 IOC scanner, blast-radius matrix, offline YAML hardening diff, and SHA-256 JSON summary export. Zero login, zero email gate.
+- **RunnerProof Pro — Solo CI/CD Auditor & CLI ($49 one-time)**: https://buy.polar.sh/polar_cl_R1Dv8vy1a8cYwpaF0p3oyocRHiqEk0jpfm6Cu1Jpv4n — 3 machine activations (`RNPR-*`), downloadable zero-dep `runnerproof-cli`, local exact SHA auto-pinner (`--fix --resolve-remote` via `git ls-remote`), SARIF 2.1.0 export, Auditor Markdown & anti-injection CSV dossiers, and `MANIFEST.sha256` seals.
+- **RunnerProof Team — Org CI/CD Auditor & CRA/SOC 2 Pack ($99 one-time)**: https://buy.polar.sh/polar_cl_0hOgebsvGIL4pPcvVWDS0m5LC7EIFxrVRcalc416Y0j — 15 machine activations across workstations & CI runners, multi-repo `--repos-dir` org audits, GitHub Org SHA policy checklist, Renovate/Dependabot 7-day anti-worm cooldown configs, SOC 2 CC8.1 / EU CRA Art. 14 crosswalk, RFP security answers, and SARIF PR Gate workflow.
+
+## Honest Comparison vs FOSS & Enterprise Tools
+
+- **zizmor (Rust FOSS) & pinact (Go FOSS)**: Excellent free open-source CLIs for developers comfortable installing and wiring multiple native binaries. RunnerProof complements them when teams want zero-install 0-upload browser triage for private workflows, built-in 2025–2026 IOC checks, a single zero-dep Node CLI, and ready-to-submit SOC 2 CC8.1 / EU CRA Art. 14 auditor evidence packs (`MANIFEST.sha256` + RFP answers + org checklists).
+- **StepSecurity Enterprise / Aikido / Cycode**: Strong runtime eBPF/SaaS platforms for large enterprises, typically requiring GitHub App OAuth and $3,780–$30,000+/year contracts for private repos. RunnerProof fills the private-repo SMB gap at $49/$99 one-time with zero OAuth egress.
+
+## Complete 32-Rule Catalog (GHA001–GHA032)
+
+- `GHA001` (error · CWE-829): Third-party action not pinned to a full 40-char commit SHA
+- `GHA002` (error · CWE-829): Action pinned to a truncated commit SHA (< 40 hex chars)
+- `GHA003` (error · CWE-829): Reusable workflow not pinned to a full 40-char commit SHA
+- `GHA004` (error · CWE-829): Docker action or job container uses mutable image tag
+- `GHA005` (warning · CWE-829): Pinned commit SHA missing human-readable version tag comment
+- `GHA006` (warning · CWE-829): Unverified third-party action runs in job with write permissions or secrets
+- `GHA007` (error · CWE-506): Known compromised tj-actions/changed-files IOC (CVE-2025-30066)
+- `GHA008` (error · CWE-506): Known compromised reviewdog/action-setup IOC (CVE-2025-30154)
+- `GHA009` (error · CWE-506): GhostAction / CI secret exfiltration pattern detected
+- `GHA010` (error · CWE-506): Shai-Hulud / malicious persistent runner or webhook C2 IOC
+- `GHA011` (error · CWE-94): pull_request_target combined with untrusted PR head checkout (Pwn Request RCE)
+- `GHA012` (error · CWE-94): Privileged workflow_run downloads or executes untrusted workflow artifacts
+- `GHA013` (error · CWE-78): Script injection via untrusted GitHub context expression in run step
+- `GHA014` (error · CWE-74): Unvalidated write to $GITHUB_ENV (environment variable poisoning)
+- `GHA015` (error · CWE-426): Unvalidated write to $GITHUB_PATH (PATH hijacking)
+- `GHA016` (warning · CWE-494): GitHub Actions cache poisoning risk on privileged or untrusted trigger
+- `GHA017` (error · CWE-250): Missing explicit permissions block (default GITHUB_TOKEN blast radius)
+- `GHA018` (error · CWE-250): Overly broad permissions: write-all granted to workflow or job
+- `GHA019` (error · CWE-269): High-risk write permission granted on untrusted pull request trigger
+- `GHA020` (warning · CWE-522): actions/checkout does not set persist-credentials: false
+- `GHA021` (error · CWE-200): secrets: inherit passed to reusable workflow
+- `GHA022` (warning · CWE-269): id-token: write granted globally at workflow top-level
+- `GHA023` (warning · CWE-798): Static long-lived cloud credentials used instead of OIDC
+- `GHA024` (error · CWE-532): Secret interpolated directly in shell run command or logged output
+- `GHA025` (error · CWE-829): Unverified remote script piped directly to shell (curl/wget | sh)
+- `GHA026` (warning · CWE-829): Unpinned package manager execution in CI step
+- `GHA027` (error · CWE-250): Self-hosted runner exposed to untrusted pull request trigger
+- `GHA028` (warning · CWE-400): Job missing explicit timeout-minutes limit
+- `GHA029` (warning · CWE-200): Overly broad or sensitive artifact upload path / excessive retention
+- `GHA030` (warning · CWE-269): Deployment or release job missing GitHub environment protection gate
+- `GHA031` (warning · CWE-345): Release/publish workflow missing SLSA build provenance attestation
+- `GHA032` (info · CWE-693): Workflow missing concurrency group guard

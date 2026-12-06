@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>RunnerProof — 0-Upload GitHub Actions Supply-Chain Auditor &amp; SHA Auto-Pinner</title>
+    <meta
+      name="description"
+      content="Audit .github/workflows/*.yml for tj-actions CVE-2025-30066, GhostAction, Shai-Hulud, pull_request_target RCE, unpinned SHAs &amp; write-all permissions in your browser. 32 rules, 0 bytes uploaded, 0 GitHub OAuth."
+    />
+    <link rel="canonical" href="https://runnerproof.oriancy.com/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://runnerproof.oriancy.com/" />
+    <meta property="og:title" content="RunnerProof — 0-Upload GitHub Actions Supply-Chain Auditor" />
+    <meta
+      property="og:description"
+      content="32 deterministic rules (GHA001–GHA032), 2025–2026 supply-chain IOC scanner, SHA auto-pinner diff, SARIF 2.1.0 &amp; SOC 2 CC8.1 / EU CRA Art. 14 evidence pack."
+    />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="stylesheet" href="/styles.css" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "RunnerProof",
+        "url": "https://runnerproof.oriancy.com/",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "Any (Browser / Node.js 20+ CLI)",
+        "description": "100% client-side, zero-upload GitHub Actions security scanner, 40-char SHA auto-pinner, and 2025-2026 supply-chain IOC auditor (GHA001-GHA032).",
+        "offers": [
+          { "@type": "Offer", "name": "Free Browser Auditor", "price": "0", "priceCurrency": "USD" },
+          { "@type": "Offer", "name": "RunnerProof Pro — Solo CI/CD Auditor & CLI", "price": "49", "priceCurrency": "USD" },
+          { "@type": "Offer", "name": "RunnerProof Team — Org CI/CD Auditor & CRA/SOC 2 Pack", "price": "99", "priceCurrency": "USD" }
+        ],
+        "publisher": {
+          "@type": "Organization",
+          "name": "Oriancy (Sébastien Borne — EI)"
+        }
+      }
+    </script>
+  </head>
+  <body data-default-example="pwnRequest">
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="/">
+          <img src="/favicon.svg" alt="RunnerProof logo" width="28" height="28" />
+          <span>RunnerProof</span>
+        </a>
+        <nav class="top-nav" aria-label="Primary">
+          <a href="#scanner">Scanner</a>
+          <a href="/github-actions-security-scanner.html">32 Rules</a>
+          <a href="/github-actions-sha-pinning-checker.html">SHA Pinning &amp; IOCs</a>
+          <a href="#pricing">CLI &amp; Pro</a>
+          <a href="/support.html">Support</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <span class="kicker">Zero-Upload Browser Engine · 32 Rules (GHA001–GHA032)</span>
+      <h1>Audit GitHub Actions workflows for supply-chain exploits—100% in your browser.</h1>
+      <p class="lead">
+        Detect unpinned actions, <strong>tj-actions (CVE-2025-30066)</strong>, <strong>reviewdog (CVE-2025-30154)</strong>,
+        <strong>GhostAction</strong>, <strong>Shai-Hulud</strong>, <code>pull_request_target</code> RCE, script injection, and
+        <code>write-all</code> token exposure in seconds—with zero uploads and zero GitHub App OAuth.
+      </p>
+
+      <div class="trust-bar" aria-label="Security guarantees">
+        <span class="trust-pill">0 bytes uploaded</span>
+        <span class="trust-pill">0 network requests during scan</span>
+        <span class="trust-pill">No GitHub App OAuth</span>
+        <span class="trust-pill">EU CRA Art. 14 · SOC 2 CC8.1 · SLSA v1.0</span>
+      </div>
+
+      <section id="scanner" class="scanner-shell" aria-label="Interactive GitHub Actions workflow scanner">
+        <div class="example-row">
+          <button type="button" class="btn btn-secondary btn-sm" data-example="pwnRequest">
+            Example 1: Vulnerable PR Workflow (pull_request_target + injection)
+          </button>
+          <button type="button" class="btn btn-secondary btn-sm" data-example="supplyChainIoc">
+            Example 2: Unpinned Supply-Chain (tj-actions IOC)
+          </button>
+          <button type="button" class="btn btn-secondary btn-sm" data-example="hardenedClean">
+            Example 3: Hardened Clean Workflow (0 findings)
+          </button>
+        </div>
+
+        <div id="drop-zone" class="drop-zone">
+          <div>
+            <strong>Drop one or more <code>.github/workflows/*.yml</code> files here</strong> or paste YAML below.
+            Everything stays in browser memory (verify in DevTools Network tab).
+          </div>
+          <label class="btn btn-secondary btn-sm" for="workflow-file-input">
+            Choose YAML file(s)
+            <input id="workflow-file-input" type="file" accept=".yml,.yaml" multiple hidden />
+          </label>
+        </div>
+
+        <div style="margin-bottom:8px;">
+          <label for="filename-input" class="finding-meta" style="display:block;margin-bottom:4px;">Workflow path</label>
+          <input
+            id="filename-input"
+            class="pro-input"
+            type="text"
+            value=".github/workflows/pr-labeler.yml"
+            style="width:100%;max-width:420px;"
+          />
+        </div>
+
+        <label for="yaml-input" class="finding-meta" style="display:block;margin-bottom:4px;">Workflow YAML</label>
+        <textarea id="yaml-input" class="yaml-input" spellcheck="false" aria-label="GitHub Actions workflow YAML"></textarea>
+
+        <div class="scanner-actions">
+          <div style="display:flex;flex-wrap:wrap;gap:8px;">
+            <button id="run-scan-btn" type="button" class="btn btn-primary">Run 32-Rule Audit (Local)</button>
+            <button id="download-json-btn" type="button" class="btn btn-secondary">Download Audit Summary (.json)</button>
+            <button id="copy-diff-btn" type="button" class="btn btn-secondary">Copy Hardened YAML Diff</button>
+          </div>
+          <span class="finding-meta">Deterministic YAML AST · WebCrypto SHA-256</span>
+        </div>
+
+        <div id="scan-results" aria-live="polite" style="margin-top:16px;"></div>
+
+        <h3 style="margin-top:24px;">Offline Hardened YAML Patch (Unified Diff)</h3>
+        <p id="diff-meta" class="finding-meta" style="margin:0 0 8px;"></p>
+        <pre id="yaml-diff-output" class="diff-block"></pre>
+
+        <div class="pro-bar">
+          <strong>Unlock Pro Auditor Exports in Browser (Polar.sh License Key · 0 Backend)</strong>
+          <p class="finding-meta" style="margin:4px 0 0;">
+            Enter your <code>RNPR-*</code> license key to unlock local SARIF 2.1.0, EU CRA / SOC 2 Markdown Dossier, anti-injection CSV, and <code>MANIFEST.sha256</code> directly in this page. Only the key validates against <code>api.polar.sh</code>; your YAML never leaves the browser.
+          </p>
+          <div class="pro-form">
+            <input
+              id="polar-license-input"
+              class="pro-input"
+              type="text"
+              placeholder="RNPR-XXXX-XXXX-XXXX"
+              aria-label="Polar.sh Pro License Key"
+            />
+            <button id="validate-license-btn" type="button" class="btn btn-secondary">Unlock Pro Exports</button>
+          </div>
+          <p id="license-status" class="finding-meta" style="margin:8px 0 0;"></p>
+          <div id="pro-export-row" class="cta-row" hidden>
+            <button id="export-sarif-btn" type="button" class="btn btn-primary btn-sm">Download SARIF 2.1.0</button>
+            <button id="export-md-btn" type="button" class="btn btn-secondary btn-sm">Download Auditor Dossier (.md)</button>
+            <button id="export-csv-btn" type="button" class="btn btn-secondary btn-sm">Download Findings (.csv)</button>
+            <button id="export-manifest-btn" type="button" class="btn btn-secondary btn-sm">Download MANIFEST.sha256</button>
+          </div>
+        </div>
+      </section>
+
+      <h2 id="pricing">One-Time CLI &amp; Auditor Packs (No Subscription · Private Repos Included)</h2>
+      <p class="lead">
+        Enterprise CI/CD security platforms require GitHub App OAuth and start at $3,780–$30,000+/year for private repositories.
+        RunnerProof runs 100% locally for a single one-time payment handled by Polar.sh (Merchant of Record with VAT/Sales Tax invoicing).
+      </p>
+
+      <div class="pricing-grid">
+        <div class="price-card">
+          <div>
+            <span class="kicker" style="margin-bottom:8px;">Free Forever</span>
+            <h3>Browser Auditor</h3>
+            <div class="price-tag">$0</div>
+            <div class="price-sub">No login · no email gate · 0 bytes sent</div>
+            <ul>
+              <li>All 32 deterministic rules (<code>GHA001–GHA032</code>)</li>
+              <li>2025–2026 IOC scanner (<code>tj-actions</code>, <code>reviewdog</code>, <code>GhostAction</code>, <code>Shai-Hulud</code>)</li>
+              <li>Blast-radius summary &amp; offline SHA diff preview</li>
+              <li>SHA-256 sealed JSON summary export</li>
+            </ul>
+          </div>
+          <a class="btn btn-secondary" href="#scanner">Use Free Scanner Above</a>
+        </div>
+
+        <div class="price-card featured">
+          <div>
+            <span class="kicker" style="margin-bottom:8px;">Solo · 3 Activations</span>
+            <h3>RunnerProof Pro — Solo CLI</h3>
+            <div class="price-tag">$49</div>
+            <div class="price-sub">One-time payment · zero subscription · RNPR-* key</div>
+            <ul>
+              <li>Zero-dependency <code>runnerproof-cli</code> (Node.js &ge; 20)</li>
+              <li>Local SHA Auto-Pinner (<code>--fix --resolve-remote</code> via <code>git ls-remote</code> for public &amp; private repos)</li>
+              <li><strong>SARIF 2.1.0</strong> export for GitHub Code Scanning</li>
+              <li><strong>SOC 2 CC8.1 / SLSA / EU CRA Art. 14</strong> Markdown + anti-injection CSV + <code>MANIFEST.sha256</code></li>
+              <li>14-day offline license grace cache</li>
+            </ul>
+          </div>
+          <a
+            class="btn btn-primary"
+            href="https://buy.polar.sh/polar_cl_R1Dv8vy1a8cYwpaF0p3oyocRHiqEk0jpfm6Cu1Jpv4n"
+          >
+            Buy Solo License ($49 One-Time)
+          </a>
+        </div>
+
+        <div class="price-card">
+          <div>
+            <span class="kicker" style="margin-bottom:8px;">Team · 15 Activations</span>
+            <h3>RunnerProof Team &amp; CRA/SOC 2 Pack</h3>
+            <div class="price-tag">$99</div>
+            <div class="price-sub">One-time payment · workstations + CI runners</div>
+            <ul>
+              <li>Everything in Solo + <strong>15 machine activations</strong></li>
+              <li>Multi-repo org scan mode (<code>--repos-dir</code>)</li>
+              <li>GitHub Org SHA-pinning policy &amp; API evidence checklist</li>
+              <li><code>renovate.json</code> + <code>dependabot.yml</code> (7-day anti-worm cooldown)</li>
+              <li>SOC 2 CC8.1 / EU CRA crosswalk + 15 Enterprise RFP security answers + PR SARIF gate workflow</li>
+            </ul>
+          </div>
+          <a
+            class="btn btn-primary"
+            href="https://buy.polar.sh/polar_cl_0hOgebsvGIL4pPcvVWDS0m5LC7EIFxrVRcalc416Y0j"
+          >
+            Buy Team Pack ($99 One-Time)
+          </a>
+        </div>
+      </div>
+
+      <h2>Honest Comparison: When to Use FOSS (zizmor / pinact) vs RunnerProof</h2>
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Capability</th>
+              <th>zizmor + pinact (FOSS)</th>
+              <th>StepSecurity / Aikido (SaaS)</th>
+              <th>RunnerProof ($0 / $49 / $99)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Private repo pricing</td>
+              <td>$0 (self-wired Rust + Go CLIs)</td>
+              <td>$3,780–$30,000+/yr Enterprise</td>
+              <td><strong>$0 web · $49 Solo · $99 Team one-time</strong></td>
+            </tr>
+            <tr>
+              <td>Zero-install 0-upload browser triage</td>
+              <td>No (local binary install)</td>
+              <td>No (requires GitHub App OAuth)</td>
+              <td><strong>Yes — 0 bytes sent, verifiable in DevTools</strong></td>
+            </tr>
+            <tr>
+              <td>2025–2026 IOCs (tj-actions, reviewdog, GhostAction, Shai-Hulud)</td>
+              <td>Partial / manual rules</td>
+              <td>Yes (runtime agent)</td>
+              <td><strong>Built-in deterministic rules GHA007–GHA010</strong></td>
+            </tr>
+            <tr>
+              <td>SOC 2 CC8.1 / EU CRA Art. 14 Auditor Dossier + MANIFEST.sha256</td>
+              <td>No (DIY reporting)</td>
+              <td>Enterprise tier</td>
+              <td><strong>Included out of the box</strong></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap footer-row">
+        <div>
+          Sébastien Borne — EI (d/b/a Oriancy) · SIREN 889 882 015 · Saint-Symphorien-d'Ozon, 69360, France ·
+          <a href="mailto:support@oriancy.com">support@oriancy.com</a>
+        </div>
+        <div class="footer-links">
+          <a href="/github-actions-security-scanner.html">32 Rules</a>
+          <a href="/github-actions-sha-pinning-checker.html">SHA Pinning</a>
+          <a href="/privacy.html">Privacy</a>
+          <a href="/support.html">Support</a>
+          <a href="/llms.txt">llms.txt</a>
+        </div>
+      </div>
+    </footer>
+
+    <script src="/runnerproof-bundle.js"></script>
+    <script src="/scanner-ui.js"></script>
+  </body>
+</html>

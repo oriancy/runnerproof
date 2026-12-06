@@ -1,0 +1,20 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": [
+    "config:recommended",
+    "helpers:pinGitHubActionDigestsToSemver"
+  ],
+  "minimumReleaseAge": "7 days",
+  "github-actions": {
+    "pinDigests": true,
+    "minimumReleaseAge": "7 days"
+  },
+  "packageRules": [
+    {
+      "matchManagers": ["github-actions"],
+      "groupName": "github-actions-pinned",
+      "schedule": ["before 6am on Monday"],
+      "automerge": false
+    }
+  ]
+}
