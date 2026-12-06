@@ -274,6 +274,54 @@
         </div>
       </div>
 
+      <h2>Step-by-Step CVE &amp; Remediation Guides (With 0-Upload Scanner)</h2>
+      <div class="pricing-grid">
+        <div class="price-card">
+          <div>
+            <span class="kicker" style="margin-bottom:8px;">CVE-2025-30066 · CVE-2025-30154</span>
+            <h3>Fix <code>tj-actions/changed-files</code> &amp; <code>reviewdog</code></h3>
+            <p class="finding-msg">
+              IOC SHAs, native <code>git diff</code> replacement, and 40-char SHA auto-pinning guide for
+              <code>GHA007</code> and <code>GHA008</code>.
+            </p>
+          </div>
+          <a class="btn btn-secondary" href="/fix-tj-actions-changed-files-cve-2025-30066.html">Read CVE-2025-30066 Fix Guide</a>
+        </div>
+        <div class="price-card">
+          <div>
+            <span class="kicker" style="margin-bottom:8px;">CWE-78 · CWE-74 · GHA013–015</span>
+            <h3>Fix GitHub Actions Script Injection</h3>
+            <p class="finding-msg">
+              Stop <code>${{ github.event.* }}</code> shell RCE and <code>$GITHUB_ENV</code> poisoning using safe
+              step-level <code>env:</code> bindings.
+            </p>
+          </div>
+          <a class="btn btn-secondary" href="/fix-github-actions-script-injection.html">Read Script Injection Guide</a>
+        </div>
+        <div class="price-card">
+          <div>
+            <span class="kicker" style="margin-bottom:8px;">CWE-250 · CWE-522 · GHA017–020</span>
+            <h3>Fix <code>permissions: write-all</code></h3>
+            <p class="finding-msg">
+              Enforce least-privilege <code>GITHUB_TOKEN</code> scopes and <code>persist-credentials: false</code> on
+              every <code>actions/checkout</code> step.
+            </p>
+          </div>
+          <a class="btn btn-secondary" href="/fix-github-actions-permissions-write-all.html">Read Permissions Fix Guide</a>
+        </div>
+        <div class="price-card">
+          <div>
+            <span class="kicker" style="margin-bottom:8px;">SOC 2 CC8.1 · EU CRA Art. 14</span>
+            <h3>SOC 2 CC8.1 &amp; EU CRA Evidence Guide</h3>
+            <p class="finding-msg">
+              Environment approval gates (<code>GHA030</code>), SLSA build provenance (<code>GHA031</code>), and
+              SHA-256 sealed audit dossiers.
+            </p>
+          </div>
+          <a class="btn btn-secondary" href="/github-actions-soc2-cc81-evidence-guide.html">Read SOC 2 / CRA Guide</a>
+        </div>
+      </div>
+
       <h2>Honest Comparison: When to Use FOSS (zizmor / pinact) vs RunnerProof</h2>
       <div class="table-scroll">
         <table class="data-table">

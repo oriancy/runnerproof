@@ -104,4 +104,41 @@ describe("Site SEO Pages, Compliance Matrix & Internal Linking", () => {
     assert.ok(indexHtml.includes("https://oriancy.com/"));
     assert.ok(llms.includes("https://oriancy.com/"));
   });
+
+  it("Wave 4 CVE & remediation guides exist with TechArticle + FAQPage JSON-LD, embedded scanner, Polar CTAs, Quartet links, and sitemap/llms/index coverage", () => {
+    const QUARTET_SOLO = "https://buy.polar.sh/polar_cl_xiP6MgTNEa7FvtiUf53Vh8FB3UvMM1QYjR0mH0VbT6Y";
+    const QUARTET_TEAM = "https://buy.polar.sh/polar_cl_hnJpkutnVnBghDVEi8mMHl9kWItLkTCf6kN440UiWh1";
+    const guides = [
+      "fix-tj-actions-changed-files-cve-2025-30066.html",
+      "fix-github-actions-script-injection.html",
+      "fix-github-actions-permissions-write-all.html",
+      "github-actions-soc2-cc81-evidence-guide.html",
+    ];
+    const indexHtml = fs.readFileSync(path.join(SITE_DIR, "index.html"), "utf8");
+    const sitemap = fs.readFileSync(path.join(SITE_DIR, "sitemap.xml"), "utf8");
+    const llms = fs.readFileSync(path.join(SITE_DIR, "llms.txt"), "utf8");
+
+    for (const file of guides) {
+      const fullPath = path.join(SITE_DIR, file);
+      assert.ok(fs.existsSync(fullPath), `Missing site/${file}`);
+      const html = fs.readFileSync(fullPath, "utf8");
+      assert.ok(html.includes(`<link rel="canonical" href="https://runnerproof.oriancy.com/${file}" />`), `Canonical mismatch in ${file}`);
+      assert.ok(html.includes('<script src="/runnerproof-bundle.js"></script>'), `Missing bundle in ${file}`);
+      assert.ok(html.includes('<script src="/scanner-ui.js"></script>'), `Missing scanner-ui in ${file}`);
+      assert.ok(html.includes(SOLO_CTA), `Missing Solo CTA in ${file}`);
+      assert.ok(html.includes(TEAM_CTA), `Missing Team CTA in ${file}`);
+      assert.ok(html.includes(QUARTET_SOLO), `Missing Quartet Solo CTA in ${file}`);
+      assert.ok(html.includes(QUARTET_TEAM), `Missing Quartet Team CTA in ${file}`);
+      assert.ok(html.includes('data-cta="free-scan"'), `Missing hero free-scan CTA in ${file}`);
+      assert.ok(html.includes('data-cta="paid-pro"'), `Missing hero paid-pro CTA in ${file}`);
+
+      const ld = extractJsonLd(html);
+      assert.ok(ld.some((b) => b["@type"] === "TechArticle"), `Missing TechArticle JSON-LD in ${file}`);
+      assert.ok(ld.some((b) => b["@type"] === "FAQPage" && Array.isArray(b.mainEntity) && b.mainEntity.length >= 3), `Missing FAQPage JSON-LD in ${file}`);
+
+      assert.ok(indexHtml.includes(file), `index.html missing link to ${file}`);
+      assert.ok(sitemap.includes(`https://runnerproof.oriancy.com/${file}`), `sitemap.xml missing ${file}`);
+      assert.ok(llms.includes(`https://runnerproof.oriancy.com/${file}`), `llms.txt missing ${file}`);
+    }
+  });
 });

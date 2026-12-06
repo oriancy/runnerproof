@@ -144,9 +144,26 @@
     runAudit();
   }
 
+  function loadSnippet(snippetId, filenameOverride) {
+    const tpl = document.getElementById(snippetId);
+    if (!tpl) return;
+    uploadedBatch = [];
+    const text = tpl.content ? tpl.content.textContent : tpl.textContent || "";
+    yamlEl.value = text.replace(/^\r?\n/, "").trimEnd();
+    const fname = filenameOverride || tpl.getAttribute("data-filename") || ".github/workflows/ci.yml";
+    if (filenameEl) filenameEl.value = fname;
+    runAudit();
+  }
+
   document.querySelectorAll("[data-example]").forEach((btn) => {
     btn.addEventListener("click", () => {
       loadExample(btn.getAttribute("data-example"));
+    });
+  });
+
+  document.querySelectorAll("[data-snippet]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      loadSnippet(btn.getAttribute("data-snippet"), btn.getAttribute("data-filename"));
     });
   });
 
@@ -275,7 +292,12 @@
     });
   }
 
-  // Auto-load initial example on page boot (0 network requests!)
-  const defaultExample = document.body.getAttribute("data-default-example") || "pwnRequest";
-  loadExample(defaultExample);
+  // Auto-load initial snippet or example on page boot (0 network requests!)
+  const initialSnippet = document.body.getAttribute("data-initial-snippet");
+  if (initialSnippet && document.getElementById(initialSnippet)) {
+    loadSnippet(initialSnippet);
+  } else {
+    const defaultExample = document.body.getAttribute("data-default-example") || "pwnRequest";
+    loadExample(defaultExample);
+  }
 })();

@@ -1,0 +1,448 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>How to Fix GitHub Actions permissions: write-all &amp; persist-credentials | RunnerProof</title>
+    <meta
+      name="description"
+      content="Replace permissions: write-all (GHA018) and missing permissions blocks (GHA017) with least-privilege GITHUB_TOKEN scopes and persist-credentials: false (GHA020). Free 0-upload browser auditor + diff generator."
+    />
+    <link rel="canonical" href="https://runnerproof.oriancy.com/fix-github-actions-permissions-write-all.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://runnerproof.oriancy.com/fix-github-actions-permissions-write-all.html" />
+    <meta property="og:title" content="How to Fix GitHub Actions permissions: write-all &amp; persist-credentials" />
+    <meta
+      property="og:description"
+      content="Lock down GITHUB_TOKEN least-privilege permissions (GHA017–GHA022) and stop credential persistence in .git/config (GHA020). Audit private YAML locally with 0 bytes uploaded."
+    />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="stylesheet" href="/styles.css" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "TechArticle",
+        "headline": "How to Fix GitHub Actions permissions: write-all and Missing persist-credentials: false",
+        "description": "Least-privilege GITHUB_TOKEN remediation guide covering GHA017, GHA018, GHA019, GHA020, and GHA022 with exact YAML before/after diffs and an embedded 0-upload scanner.",
+        "url": "https://runnerproof.oriancy.com/fix-github-actions-permissions-write-all.html",
+        "mainEntityOfPage": "https://runnerproof.oriancy.com/fix-github-actions-permissions-write-all.html",
+        "datePublished": "2026-12-06",
+        "dateModified": "2026-12-06",
+        "proficiencyLevel": "Intermediate",
+        "dependencies": "GitHub Actions",
+        "author": {
+          "@type": "Organization",
+          "name": "Oriancy",
+          "url": "https://oriancy.com/"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "Oriancy (Sébastien Borne — EI)",
+          "url": "https://oriancy.com/"
+        }
+      }
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Why is permissions: write-all (or omitting permissions:) dangerous in GitHub Actions?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "permissions: write-all grants the job's GITHUB_TOKEN write access to repository contents, packages, pull requests, releases, issues, and deployments. If any dependency, test script, or third-party action is compromised, the attacker can push malicious commits, publish poisoned releases, or exfiltrate private code."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why should actions/checkout always set persist-credentials: false?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "By default, actions/checkout writes the runner's GITHUB_TOKEN into .git/config on disk. Any subsequent build script, npm postinstall hook, or compromised test can read .git/config and reuse the token. Setting persist-credentials: false removes the stored token immediately after checkout."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Where should I declare write permissions when a single job needs to publish or comment?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Set top-level workflow permissions to contents: read (or permissions: {}) as a strict default, then grant the narrowest write scope (for example packages: write or pull-requests: write) strictly on the single job that requires it."
+            }
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body data-initial-snippet="snippet-perms-vuln">
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="/">
+          <img src="/favicon.svg" alt="RunnerProof logo" width="28" height="28" />
+          <span>RunnerProof</span>
+        </a>
+        <nav class="top-nav" aria-label="Primary">
+          <a href="/">Scanner</a>
+          <a href="/github-actions-security-scanner.html">32 Rules</a>
+          <a href="/github-actions-sha-pinning-checker.html">SHA &amp; IOCs</a>
+          <a href="/pull-request-target-rce-checker.html">PR Target RCE</a>
+          <a href="/eu-cra-cicd-compliance-2026.html">EU CRA / SOC 2</a>
+          <a href="/support.html">Support</a>
+        </nav>
+        <a
+          class="header-pro-cta"
+          href="https://buy.polar.sh/polar_cl_R1Dv8vy1a8cYwpaF0p3oyocRHiqEk0jpfm6Cu1Jpv4n"
+          rel="noopener"
+        >
+          Pro $49
+        </a>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <span class="kicker">CWE-250 · CWE-522 · GHA017 · GHA018 · GHA020</span>
+      <h1>Fix GitHub Actions <code>permissions: write-all</code> &amp; <code>persist-credentials: false</code></h1>
+      <p class="lead">
+        Eliminate over-privileged <code>GITHUB_TOKEN</code> blast radius (<code>GHA017</code>, <code>GHA018</code>)
+        and stop <code>actions/checkout</code> from caching credentials in <code>.git/config</code>
+        (<code>GHA020</code>). Audit your private workflows locally—<strong>0 bytes uploaded</strong>.
+      </p>
+
+      <div class="hero-cta-row">
+        <a class="btn btn-primary hero-cta" href="#scanner" data-cta="free-scan">Scan Workflow (0 Upload)</a>
+        <a
+          class="btn btn-green hero-cta"
+          href="https://buy.polar.sh/polar_cl_R1Dv8vy1a8cYwpaF0p3oyocRHiqEk0jpfm6Cu1Jpv4n"
+          rel="noopener"
+          data-cta="paid-pro"
+        >
+          Pro CLI Pack $49 &rarr;
+        </a>
+      </div>
+      <p class="hero-polar-note">
+        0 bytes uploaded · 0 GitHub OAuth · One-time local CLI &amp; automated hardening diff via Polar.sh.
+      </p>
+
+      <div class="trust-bar" aria-label="Security guarantees">
+        <span class="trust-pill">Least-Privilege GITHUB_TOKEN (GHA017/018)</span>
+        <span class="trust-pill">persist-credentials: false (GHA020)</span>
+        <span class="trust-pill">SOC 2 CC6.3 / CC8.1 · CIS GHA</span>
+        <span class="trust-pill">0 Network Requests During Scan</span>
+      </div>
+
+      <section id="scanner" class="scanner-shell" aria-label="Interactive GitHub Actions Permissions Scanner">
+        <div class="example-row">
+          <button
+            type="button"
+            class="btn btn-secondary btn-sm"
+            data-snippet="snippet-perms-vuln"
+            data-filename=".github/workflows/build-and-test.yml"
+          >
+            Vulnerable: permissions: write-all + default checkout (GHA018/020)
+          </button>
+          <button
+            type="button"
+            class="btn btn-secondary btn-sm"
+            data-snippet="snippet-perms-fixed"
+            data-filename=".github/workflows/build-and-test.yml"
+          >
+            Fixed: contents: read + persist-credentials: false (0 findings)
+          </button>
+        </div>
+
+        <div id="drop-zone" class="drop-zone">
+          <div>
+            <strong>Drop private <code>.github/workflows/*.yml</code> files here</strong> or paste YAML below to check
+            <code>GITHUB_TOKEN</code> permissions and generate an offline hardening diff.
+          </div>
+          <label class="btn btn-secondary btn-sm" for="workflow-file-input">
+            Choose YAML file(s)
+            <input id="workflow-file-input" type="file" accept=".yml,.yaml" multiple hidden />
+          </label>
+        </div>
+
+        <input id="filename-input" type="hidden" value=".github/workflows/build-and-test.yml" />
+        <label for="yaml-input" class="finding-meta" style="display:block;margin-bottom:4px;">Workflow YAML</label>
+        <textarea id="yaml-input" class="yaml-input" spellcheck="false" aria-label="GitHub Actions workflow YAML"></textarea>
+
+        <div class="scanner-actions">
+          <div style="display:flex;flex-wrap:wrap;gap:8px;">
+            <button id="run-scan-btn" type="button" class="btn btn-primary">Audit Token Permissions (Local)</button>
+            <button id="copy-diff-btn" type="button" class="btn btn-secondary">Copy Hardened YAML Diff</button>
+            <button id="download-json-btn" type="button" class="btn btn-secondary">Download JSON Summary</button>
+          </div>
+          <span class="finding-meta">Deterministic YAML AST · 0 bytes sent</span>
+        </div>
+
+        <div id="scan-results" aria-live="polite" style="margin-top:16px;"></div>
+
+        <h3 style="margin-top:22px;">Offline Hardened YAML Diff Preview</h3>
+        <p id="diff-meta" class="finding-meta" style="margin:0 0 8px;"></p>
+        <pre id="yaml-diff-output" class="diff-block"></pre>
+      </section>
+
+      <h2>Vulnerable vs. Least-Privilege Permissions YAML</h2>
+      <p>
+        Setting <code>permissions: write-all</code> hands every build tool and transitive npm/Python postinstall hook
+        full repository write access. Declare <code>permissions: contents: read</code> at the workflow root, scope write
+        grants to specific jobs only, and set <code>persist-credentials: false</code> on <code>actions/checkout</code>.
+      </p>
+
+      <div class="compare-grid">
+        <div class="compare-card compare-bad">
+          <span class="compare-label">Vulnerable · GHA018 · GHA020 · GHA001 · GHA028</span>
+          <pre class="diff-block">name: Build and Test
+on:
+  pull_request:
+    branches: [main]
+
+permissions: write-all
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - run: npm ci && npm test</pre>
+        </div>
+
+        <div class="compare-card compare-good">
+          <span class="compare-label">Hardened · 100/100 (Grade A · 0 Findings)</span>
+          <pre class="diff-block">name: Build and Test
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@39370e3970a6d050c480ffad7ff0ed4d3fdee5af # v4.1.0
+        with:
+          node-version: "20"
+      - run: npm ci && npm test</pre>
+        </div>
+      </div>
+
+      <h2>GitHub Actions Token &amp; Credential Rules Checked</h2>
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Rule</th>
+              <th>CWE</th>
+              <th>Misconfiguration</th>
+              <th>Least-Privilege Fix</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>GHA017</code></td>
+              <td>CWE-250</td>
+              <td>Missing top-level or job-level <code>permissions:</code> block</td>
+              <td>Add explicit <code>permissions: { contents: read }</code> at workflow root.</td>
+            </tr>
+            <tr>
+              <td><code>GHA018</code></td>
+              <td>CWE-250</td>
+              <td><code>permissions: write-all</code> granted to workflow or job</td>
+              <td>Replace with minimal per-job scopes (e.g., <code>contents: read</code>, <code>packages: write</code>).</td>
+            </tr>
+            <tr>
+              <td><code>GHA019</code></td>
+              <td>CWE-269</td>
+              <td>High-risk write permission granted on untrusted PR trigger</td>
+              <td>Keep PR test jobs read-only; isolate write actions into gated workflows.</td>
+            </tr>
+            <tr>
+              <td><code>GHA020</code></td>
+              <td>CWE-522</td>
+              <td><code>actions/checkout</code> omits <code>persist-credentials: false</code></td>
+              <td>Set <code>persist-credentials: false</code> so <code>.git/config</code> never stores the token.</td>
+            </tr>
+            <tr>
+              <td><code>GHA022</code></td>
+              <td>CWE-269</td>
+              <td><code>id-token: write</code> declared globally at top-level</td>
+              <td>Move <code>id-token: write</code> strictly into the single deploy/attestation job that mints OIDC JWTs.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Enforce Least-Privilege Permissions Across Every Repo Locally</h2>
+      <p>
+        Audit every repository folder in one command with <code>runnerproof-cli --repos-dir</code> and export SARIF
+        2.1.0 plus an auditor-signed SOC 2 CC8.1 / EU CRA Art. 14 dossier:
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://buy.polar.sh/polar_cl_R1Dv8vy1a8cYwpaF0p3oyocRHiqEk0jpfm6Cu1Jpv4n" rel="noopener">
+          Buy RunnerProof Solo CLI ($49 One-Time)
+        </a>
+        <a class="btn btn-green" href="https://buy.polar.sh/polar_cl_0hOgebsvGIL4pPcvVWDS0m5LC7EIFxrVRcalc416Y0j" rel="noopener">
+          Buy RunnerProof Team &amp; CRA/SOC 2 Pack ($99 One-Time)
+        </a>
+      </div>
+
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq-list">
+        <div class="faq-item">
+          <h3>Why is <code>permissions: write-all</code> dangerous in GitHub Actions?</h3>
+          <p>
+            It grants the runner's <code>GITHUB_TOKEN</code> write access to repository contents, releases, packages,
+            and deployments—turning any compromised test or dependency into full repository takeover.
+          </p>
+        </div>
+        <div class="faq-item">
+          <h3>Why should <code>actions/checkout</code> always set <code>persist-credentials: false</code>?</h3>
+          <p>
+            Without it, <code>actions/checkout</code> leaves the <code>GITHUB_TOKEN</code> inside <code>.git/config</code>,
+            allowing any later script or malicious package hook to extract and replay the token.
+          </p>
+        </div>
+        <div class="faq-item">
+          <h3>How should I grant write permissions when only one job deploys?</h3>
+          <p>
+            Set workflow-level <code>permissions: contents: read</code> as a safe default, then add specific write
+            scopes only inside the single deploy or release job protected by a GitHub environment gate.
+          </p>
+        </div>
+      </div>
+
+      <h2>Related GitHub Actions Remediation Guides</h2>
+      <div class="pricing-grid">
+        <div class="price-card">
+          <div>
+            <h3>CVE-2025-30066 &amp; reviewdog Fix</h3>
+            <p class="finding-msg">Audit <code>tj-actions/changed-files</code> and <code>reviewdog/action-setup</code> IOCs and auto-pin 40-char SHAs.</p>
+          </div>
+          <a class="btn btn-secondary" href="/fix-tj-actions-changed-files-cve-2025-30066.html">Read CVE-2025-30066 Guide</a>
+        </div>
+        <div class="price-card">
+          <div>
+            <h3>Script Injection Remediation</h3>
+            <p class="finding-msg">Move <code>${{ github.event.* }}</code> expressions into safe <code>env:</code> bindings to eliminate shell RCE.</p>
+          </div>
+          <a class="btn btn-secondary" href="/fix-github-actions-script-injection.html">Read Script Injection Guide</a>
+        </div>
+        <div class="price-card">
+          <div>
+            <h3>SOC 2 CC8.1 &amp; EU CRA Guide</h3>
+            <p class="finding-msg">Generate tamper-evident CI/CD audit evidence packs for SOC 2 CC8.1 and EU CRA Art. 14.</p>
+          </div>
+          <a class="btn btn-secondary" href="/github-actions-soc2-cc81-evidence-guide.html">Read SOC 2 / CRA Guide</a>
+        </div>
+      </div>
+
+      <section class="quartet-band" aria-label="Oriancy Local Security Quartet">
+        <div class="quartet-head">
+          <h2>Oriancy Local Security Quartet</h2>
+          <span class="quartet-kicker">4 Zero-Upload Scanners · 1 One-Time Bundle</span>
+        </div>
+        <div class="quartet-grid">
+          <a class="quartet-item" href="https://stackguard.oriancy.com/" rel="noopener">
+            <strong>StackGuard</strong>
+            <span>MCP, n8n, Docker Compose, Caddy &amp; Traefik local security scanner (72 rules).</span>
+          </a>
+          <a class="quartet-item" href="https://complyproof.oriancy.com/" rel="noopener">
+            <strong>ComplyProof</strong>
+            <span>EU AI Act, AI-BOM &amp; DORA ICT third-party readiness scanner (0 upload).</span>
+          </a>
+          <a class="quartet-item" href="https://leastproof.oriancy.com/" rel="noopener">
+            <strong>LeastProof</strong>
+            <span>AWS IAM &amp; Terraform least-privilege, S3 &amp; SOC 2 CC6.1 auditor (36 rules).</span>
+          </a>
+        </div>
+        <div class="quartet-bundle">
+          <span><strong>DevSecOps Quartet Bundle</strong> — All 4 local CLIs &amp; auditor packs on one-time Polar licenses · <a href="https://oriancy.com/" rel="noopener">oriancy.com</a></span>
+          <div class="quartet-actions">
+            <a class="quartet-cta quartet-cta-primary" href="https://buy.polar.sh/polar_cl_xiP6MgTNEa7FvtiUf53Vh8FB3UvMM1QYjR0mH0VbT6Y" rel="noopener">Solo $139 · Save $47</a>
+            <a class="quartet-cta quartet-cta-green" href="https://buy.polar.sh/polar_cl_hnJpkutnVnBghDVEi8mMHl9kWItLkTCf6kN440UiWh1" rel="noopener">Team $249 · Save $147</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <template id="snippet-perms-vuln" data-filename=".github/workflows/build-and-test.yml">name: Build and Test
+on:
+  pull_request:
+    branches: [main]
+
+permissions: write-all
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - run: npm ci && npm test</template>
+
+    <template id="snippet-perms-fixed" data-filename=".github/workflows/build-and-test.yml">name: Build and Test
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@39370e3970a6d050c480ffad7ff0ed4d3fdee5af # v4.1.0
+        with:
+          node-version: "20"
+      - run: npm ci && npm test</template>
+
+    <footer class="site-footer">
+      <div class="wrap footer-row">
+        <div>
+          Sébastien Borne — EI (d/b/a <a href="https://oriancy.com/">Oriancy</a>) · SIREN 889 882 015 · Saint-Symphorien-d'Ozon, 69360, France ·
+          <a href="mailto:support@oriancy.com">support@oriancy.com</a>
+        </div>
+        <div class="footer-links">
+          <a href="/">Scanner</a>
+          <a href="/github-actions-security-scanner.html">32 Rules</a>
+          <a href="/github-actions-sha-pinning-checker.html">SHA &amp; IOCs</a>
+          <a href="/pull-request-target-rce-checker.html">PR Target RCE</a>
+          <a href="/eu-cra-cicd-compliance-2026.html">EU CRA / SOC 2</a>
+          <a href="/privacy.html">Privacy</a>
+          <a href="/support.html">Support</a>
+        </div>
+      </div>
+    </footer>
+
+    <script src="/runnerproof-bundle.js"></script>
+    <script src="/scanner-ui.js"></script>
+  </body>
+</html>

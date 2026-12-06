@@ -1,0 +1,451 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>GitHub Actions SOC 2 CC8.1 &amp; EU CRA Art. 14 Audit Evidence Guide | RunnerProof</title>
+    <meta
+      name="description"
+      content="Step-by-step guide and 0-upload browser auditor to generate SOC 2 CC8.1 change-management and EU CRA Art. 14 CI/CD audit evidence: 40-char SHA pinning, environment gates, SLSA attestations, SARIF 2.1.0, and MANIFEST.sha256."
+    />
+    <link rel="canonical" href="https://runnerproof.oriancy.com/github-actions-soc2-cc81-evidence-guide.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://runnerproof.oriancy.com/github-actions-soc2-cc81-evidence-guide.html" />
+    <meta property="og:title" content="GitHub Actions SOC 2 CC8.1 &amp; EU CRA Art. 14 Audit Evidence Guide" />
+    <meta
+      property="og:description"
+      content="Produce deterministic, SHA-256 sealed GitHub Actions audit evidence for SOC 2 CC8.1, EU CRA Art. 14, and SLSA v1.0 with zero uploads and zero SaaS OAuth."
+    />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="stylesheet" href="/styles.css" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "TechArticle",
+        "headline": "GitHub Actions SOC 2 CC8.1 and EU CRA Article 14 CI/CD Audit Evidence Guide",
+        "description": "Practical implementation guide for producing deterministic, SHA-256 sealed GitHub Actions evidence for SOC 2 CC8.1 change management, EU CRA Article 14 vulnerability reporting readiness, and SLSA v1.0 build provenance.",
+        "url": "https://runnerproof.oriancy.com/github-actions-soc2-cc81-evidence-guide.html",
+        "mainEntityOfPage": "https://runnerproof.oriancy.com/github-actions-soc2-cc81-evidence-guide.html",
+        "datePublished": "2026-12-06",
+        "dateModified": "2026-12-06",
+        "proficiencyLevel": "Intermediate",
+        "dependencies": "GitHub Actions, SLSA v1.0, Node.js 20+",
+        "author": {
+          "@type": "Organization",
+          "name": "Oriancy",
+          "url": "https://oriancy.com/"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "Oriancy (Sébastien Borne — EI)",
+          "url": "https://oriancy.com/"
+        }
+      }
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What evidence do SOC 2 CC8.1 auditors ask for on GitHub Actions release pipelines?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "SOC 2 CC8.1 (Change Management) auditors verify that production releases require authorized approval gates (GitHub Environments with required reviewers), immutable build dependencies (40-char SHA-pinned actions), least-privilege CI tokens, and tamper-evident scan logs proving no unapproved workflow changes reached production."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How does EU CRA Article 14 intersect with GitHub Actions security?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Active since September 11, 2026, EU Cyber Resilience Act Article 14 requires 24-hour early warning and 72-hour vulnerability notification to ENISA for actively exploited vulnerabilities in digital products. Automated IOC scanning (CVE-2025-30066, CVE-2025-30154, GhostAction, Shai-Hulud) plus SLSA build provenance attestations provide auditable proof of CI/CD integrity."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why seal CI/CD audit dossiers with MANIFEST.sha256?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "A cryptographic SHA-256 manifest hashing the SARIF report, Markdown dossier, and CSV findings lets external SOC 2 or ISO 27001 auditors independently verify that evidence artifacts were not edited after generation."
+            }
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body data-initial-snippet="snippet-soc2-vuln">
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="/">
+          <img src="/favicon.svg" alt="RunnerProof logo" width="28" height="28" />
+          <span>RunnerProof</span>
+        </a>
+        <nav class="top-nav" aria-label="Primary">
+          <a href="/">Scanner</a>
+          <a href="/github-actions-security-scanner.html">32 Rules</a>
+          <a href="/github-actions-sha-pinning-checker.html">SHA &amp; IOCs</a>
+          <a href="/pull-request-target-rce-checker.html">PR Target RCE</a>
+          <a href="/eu-cra-cicd-compliance-2026.html">EU CRA / SOC 2</a>
+          <a href="/support.html">Support</a>
+        </nav>
+        <a
+          class="header-pro-cta"
+          href="https://buy.polar.sh/polar_cl_R1Dv8vy1a8cYwpaF0p3oyocRHiqEk0jpfm6Cu1Jpv4n"
+          rel="noopener"
+        >
+          Pro $49
+        </a>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <span class="kicker">SOC 2 CC8.1 · EU CRA Art. 14 · SLSA v1.0 · GHA022 · GHA030 · GHA031</span>
+      <h1>GitHub Actions SOC 2 CC8.1 &amp; EU CRA Art. 14 Audit Evidence Guide</h1>
+      <p class="lead">
+        Pass SOC 2 CC8.1 change-management and EU CRA Art. 14 reviews without $10k+/yr SaaS platforms. Enforce
+        environment gates (<code>GHA030</code>), SLSA build provenance (<code>GHA031</code>), job-scoped OIDC
+        (<code>GHA022</code>), and SHA-256 sealed dossiers locally—<strong>0 bytes uploaded</strong>.
+      </p>
+
+      <div class="hero-cta-row">
+        <a class="btn btn-primary hero-cta" href="#scanner" data-cta="free-scan">Audit Release YAML (0 Upload)</a>
+        <a
+          class="btn btn-green hero-cta"
+          href="https://buy.polar.sh/polar_cl_0hOgebsvGIL4pPcvVWDS0m5LC7EIFxrVRcalc416Y0j"
+          rel="noopener"
+          data-cta="paid-pro"
+        >
+          Team Evidence Pack $99 &rarr;
+        </a>
+      </div>
+      <p class="hero-polar-note">
+        0 bytes uploaded · 0 GitHub OAuth · Solo CLI $49 or Team SOC 2 / EU CRA Pack $99 one-time via Polar.sh.
+      </p>
+
+      <div class="trust-bar" aria-label="Security guarantees">
+        <span class="trust-pill">SOC 2 CC8.1 &amp; CC6.8 Evidence</span>
+        <span class="trust-pill">EU CRA Art. 14 (Active Sept 11, 2026)</span>
+        <span class="trust-pill">SLSA v1.0 Provenance (GHA031)</span>
+        <span class="trust-pill">MANIFEST.sha256 Tamper Seal</span>
+      </div>
+
+      <section id="scanner" class="scanner-shell" aria-label="Interactive SOC 2 CC8.1 Release Workflow Auditor">
+        <div class="example-row">
+          <button
+            type="button"
+            class="btn btn-secondary btn-sm"
+            data-snippet="snippet-soc2-vuln"
+            data-filename=".github/workflows/release-prod.yml"
+          >
+            Vulnerable: Ungated Release + Global OIDC + No SLSA (GHA022/030/031)
+          </button>
+          <button
+            type="button"
+            class="btn btn-secondary btn-sm"
+            data-snippet="snippet-soc2-fixed"
+            data-filename=".github/workflows/release-prod.yml"
+          >
+            Fixed: Environment Gate + SLSA Attestation + Pinned SHAs (0 findings)
+          </button>
+        </div>
+
+        <div id="drop-zone" class="drop-zone">
+          <div>
+            <strong>Drop your release <code>.github/workflows/*.yml</code> files here</strong> or paste YAML below to
+            check SOC 2 CC8.1 &amp; EU CRA Art. 14 controls locally.
+          </div>
+          <label class="btn btn-secondary btn-sm" for="workflow-file-input">
+            Choose YAML file(s)
+            <input id="workflow-file-input" type="file" accept=".yml,.yaml" multiple hidden />
+          </label>
+        </div>
+
+        <input id="filename-input" type="hidden" value=".github/workflows/release-prod.yml" />
+        <label for="yaml-input" class="finding-meta" style="display:block;margin-bottom:4px;">Workflow YAML</label>
+        <textarea id="yaml-input" class="yaml-input" spellcheck="false" aria-label="GitHub Actions workflow YAML"></textarea>
+
+        <div class="scanner-actions">
+          <div style="display:flex;flex-wrap:wrap;gap:8px;">
+            <button id="run-scan-btn" type="button" class="btn btn-primary">Run SOC 2 / CRA Audit (Local)</button>
+            <button id="copy-diff-btn" type="button" class="btn btn-secondary">Copy Hardened YAML Diff</button>
+            <button id="download-json-btn" type="button" class="btn btn-secondary">Download Sealed JSON Summary</button>
+          </div>
+          <span class="finding-meta">WebCrypto SHA-256 · 0 bytes sent</span>
+        </div>
+
+        <div id="scan-results" aria-live="polite" style="margin-top:16px;"></div>
+
+        <h3 style="margin-top:22px;">Offline Hardened YAML Diff Preview</h3>
+        <p id="diff-meta" class="finding-meta" style="margin:0 0 8px;"></p>
+        <pre id="yaml-diff-output" class="diff-block"></pre>
+      </section>
+
+      <h2>Audit-Failing vs. SOC 2 CC8.1 / EU CRA Release Workflow</h2>
+      <p>
+        Auditors flag production release workflows that lack an approval-gated GitHub <code>environment:</code>, grant
+        <code>id-token: write</code> globally across all jobs, use mutable action tags, or publish binaries without
+        cryptographic SLSA provenance attestations.
+      </p>
+
+      <div class="compare-grid">
+        <div class="compare-card compare-bad">
+          <span class="compare-label">Audit Gaps · GHA022 · GHA030 · GHA031 · GHA001 · GHA006</span>
+          <pre class="diff-block">name: Production Release
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  id-token: write
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: dist/app.tar.gz</pre>
+        </div>
+
+        <div class="compare-card compare-good">
+          <span class="compare-label">Audit-Ready · 100/100 (Grade A · 0 Findings)</span>
+          <pre class="diff-block">name: Production Release
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    environment: production
+    permissions:
+      contents: write
+      id-token: write
+      attestations: write
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - uses: actions/attest-build-provenance@c074443f1aee8d4aeeae555aebba3282517141b2 # v2.2.3
+        with:
+          subject-path: dist/app.tar.gz
+      - name: Publish release via native gh CLI
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG_NAME: ${{ github.ref_name }}
+        run: gh release create "$TAG_NAME" dist/app.tar.gz --generate-notes</pre>
+        </div>
+      </div>
+
+      <h2>What to Hand Your SOC 2 CC8.1 &amp; EU CRA Art. 14 Auditor</h2>
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Control Objective</th>
+              <th>RunnerProof Rules</th>
+              <th>Evidence Artifact to Attach</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>SOC 2 CC8.1</strong> — Authorized Production Changes</td>
+              <td><code>GHA030</code>, <code>GHA017–GHA022</code></td>
+              <td>Environment gate check + least-privilege <code>GITHUB_TOKEN</code> Markdown dossier + GitHub PR SARIF gate.</td>
+            </tr>
+            <tr>
+              <td><strong>SOC 2 CC6.8 / EU CRA Art. 14</strong> — Supply-Chain &amp; IOC Control</td>
+              <td><code>GHA001–GHA010</code></td>
+              <td>40-char SHA pinning audit across all repos + zero-IOC proof for CVE-2025-30066, CVE-2025-30154, GhostAction, Shai-Hulud.</td>
+            </tr>
+            <tr>
+              <td><strong>SLSA v1.0 / ISO 27001 A.8.25</strong> — Verifiable Build Provenance</td>
+              <td><code>GHA031</code>, <code>GHA020</code>, <code>GHA028</code></td>
+              <td>Signed <code>actions/attest-build-provenance</code> step + tamper-evident <code>MANIFEST.sha256</code> sealing SARIF, Markdown &amp; CSV.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Generate Complete Audit Evidence Packs in One Command</h2>
+      <p>
+        Use <code>runnerproof-cli</code> locally or in GitHub Actions to export SARIF 2.1.0, Auditor Markdown, safe CSV,
+        and <code>MANIFEST.sha256</code>—plus the Team Pack's SOC 2 CC8.1 / EU CRA crosswalk and 15 Enterprise RFP
+        answers:
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://buy.polar.sh/polar_cl_R1Dv8vy1a8cYwpaF0p3oyocRHiqEk0jpfm6Cu1Jpv4n" rel="noopener">
+          Buy RunnerProof Solo CLI ($49 One-Time)
+        </a>
+        <a class="btn btn-green" href="https://buy.polar.sh/polar_cl_0hOgebsvGIL4pPcvVWDS0m5LC7EIFxrVRcalc416Y0j" rel="noopener">
+          Buy RunnerProof Team &amp; CRA/SOC 2 Pack ($99 One-Time)
+        </a>
+      </div>
+
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq-list">
+        <div class="faq-item">
+          <h3>What evidence do SOC 2 CC8.1 auditors ask for on GitHub Actions release pipelines?</h3>
+          <p>
+            Auditors verify protected production environments with required reviewers (<code>GHA030</code>), immutable
+            40-char SHA-pinned dependencies (<code>GHA001</code>), least-privilege CI tokens, and tamper-evident scan
+            reports proving policy enforcement on every release.
+          </p>
+        </div>
+        <div class="faq-item">
+          <h3>How does EU CRA Article 14 intersect with GitHub Actions security?</h3>
+          <p>
+            Active since September 11, 2026, EU CRA Article 14 mandates 24h/72h ENISA reporting for actively exploited
+            vulnerabilities. Continuous deterministic IOC scanning and SLSA build provenance provide immediate forensic
+            readiness.
+          </p>
+        </div>
+        <div class="faq-item">
+          <h3>Why seal CI/CD audit dossiers with <code>MANIFEST.sha256</code>?</h3>
+          <p>
+            Hashing the SARIF, Markdown, and CSV outputs gives external auditors cryptographic assurance that evidence
+            exports were not altered after generation.
+          </p>
+        </div>
+      </div>
+
+      <h2>Related GitHub Actions Remediation Guides</h2>
+      <div class="pricing-grid">
+        <div class="price-card">
+          <div>
+            <h3>Full 32-Rule EU CRA / SOC 2 Matrix</h3>
+            <p class="finding-msg">Complete control table mapping <code>GHA001–GHA032</code> to EU CRA Art. 14, SOC 2 CC8.1, SLSA v1.0 &amp; ISO 27001.</p>
+          </div>
+          <a class="btn btn-secondary" href="/eu-cra-cicd-compliance-2026.html">Open 32-Rule Compliance Matrix</a>
+        </div>
+        <div class="price-card">
+          <div>
+            <h3>CVE-2025-30066 &amp; reviewdog Fix</h3>
+            <p class="finding-msg">Eliminate compromised <code>tj-actions/changed-files</code> and <code>reviewdog/action-setup</code> IOCs.</p>
+          </div>
+          <a class="btn btn-secondary" href="/fix-tj-actions-changed-files-cve-2025-30066.html">Read CVE-2025-30066 Guide</a>
+        </div>
+        <div class="price-card">
+          <div>
+            <h3><code>permissions: write-all</code> Fix</h3>
+            <p class="finding-msg">Enforce least-privilege <code>GITHUB_TOKEN</code> permissions and <code>persist-credentials: false</code>.</p>
+          </div>
+          <a class="btn btn-secondary" href="/fix-github-actions-permissions-write-all.html">Read Permissions Fix Guide</a>
+        </div>
+      </div>
+
+      <section class="quartet-band" aria-label="Oriancy Local Security Quartet">
+        <div class="quartet-head">
+          <h2>Oriancy Local Security Quartet</h2>
+          <span class="quartet-kicker">4 Zero-Upload Scanners · 1 One-Time Bundle</span>
+        </div>
+        <div class="quartet-grid">
+          <a class="quartet-item" href="https://stackguard.oriancy.com/" rel="noopener">
+            <strong>StackGuard</strong>
+            <span>MCP, n8n, Docker Compose, Caddy &amp; Traefik local security scanner (72 rules).</span>
+          </a>
+          <a class="quartet-item" href="https://complyproof.oriancy.com/" rel="noopener">
+            <strong>ComplyProof</strong>
+            <span>EU AI Act, AI-BOM &amp; DORA ICT third-party readiness scanner (0 upload).</span>
+          </a>
+          <a class="quartet-item" href="https://leastproof.oriancy.com/" rel="noopener">
+            <strong>LeastProof</strong>
+            <span>AWS IAM &amp; Terraform least-privilege, S3 &amp; SOC 2 CC6.1 auditor (36 rules).</span>
+          </a>
+        </div>
+        <div class="quartet-bundle">
+          <span><strong>DevSecOps Quartet Bundle</strong> — All 4 local CLIs &amp; auditor packs on one-time Polar licenses · <a href="https://oriancy.com/" rel="noopener">oriancy.com</a></span>
+          <div class="quartet-actions">
+            <a class="quartet-cta quartet-cta-primary" href="https://buy.polar.sh/polar_cl_xiP6MgTNEa7FvtiUf53Vh8FB3UvMM1QYjR0mH0VbT6Y" rel="noopener">Solo $139 · Save $47</a>
+            <a class="quartet-cta quartet-cta-green" href="https://buy.polar.sh/polar_cl_hnJpkutnVnBghDVEi8mMHl9kWItLkTCf6kN440UiWh1" rel="noopener">Team $249 · Save $147</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <template id="snippet-soc2-vuln" data-filename=".github/workflows/release-prod.yml">name: Production Release
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  id-token: write
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: dist/app.tar.gz</template>
+
+    <template id="snippet-soc2-fixed" data-filename=".github/workflows/release-prod.yml">name: Production Release
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    environment: production
+    permissions:
+      contents: write
+      id-token: write
+      attestations: write
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - uses: actions/attest-build-provenance@c074443f1aee8d4aeeae555aebba3282517141b2 # v2.2.3
+        with:
+          subject-path: dist/app.tar.gz
+      - name: Publish release via native gh CLI
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG_NAME: ${{ github.ref_name }}
+        run: gh release create "$TAG_NAME" dist/app.tar.gz --generate-notes</template>
+
+    <footer class="site-footer">
+      <div class="wrap footer-row">
+        <div>
+          Sébastien Borne — EI (d/b/a <a href="https://oriancy.com/">Oriancy</a>) · SIREN 889 882 015 · Saint-Symphorien-d'Ozon, 69360, France ·
+          <a href="mailto:support@oriancy.com">support@oriancy.com</a>
+        </div>
+        <div class="footer-links">
+          <a href="/">Scanner</a>
+          <a href="/github-actions-security-scanner.html">32 Rules</a>
+          <a href="/github-actions-sha-pinning-checker.html">SHA &amp; IOCs</a>
+          <a href="/pull-request-target-rce-checker.html">PR Target RCE</a>
+          <a href="/eu-cra-cicd-compliance-2026.html">EU CRA / SOC 2</a>
+          <a href="/privacy.html">Privacy</a>
+          <a href="/support.html">Support</a>
+        </div>
+      </div>
+    </footer>
+
+    <script src="/runnerproof-bundle.js"></script>
+    <script src="/scanner-ui.js"></script>
+  </body>
+</html>
