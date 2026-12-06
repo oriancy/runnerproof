@@ -98,6 +98,57 @@ nav.top-nav a:hover {
   color: var(--ink);
 }
 
+.header-pro-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--navy);
+  color: #ffffff;
+  border: 1px solid var(--navy);
+  border-radius: 4px;
+  padding: 6px 12px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  line-height: 1.2;
+}
+
+.header-pro-cta:hover {
+  background: var(--navy-hover);
+  color: #ffffff;
+}
+
+.hero-cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 0 0 8px;
+}
+
+.hero-cta {
+  min-height: 44px;
+}
+
+.hero-polar-note {
+  font-family: var(--mono);
+  font-size: 0.76rem;
+  color: var(--ink-muted);
+  margin: 0 0 14px;
+  line-height: 1.4;
+}
+
+.btn-green {
+  background: var(--green);
+  color: #ffffff;
+  border-color: var(--green);
+}
+
+.btn-green:hover {
+  background: #17573d;
+  color: #ffffff;
+}
+
 main {
   padding: 36px 0 56px;
 }
@@ -553,24 +604,93 @@ footer.site-footer {
   gap: 16px;
 }
 
-@media (max-width: 640px) {
+@media (max-width: 720px) {
   .wrap {
     padding: 0 14px;
   }
+  .header-inner {
+    padding: 8px 0;
+    gap: 6px 10px;
+  }
+  .brand {
+    order: 1;
+    font-size: 0.98rem;
+  }
+  .header-pro-cta {
+    order: 2;
+    padding: 6px 11px;
+    font-size: 0.82rem;
+  }
+  nav.top-nav {
+    order: 3;
+    width: 100%;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    gap: 12px;
+    font-size: 0.82rem;
+    white-space: nowrap;
+    padding-bottom: 2px;
+    scrollbar-width: none;
+  }
+  nav.top-nav::-webkit-scrollbar {
+    display: none;
+  }
   main {
-    padding: 24px 0 40px;
+    padding: 14px 0 40px;
+  }
+  .kicker {
+    font-size: 0.7rem;
+    padding: 3px 8px;
+    margin-bottom: 8px;
+  }
+  h1 {
+    font-size: 1.42rem;
+    line-height: 1.18;
+    margin-bottom: 8px;
+  }
+  .lead {
+    font-size: 0.92rem;
+    line-height: 1.45;
+    margin-bottom: 12px;
+  }
+  .hero-cta-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin: 0 0 8px;
+  }
+  .hero-cta {
+    width: 100%;
+    padding: 10px 8px;
+    font-size: 0.84rem;
+    min-height: 44px;
+    text-align: center;
+  }
+  .hero-polar-note {
+    font-size: 0.72rem;
+    margin-bottom: 10px;
+  }
+  .trust-bar {
+    gap: 6px;
+    margin-bottom: 12px;
+    font-size: 0.72rem;
+  }
+  .trust-pill {
+    padding: 3px 7px;
   }
   .scanner-shell, .card {
     padding: 14px;
   }
   .btn {
     width: 100%;
+    min-height: 44px;
   }
   .example-row .btn {
     width: auto;
     flex: 1 1 100%;
     text-align: left;
     justify-content: flex-start;
+    min-height: 44px;
   }
 }
 
