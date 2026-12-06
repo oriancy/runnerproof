@@ -1,6 +1,7 @@
 # RunnerProof — Organic Launch & GTM Pack (0 € · Zero AI Slop)
 
 - **Live URL**: `https://runnerproof.oriancy.com/`
+- **GitHub (MIT Core)**: `https://github.com/sebastienborne42/runnerproof`
 - **32-Rule Catalog**: `https://runnerproof.oriancy.com/github-actions-security-scanner.html`
 - **SHA Pinning & IOC Checker**: `https://runnerproof.oriancy.com/github-actions-sha-pinning-checker.html`
 - **Solo CLI ($49 one-time)**: `https://buy.polar.sh/polar_cl_R1Dv8vy1a8cYwpaF0p3oyocRHiqEk0jpfm6Cu1Jpv4n`
@@ -29,7 +30,7 @@
 > 3. Pwn Requests & injection (`GHA011–GHA016`): `pull_request_target` + PR head checkout RCE, `workflow_run` artifact execution, `${{ github.event.* }}` shell injection, `$GITHUB_ENV` / `$GITHUB_PATH` poisoning, and cache poisoning.
 > 4. `GITHUB_TOKEN` least privilege, OIDC vs static cloud keys, self-hosted PR runners, and SOC 2 CC8.1 / SLSA v1.0 / EU CRA Art. 14 mappings (`GHA017–GHA032`).
 >
-> The browser auditor, offline hardened YAML diff, and SHA-256 JSON summary are free with no login or email gate. To keep it sustainable without subscriptions or SaaS telemetry, a one-time paid CLI (`$49` Solo / `$99` Team) adds local `git ls-remote` SHA auto-pinning across private/public repos, SARIF 2.1.0 for GitHub Code Scanning, and sealed SOC 2 CC8.1 / EU CRA Art. 14 auditor binders (`MANIFEST.sha256`).
+> The MIT core engine & CLI are open source on GitHub (`https://github.com/sebastienborne42/runnerproof` — dogfooded in our own CI with `0` findings), and the browser auditor, offline hardened YAML diff, and SHA-256 JSON summary are free with no login or email gate. To keep it sustainable without subscriptions or SaaS telemetry, a one-time paid CLI (`$49` Solo / `$99` Team) adds local `git ls-remote` SHA auto-pinning across private/public repos, SARIF 2.1.0 for GitHub Code Scanning, and sealed SOC 2 CC8.1 / EU CRA Art. 14 auditor binders (`MANIFEST.sha256`).
 >
 > Happy to hear feedback on false positives, edge-case YAML expressions, or rules you'd add next.
 
