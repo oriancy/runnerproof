@@ -1,0 +1,47 @@
+name: "RunnerProof GitHub Actions Supply-Chain Auditor"
+description: "100% local, zero-telemetry GitHub Actions security auditor, SHA pinning verifier, IOC retro-scanner & SARIF 2.1.0 generator."
+author: "Oriancy"
+
+branding:
+  icon: "lock"
+  color: "blue"
+
+inputs:
+  path:
+    description: "Repository root, .github/workflows directory, or single workflow YAML file to audit"
+    required: false
+    default: "."
+  fail-on:
+    description: "Fail the workflow on severity threshold: error, warning, or none"
+    required: false
+    default: "error"
+  format:
+    description: "Output format: text, json, sarif, markdown, csv, or pack (sarif/markdown/csv/pack require Pro license-key)"
+    required: false
+    default: "text"
+  out:
+    description: "Optional output file path (or directory when format is pack)"
+    required: false
+    default: ""
+  sarif-file:
+    description: "Optional SARIF 2.1.0 output file path (requires Pro license-key)"
+    required: false
+    default: ""
+  license-key:
+    description: "Optional Polar.sh RunnerProof Pro license key (RNPR-...) for SARIF, Markdown, CSV & Evidence Pack exports"
+    required: false
+    default: ""
+
+outputs:
+  findings-count:
+    description: "Total number of GitHub Actions security findings detected"
+  score:
+    description: "Overall supply-chain hygiene score (0-100)"
+  grade:
+    description: "Overall letter grade (A-F)"
+  sarif-file:
+    description: "Path to generated SARIF 2.1.0 file when enabled"
+
+runs:
+  using: "node20"
+  main: "dist/action.js"

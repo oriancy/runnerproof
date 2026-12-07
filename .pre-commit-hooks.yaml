@@ -1,0 +1,7 @@
+- id: runnerproof
+  name: RunnerProof GitHub Actions Security Audit
+  description: 100% local, zero-telemetry audit for GitHub Actions workflows (SHA pinning, permissions, injection & IOCs).
+  entry: runnerproof-cli --fail-on error .
+  language: node
+  files: ^\.github/workflows/.*\.ya?ml$
+  pass_filenames: false

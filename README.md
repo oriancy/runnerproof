@@ -38,6 +38,31 @@ npm run typecheck && npm test && npm audit --omit=dev
 
 With an optional Pro / Team license (`RNPR-*`):
 
+### GitHub Action & `pre-commit`
+
+Use the built-in `action.yml` in any workflow (Node 20 native, 0 external action dependencies):
+
+```yaml
+- name: RunnerProof GitHub Actions Security Audit
+  uses: sebastienborne42/runnerproof@v1 # pin to full 40-char commit SHA in production
+  with:
+    path: "."
+    fail-on: "error"
+    # Optional Pro inputs for SARIF upload:
+    # sarif-file: "runnerproof.sarif"
+    # license-key: ${{ secrets.RUNNERPROOF_LICENSE_KEY }}
+```
+
+Or enable shift-left scanning via `.pre-commit-config.yaml`:
+
+```yaml
+repos:
+  - repo: https://github.com/sebastienborne42/runnerproof
+    rev: v1.0.0
+    hooks:
+      - id: runnerproof
+```
+
 ```bash
 # Activate license key locally (14-day offline grace cache)
 node dist/cli.js activate RNPR-XXXX-XXXX-XXXX

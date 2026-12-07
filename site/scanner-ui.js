@@ -23,6 +23,7 @@
   const exportMdBtn = document.getElementById("export-md-btn");
   const exportCsvBtn = document.getElementById("export-csv-btn");
   const exportManifestBtn = document.getElementById("export-manifest-btn");
+  const proPreviewEl = document.getElementById("pro-preview-shell");
 
   if (!yamlEl || !resultsEl) return;
 
@@ -30,6 +31,7 @@
   let lastPatch = null;
   let proUnlocked = false;
   let uploadedBatch = [];
+  let activePreviewTab = "sarif";
 
   function escapeHtml(str) {
     return String(str)
@@ -133,6 +135,112 @@
         }
       }
     }
+
+    renderProPreview(audit);
+  }
+
+  async function renderProPreview(audit) {
+    if (!proPreviewEl || !audit) return;
+    proPreviewEl.hidden = false;
+
+    const sarifObj = rp.exportSarif210(audit);
+    if (sarifObj.runs && sarifObj.runs[0] && Array.isArray(sarifObj.runs[0].results)) {
+      const totalSarif = sarifObj.runs[0].results.length;
+      if (totalSarif > 4) {
+        sarifObj.runs[0].results = sarifObj.runs[0].results.slice(0, 4);
+      }
+    }
+    let sarifSnippet = JSON.stringify(sarifObj, null, 2);
+    if (audit.findings.length > 4) {
+      sarifSnippet += `\n// ... +${audit.findings.length - 4} additional finding(s) exported by runnerproof-cli --format sarif`;
+    }
+
+    const fullMd = rp.exportAuditorMarkdown(audit, audit.sha256);
+    const mdLines = fullMd.split("\n");
+    const mdSnippet =
+      mdLines.length > 26
+        ? mdLines.slice(0, 26).join("\n") + `\n\n... (+${mdLines.length - 26} more lines in full Pro SOC 2 CC8.1 / EU CRA Dossier)`
+        : fullMd;
+
+    const fullCsv = rp.exportFindingsCsv(audit);
+    const manifestSnippet = await rp.buildManifestSha256({
+      "runnerproof-auditor-dossier.md": fullMd,
+      "runnerproof-findings.csv": fullCsv,
+      "runnerproof.sarif": JSON.stringify(rp.exportSarif210(audit), null, 2) + "\n",
+    });
+
+    const content =
+      activePreviewTab === "sarif"
+        ? sarifSnippet
+        : activePreviewTab === "dossier"
+          ? mdSnippet
+          : manifestSnippet;
+
+    proPreviewEl.innerHTML = "";
+
+    const head = document.createElement("div");
+    head.className = "pro-preview-head";
+    const titleWrap = document.createElement("div");
+    const h3 = document.createElement("h3");
+    h3.textContent = "Preview Pro Output — Generated Live from Your Scan";
+    const sub = document.createElement("p");
+    sub.className = "pro-preview-sub";
+    sub.textContent =
+      "Inspect the exact SARIF 2.1.0, SOC 2 CC8.1 / EU CRA Art. 14 Markdown dossier, and SHA-256 integrity manifest unlocked by RunnerProof Pro ($49 Solo / $99 Team).";
+    titleWrap.appendChild(h3);
+    titleWrap.appendChild(sub);
+    head.appendChild(titleWrap);
+    proPreviewEl.appendChild(head);
+
+    const tabs = document.createElement("div");
+    tabs.className = "pro-preview-tabs";
+    tabs.setAttribute("role", "tablist");
+    const tabDefs = [
+      { id: "sarif", label: "SARIF 2.1.0 (GitHub Code Scanning)" },
+      { id: "dossier", label: "EU CRA / SOC 2 CC8.1 Dossier (.md)" },
+      { id: "manifest", label: "MANIFEST.sha256 (Tamper-Evident Seal)" },
+    ];
+    for (const td of tabDefs) {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "pro-tab-btn" + (activePreviewTab === td.id ? " is-active" : "");
+      btn.setAttribute("role", "tab");
+      btn.setAttribute("aria-selected", activePreviewTab === td.id ? "true" : "false");
+      btn.textContent = td.label;
+      btn.addEventListener("click", () => {
+        activePreviewTab = td.id;
+        renderProPreview(lastAudit);
+      });
+      tabs.appendChild(btn);
+    }
+    proPreviewEl.appendChild(tabs);
+
+    const pre = document.createElement("pre");
+    pre.className = "pro-preview-code";
+    pre.textContent = content;
+    proPreviewEl.appendChild(pre);
+
+    const foot = document.createElement("div");
+    foot.className = "pro-preview-foot";
+    const note = document.createElement("span");
+    note.textContent = "One-time Polar.sh license (MoR VAT invoice, 0 subscription, 14-day refund).";
+    const ctaWrap = document.createElement("div");
+    ctaWrap.className = "pro-preview-cta";
+
+    const soloA = document.createElement("a");
+    soloA.className = "btn btn-secondary btn-sm";
+    soloA.href = "https://buy.polar.sh/polar_cl_R1Dv8vy1a8cYwpaF0p3oyocRHiqEk0jpfm6Cu1Jpv4n";
+    soloA.textContent = "Unlock Solo ($49)";
+    const teamA = document.createElement("a");
+    teamA.className = "btn btn-primary btn-sm";
+    teamA.href = "https://buy.polar.sh/polar_cl_0hOgebsvGIL4pPcvVWDS0m5LC7EIFxrVRcalc416Y0j";
+    teamA.textContent = "Unlock Team ($99 · Expense-Ready)";
+    ctaWrap.appendChild(soloA);
+    ctaWrap.appendChild(teamA);
+
+    foot.appendChild(note);
+    foot.appendChild(ctaWrap);
+    proPreviewEl.appendChild(foot);
   }
 
   function loadExample(key) {
