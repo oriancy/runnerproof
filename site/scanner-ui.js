@@ -33,6 +33,89 @@
   let uploadedBatch = [];
   let activePreviewTab = "sarif";
 
+  const PREVIEW_LINE_LIMIT = 3;
+  const POLAR_SOLO_URL = "https://buy.polar.sh/polar_cl_R1Dv8vy1a8cYwpaF0p3oyocRHiqEk0jpfm6Cu1Jpv4n";
+  const POLAR_TEAM_URL = "https://buy.polar.sh/polar_cl_0hOgebsvGIL4pPcvVWDS0m5LC7EIFxrVRcalc416Y0j";
+  const POLAR_QUARTET_URL = "https://buy.polar.sh/polar_cl_xiP6MgTNEa7FvtiUf53Vh8FB3UvMM1QYjR0mH0VbT6Y";
+
+  function slicePreviewLines(fullText, maxLines) {
+    const allLines = String(fullText || "").split("\n");
+    const visible = allLines.slice(0, maxLines);
+    const hiddenLines = Math.max(0, allLines.length - visible.length);
+    return {
+      previewText: visible.join("\n"),
+      totalLines: allLines.length,
+      hiddenLines,
+    };
+  }
+
+  function renderDiffSection(patch) {
+    if (!diffEl) return;
+    const existingGate = diffEl.parentNode ? diffEl.parentNode.querySelector('[data-testid="diff-export-gate"]') : null;
+    if (existingGate) existingGate.remove();
+
+    if (patch && patch.changed && patch.unifiedDiff) {
+      const sliced = proUnlocked
+        ? { previewText: patch.unifiedDiff, totalLines: patch.unifiedDiff.split("\n").length, hiddenLines: 0 }
+        : slicePreviewLines(patch.unifiedDiff, PREVIEW_LINE_LIMIT);
+      diffEl.textContent = sliced.previewText;
+      if (diffMetaEl) {
+        const unresolvedNote =
+          patch.unresolvedActions.length > 0
+            ? ` · ${patch.unresolvedActions.length} custom/third-party action(s) require local CLI (--fix --resolve-remote): ${patch.unresolvedActions.join(", ")}`
+            : "";
+        const lockNote =
+          !proUnlocked && sliced.hiddenLines > 0
+            ? ` · Showing first ${PREVIEW_LINE_LIMIT} of ${sliced.totalLines} diff lines (+${sliced.hiddenLines} lines locked in browser preview)`
+            : "";
+        diffMetaEl.textContent = `${patch.changes.length} deterministic hardening edit(s) generated offline (curated official SHA snapshot ${rp.KNOWN_ACTIONS_SNAPSHOT_DATE})${unresolvedNote}${lockNote}`;
+      }
+      if (!proUnlocked && sliced.hiddenLines > 0 && diffEl.parentNode) {
+        const gate = document.createElement("div");
+        gate.className = "pro-gate-box";
+        gate.setAttribute("data-testid", "diff-export-gate");
+
+        const meta = document.createElement("div");
+        meta.className = "pro-gate-meta";
+        const span = document.createElement("span");
+        const badge = document.createElement("span");
+        badge.className = "pro-gate-badge";
+        badge.textContent = "Pro Auto-Fix Diff";
+        span.appendChild(badge);
+        span.appendChild(
+          document.createTextNode(
+            `Showing first ${PREVIEW_LINE_LIMIT} of ${sliced.totalLines} unified YAML diff lines (${patch.changes.length} hardening edit(s)). +${sliced.hiddenLines} lines locked in browser preview.`
+          )
+        );
+        meta.appendChild(span);
+        gate.appendChild(meta);
+
+        const actions = document.createElement("div");
+        actions.className = "pro-gate-actions";
+        const soloLink = document.createElement("a");
+        soloLink.className = "btn btn-primary btn-sm";
+        soloLink.href = POLAR_SOLO_URL;
+        soloLink.rel = "noopener";
+        soloLink.textContent = "Unlock Full Diff & CLI (--fix) — $49";
+        const teamLink = document.createElement("a");
+        teamLink.className = "btn btn-secondary btn-sm";
+        teamLink.href = POLAR_TEAM_URL;
+        teamLink.rel = "noopener";
+        teamLink.textContent = "Pro Team (10 seats) — $99";
+        actions.appendChild(soloLink);
+        actions.appendChild(teamLink);
+        gate.appendChild(actions);
+
+        diffEl.parentNode.insertBefore(gate, diffEl.nextSibling);
+      }
+    } else {
+      diffEl.textContent = "# No automated YAML diff needed for this workflow.";
+      if (diffMetaEl) {
+        diffMetaEl.textContent = "Workflow already passes automated SHA-pinning and permissions hardening.";
+      }
+    }
+  }
+
   function escapeHtml(str) {
     return String(str)
       .replace(/&/g, "&amp;")
@@ -153,24 +236,7 @@
       });
     }
 
-    if (diffEl) {
-      if (patch && patch.changed && patch.unifiedDiff) {
-        diffEl.textContent = patch.unifiedDiff;
-        if (diffMetaEl) {
-          const unresolvedNote =
-            patch.unresolvedActions.length > 0
-              ? ` · ${patch.unresolvedActions.length} custom/third-party action(s) require local CLI (--fix --resolve-remote): ${patch.unresolvedActions.join(", ")}`
-              : "";
-          diffMetaEl.textContent = `${patch.changes.length} deterministic hardening edit(s) generated offline (curated official SHA snapshot ${rp.KNOWN_ACTIONS_SNAPSHOT_DATE})${unresolvedNote}`;
-        }
-      } else {
-        diffEl.textContent = "# No automated YAML diff needed for this workflow.";
-        if (diffMetaEl) {
-          diffMetaEl.textContent = "Workflow already passes automated SHA-pinning and permissions hardening.";
-        }
-      }
-    }
-
+    renderDiffSection(patch);
     renderProPreview(audit);
   }
 
@@ -178,38 +244,24 @@
     if (!proPreviewEl || !audit) return;
     proPreviewEl.hidden = false;
 
-    const sarifObj = rp.exportSarif210(audit);
-    if (sarifObj.runs && sarifObj.runs[0] && Array.isArray(sarifObj.runs[0].results)) {
-      const totalSarif = sarifObj.runs[0].results.length;
-      if (totalSarif > 4) {
-        sarifObj.runs[0].results = sarifObj.runs[0].results.slice(0, 4);
-      }
-    }
-    let sarifSnippet = JSON.stringify(sarifObj, null, 2);
-    if (audit.findings.length > 4) {
-      sarifSnippet += `\n// ... +${audit.findings.length - 4} additional finding(s) exported by runnerproof-cli --format sarif`;
-    }
-
+    const fullSarif = JSON.stringify(rp.exportSarif210(audit), null, 2);
     const fullMd = rp.exportAuditorMarkdown(audit, audit.sha256);
-    const mdLines = fullMd.split("\n");
-    const mdSnippet =
-      mdLines.length > 26
-        ? mdLines.slice(0, 26).join("\n") + `\n\n... (+${mdLines.length - 26} more lines in full Pro SOC 2 CC8.1 / EU CRA Dossier)`
-        : fullMd;
-
     const fullCsv = rp.exportFindingsCsv(audit);
-    const manifestSnippet = await rp.buildManifestSha256({
+    const fullManifest = await rp.buildManifestSha256({
       "runnerproof-auditor-dossier.md": fullMd,
       "runnerproof-findings.csv": fullCsv,
-      "runnerproof.sarif": JSON.stringify(rp.exportSarif210(audit), null, 2) + "\n",
+      "runnerproof.sarif": fullSarif + "\n",
     });
 
-    const content =
+    const fullContent =
       activePreviewTab === "sarif"
-        ? sarifSnippet
+        ? fullSarif
         : activePreviewTab === "dossier"
-          ? mdSnippet
-          : manifestSnippet;
+          ? fullMd
+          : fullManifest;
+    const sliced = proUnlocked
+      ? { previewText: fullContent, totalLines: fullContent.split("\n").length, hiddenLines: 0 }
+      : slicePreviewLines(fullContent, PREVIEW_LINE_LIMIT);
 
     proPreviewEl.innerHTML = "";
 
@@ -217,11 +269,15 @@
     head.className = "pro-preview-head";
     const titleWrap = document.createElement("div");
     const h3 = document.createElement("h3");
-    h3.textContent = "Preview Pro Output — Generated Live from Your Scan";
+    h3.textContent = proUnlocked
+      ? "Preview Pro Output — Full Exports Unlocked"
+      : "Preview Pro Output (First 3 Lines) — Generated Live from Your Scan";
     const sub = document.createElement("p");
     sub.className = "pro-preview-sub";
     sub.textContent =
-      "Inspect the exact SARIF 2.1.0, SOC 2 CC8.1 / EU CRA Art. 14 Markdown dossier, and SHA-256 integrity manifest unlocked by RunnerProof Pro ($49 Solo / $99 Team).";
+      audit.totals.error > 0
+        ? `${audit.totals.error} blocking error(s) detected — RunnerProof Pro CLI pins workflows to 40-char commit SHAs and exports full SARIF 2.1.0, EU CRA / SOC 2 CC8.1 dossier & SHA-256 manifest ($49 one-time).`
+        : "Browser diagnostics above stay 100% free and instant. Full SARIF 2.1.0 exports, SOC 2 CC8.1 / EU CRA Art. 14 Markdown dossiers, and SHA-256 manifests are unlocked with RunnerProof Pro.";
     titleWrap.appendChild(h3);
     titleWrap.appendChild(sub);
     head.appendChild(titleWrap);
@@ -241,6 +297,7 @@
       btn.className = "pro-tab-btn" + (activePreviewTab === td.id ? " is-active" : "");
       btn.setAttribute("role", "tab");
       btn.setAttribute("aria-selected", activePreviewTab === td.id ? "true" : "false");
+      btn.setAttribute("data-pro-tab", td.id);
       btn.textContent = td.label;
       btn.addEventListener("click", () => {
         activePreviewTab = td.id;
@@ -252,30 +309,69 @@
 
     const pre = document.createElement("pre");
     pre.className = "pro-preview-code";
-    pre.textContent = content;
+    pre.setAttribute("data-testid", "pro-preview-code");
+    pre.textContent = sliced.previewText;
     proPreviewEl.appendChild(pre);
 
-    const foot = document.createElement("div");
-    foot.className = "pro-preview-foot";
-    const note = document.createElement("span");
-    note.textContent = "One-time Polar.sh license (MoR VAT invoice, 0 subscription, 14-day refund).";
-    const ctaWrap = document.createElement("div");
-    ctaWrap.className = "pro-preview-cta";
+    const gateBox = document.createElement("div");
+    gateBox.className = "pro-gate-box";
+    gateBox.setAttribute("data-testid", "pro-export-gate");
+
+    const gateMeta = document.createElement("div");
+    gateMeta.className = "pro-gate-meta";
+    const gateSummary = document.createElement("span");
+    const gateBadge = document.createElement("span");
+    gateBadge.className = "pro-gate-badge";
+    gateBadge.textContent = proUnlocked ? "Pro Unlocked" : "Pro Export";
+    gateSummary.appendChild(gateBadge);
+
+    const tabLabel =
+      activePreviewTab === "sarif"
+        ? "SARIF 2.1.0"
+        : activePreviewTab === "dossier"
+          ? "EU CRA / SOC 2 CC8.1 Dossier"
+          : "MANIFEST.sha256";
+    const summaryCopy = proUnlocked
+      ? `Showing all ${sliced.totalLines} ${tabLabel} lines (${audit.findings.length} findings). Use the Pro Export buttons below to download.`
+      : `Showing first ${PREVIEW_LINE_LIMIT} of ${sliced.totalLines} ${tabLabel} lines (${audit.findings.length} findings across ${audit.totals.files} workflow(s)). +${sliced.hiddenLines} lines locked in browser preview.`;
+    gateSummary.appendChild(document.createTextNode(summaryCopy));
+    gateMeta.appendChild(gateSummary);
+    gateBox.appendChild(gateMeta);
+
+    const actions = document.createElement("div");
+    actions.className = "pro-gate-actions";
 
     const soloA = document.createElement("a");
-    soloA.className = "btn btn-secondary btn-sm";
-    soloA.href = "https://buy.polar.sh/polar_cl_R1Dv8vy1a8cYwpaF0p3oyocRHiqEk0jpfm6Cu1Jpv4n";
-    soloA.textContent = "Unlock Solo ($49)";
-    const teamA = document.createElement("a");
-    teamA.className = "btn btn-primary btn-sm";
-    teamA.href = "https://buy.polar.sh/polar_cl_0hOgebsvGIL4pPcvVWDS0m5LC7EIFxrVRcalc416Y0j";
-    teamA.textContent = "Unlock Team ($99 · Expense-Ready)";
-    ctaWrap.appendChild(soloA);
-    ctaWrap.appendChild(teamA);
+    soloA.className = "btn btn-primary btn-sm";
+    soloA.href = POLAR_SOLO_URL;
+    soloA.rel = "noopener";
+    soloA.setAttribute("data-cta", "scanner-unlock-pro-49");
+    soloA.textContent = "Unlock Full SARIF & Dossier — $49";
 
-    foot.appendChild(note);
-    foot.appendChild(ctaWrap);
-    proPreviewEl.appendChild(foot);
+    const teamA = document.createElement("a");
+    teamA.className = "btn btn-secondary btn-sm";
+    teamA.href = POLAR_TEAM_URL;
+    teamA.rel = "noopener";
+    teamA.setAttribute("data-cta", "scanner-unlock-pro-99");
+    teamA.textContent = "Pro Team (10 seats) — $99";
+
+    const quartetA = document.createElement("a");
+    quartetA.className = "btn btn-secondary btn-sm";
+    quartetA.href = POLAR_QUARTET_URL;
+    quartetA.rel = "noopener";
+    quartetA.textContent = "All 4 DevSecOps Tools — $139";
+
+    actions.appendChild(soloA);
+    actions.appendChild(teamA);
+    actions.appendChild(quartetA);
+    gateBox.appendChild(actions);
+
+    const guarantee = document.createElement("p");
+    guarantee.className = "pro-gate-guarantee";
+    guarantee.textContent =
+      "One-time payment via Polar.sh (no subscription) · Instant MoR VAT invoice · 14-day money-back guarantee · Includes offline CLI, GitHub Action & pre-commit hook.";
+    gateBox.appendChild(guarantee);
+    proPreviewEl.appendChild(gateBox);
   }
 
   function loadExample(key) {
@@ -364,6 +460,14 @@
   if (copyDiffBtn) {
     copyDiffBtn.addEventListener("click", async () => {
       if (!lastPatch || !lastPatch.unifiedDiff) return;
+      if (!proUnlocked) {
+        copyDiffBtn.textContent = "Full Diff Locked — Unlock Pro ($49)";
+        setTimeout(() => (copyDiffBtn.textContent = "Copy Hardened YAML Diff"), 2000);
+        if (proPreviewEl && typeof proPreviewEl.scrollIntoView === "function") {
+          proPreviewEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        }
+        return;
+      }
       try {
         await navigator.clipboard.writeText(lastPatch.unifiedDiff);
         copyDiffBtn.textContent = "Copied YAML Diff";
@@ -388,8 +492,10 @@
         const res = await rp.validatePolarLicense(key);
         if (res.valid) {
           proUnlocked = true;
-          if (licenseStatusEl) licenseStatusEl.textContent = "Pro license verified — SARIF 2.1.0, Auditor Markdown, CSV & SHA-256 Manifest unlocked locally.";
+          if (licenseStatusEl) licenseStatusEl.textContent = "Pro license verified — Full diff, SARIF 2.1.0, Auditor Markdown, CSV & SHA-256 Manifest unlocked locally.";
           if (proExportRowEl) proExportRowEl.hidden = false;
+          if (lastPatch) renderDiffSection(lastPatch);
+          if (lastAudit) renderProPreview(lastAudit);
         } else {
           if (licenseStatusEl) licenseStatusEl.textContent = res.reason || "License key could not be verified.";
         }
@@ -434,6 +540,24 @@
       downloadBlob("MANIFEST.sha256", manifest, "text/plain");
     });
   }
+
+  // Dynamic local checklist enrichment for waitlist.js v2 (0 bytes uploaded)
+  window.OriancyUnlockProviders = window.OriancyUnlockProviders || {};
+  window.OriancyUnlockProviders.runnerproof = ({ email, defaultPack }) => {
+    const base = defaultPack.buildMarkdown();
+    if (!lastAudit) {
+      return `${base}\n\n---\nPrepared locally for: ${email}\n`;
+    }
+    const rules = Array.from(new Set((lastAudit.findings || []).map((f) => `${f.ruleId} (${f.title})`))).slice(0, 10);
+    const summaryBlock = [
+      "## Your Local Browser Scan Snapshot (0 Bytes Uploaded)",
+      `- **Score**: ${lastAudit.totals.averageScore}/100 (Grade ${lastAudit.totals.grade})`,
+      `- **Findings**: ${lastAudit.totals.error} error(s), ${lastAudit.totals.warning} warning(s), ${lastAudit.totals.info} info across ${lastAudit.totals.files} workflow(s)`,
+      rules.length > 0 ? `- **Triggered Rules**: ${rules.join(", ")}` : "- **Triggered Rules**: None (PASS)",
+      "",
+    ].join("\n");
+    return `${summaryBlock}${base}\n\n---\nPrepared locally for: ${email}\n`;
+  };
 
   // Auto-load initial snippet or example on page boot (0 network requests!)
   const initialSnippet = document.body.getAttribute("data-initial-snippet");
