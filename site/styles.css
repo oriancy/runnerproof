@@ -158,8 +158,10 @@ nav.top-nav a:hover {
   color: #ffffff;
 }
 
+main.wrap,
 main {
-  padding: 36px 0 56px;
+  padding-top: 36px;
+  padding-bottom: 56px;
 }
 
 .kicker {
@@ -644,8 +646,10 @@ footer.site-footer {
   nav.top-nav::-webkit-scrollbar {
     display: none;
   }
+  main.wrap,
   main {
-    padding: 14px 0 40px;
+    padding-top: 14px;
+    padding-bottom: 40px;
   }
   .kicker {
     font-size: 0.7rem;
