@@ -917,3 +917,61 @@ footer.site-footer {
 
 /* Oriancy 1A endorsement mark (2026-12-07) — footer signature, matte, no shadow. */
 .oriancy-mark { display: inline-block; width: 1.1em; height: 1.1em; vertical-align: -0.2em; margin-right: .3em; flex: none; }
+
+/* Pro Pack Deliverable Preview & Guarantee — matte DA 1A */
+.price-guarantee {
+  margin: 8px 0 0;
+  font-size: 0.78rem;
+  line-height: 1.4;
+  color: var(--ink-muted);
+  text-align: center;
+}
+
+.pack-preview {
+  margin-top: 20px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 18px 20px;
+}
+
+.pack-preview h3 {
+  margin: 0 0 6px;
+  font-size: 1.02rem;
+}
+
+.pack-preview-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  gap: 14px;
+  margin-top: 12px;
+}
+
+.pack-snippet-card {
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 12px;
+}
+
+.pack-snippet-card strong {
+  display: block;
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  margin-bottom: 8px;
+  color: var(--ink);
+}
+
+.pack-snippet-pre {
+  background: #1a1f26;
+  color: #ece9e1;
+  border: 1px solid #2b323d;
+  border-radius: 4px;
+  padding: 10px 12px;
+  margin: 0;
+  font-family: var(--mono);
+  font-size: 0.74rem;
+  line-height: 1.48;
+  overflow-x: auto;
+  white-space: pre;
+}

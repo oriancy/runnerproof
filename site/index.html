@@ -199,7 +199,7 @@
           <a class="btn btn-secondary" href="#scanner">Use Free Scanner Above</a>
         </div>
 
-        <div class="price-card featured">
+        <div class="price-card">
           <div>
             <span class="kicker" style="margin-bottom:8px;">Solo · 3 Activations</span>
             <h3>RunnerProof Pro — Solo CLI</h3>
@@ -213,17 +213,21 @@
               <li>14-day offline license grace cache</li>
             </ul>
           </div>
-          <a
-            class="btn btn-primary"
-            href="https://buy.polar.sh/polar_cl_R1Dv8vy1a8cYwpaF0p3oyocRHiqEk0jpfm6Cu1Jpv4n"
-          >
-            Buy Solo License ($49 One-Time)
-          </a>
+          <div>
+            <a
+              class="btn btn-secondary"
+              style="width:100%;"
+              href="https://buy.polar.sh/polar_cl_R1Dv8vy1a8cYwpaF0p3oyocRHiqEk0jpfm6Cu1Jpv4n"
+            >
+              Buy Solo License ($49 One-Time)
+            </a>
+            <p class="price-guarantee">Instant MoR VAT invoice (Polar) · 14-day no-questions-asked refund</p>
+          </div>
         </div>
 
-        <div class="price-card">
+        <div class="price-card featured">
           <div>
-            <span class="kicker" style="margin-bottom:8px;">Team · 15 Activations</span>
+            <span class="kicker" style="margin-bottom:8px;">Best for Teams · Expense-Ready · 15 Activations</span>
             <h3>RunnerProof Team &amp; CRA/SOC 2 Pack</h3>
             <div class="price-tag">$99</div>
             <div class="price-sub">One-time payment · workstations + CI runners</div>
@@ -235,14 +239,47 @@
               <li>SOC 2 CC8.1 / EU CRA crosswalk + 15 Enterprise RFP security answers + PR SARIF gate workflow</li>
             </ul>
           </div>
-          <a
-            class="btn btn-primary"
-            href="https://buy.polar.sh/polar_cl_0hOgebsvGIL4pPcvVWDS0m5LC7EIFxrVRcalc416Y0j"
-          >
-            Buy Team Pack ($99 One-Time)
-          </a>
+          <div>
+            <a
+              class="btn btn-primary"
+              style="width:100%;"
+              href="https://buy.polar.sh/polar_cl_0hOgebsvGIL4pPcvVWDS0m5LC7EIFxrVRcalc416Y0j"
+            >
+              Buy Team Pack ($99 One-Time)
+            </a>
+            <p class="price-guarantee">Expense-ready MoR invoice · 14-day no-questions-asked refund · 0 subscription</p>
+          </div>
         </div>
       </div>
+
+      <section class="pack-preview" aria-label="What is inside RunnerProof Pro Pack">
+        <h3>What's inside the Pro Pack (<code>runnerproof-team-v1.0.0.zip</code> — Real Deliverable Excerpts)</h3>
+        <p style="margin:0;font-size:0.88rem;color:var(--ink-muted);">
+          Real outputs shipped in the downloadable ZIP — exact 40-char SHA auto-pinning diffs, Renovate/Dependabot cooldown configs, and SARIF PR Gate workflows.
+        </p>
+        <div class="pack-preview-grid">
+          <div class="pack-snippet-card">
+            <strong>01 · Exact 40-Char SHA Auto-Pinner Diff (--fix --resolve-remote)</strong>
+            <pre class="pack-snippet-pre">--- a/.github/workflows/ci.yml
++++ b/.github/workflows/ci.yml
+@@ -12,2 +12,4 @@
+-      - uses: actions/checkout@v4
++      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
++        with:
++          persist-credentials: false</pre>
+          </div>
+          <div class="pack-snippet-card">
+            <strong>02 · GitHub Code Scanning SARIF Gate + CRA/SOC 2 Seal</strong>
+            <pre class="pack-snippet-pre">- name: RunnerProof Org CI/CD Gate
+  run: |
+    node ./runnerproof-cli.js .github/workflows \
+      --format sarif --out runnerproof.sarif \
+      --fail-on error
+- uses: github/codeql-action/upload-sarif@v3
+  with: { sarif_file: runnerproof.sarif }</pre>
+          </div>
+        </div>
+      </section>
 
       <h2>Specialized 0-Upload Checkers &amp; 2026 Compliance Guides</h2>
       <div class="pricing-grid">
