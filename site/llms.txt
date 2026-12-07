@@ -71,3 +71,10 @@ Website: https://runnerproof.oriancy.com/
 - `GHA030` (warning · CWE-269): Deployment or release job missing GitHub environment protection gate
 - `GHA031` (warning · CWE-345): Release/publish workflow missing SLSA build provenance attestation
 - `GHA032` (info · CWE-693): Workflow missing concurrency group guard
+
+## Full Reference, Rule Hub & Comparisons
+
+- [Complete Full-Text Reference (llms-full.txt)](https://runnerproof.oriancy.com/llms-full.txt): Full compiled documentation, rules, and structured summaries for AI coding agents
+- [RunnerProof Complete Rules & Controls Hub](https://runnerproof.oriancy.com/rules.html): Searchable catalog with exact IDs, remediation, and compliance mappings
+- [RunnerProof vs zizmor & actionlint](https://runnerproof.oriancy.com/runnerproof-vs-zizmor-actionlint.html): Honest side-by-side technical & pricing comparison
+- [RSS 2.0 Feed](https://runnerproof.oriancy.com/rss.xml): Official updates and guides feed

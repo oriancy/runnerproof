@@ -2,12 +2,34 @@
 
 [![CI](https://github.com/sebastienborne42/runnerproof/actions/workflows/ci.yml/badge.svg)](https://github.com/sebastienborne42/runnerproof/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-1e3a5f.svg)](LICENSE)
+[![Release: v1.0.0](https://img.shields.io/badge/Release-v1.0.0-1e3a5f.svg)](https://github.com/sebastienborne42/runnerproof/releases/tag/v1.0.0)
+[![Rules: 32 GHA](https://img.shields.io/badge/Rules-32%20GHA%20%2B%20IOCs-0f172a.svg)](https://runnerproof.oriancy.com/rules.html)
+[![Zero Telemetry](https://img.shields.io/badge/Egress-0%20bytes-brightgreen.svg)](https://runnerproof.oriancy.com/#scanner)
 [![Node.js >= 20](https://img.shields.io/badge/node-%3E%3D20-1f6f50.svg)](package.json)
 
 **0-upload local GitHub Actions supply-chain security auditor, 2025–2026 IOC retro-scanner & 40-char SHA auto-pinner (`32` deterministic rules · EU CRA Art. 14 / SOC 2 CC8.1 / SLSA v1.0).**
 
-**[Try Free 0-Upload Browser Scanner → https://runnerproof.oriancy.com/](https://runnerproof.oriancy.com/)**  
+> **[Try Free 0-Upload Browser Scanner (All 32 Rules, 0 OAuth)](https://runnerproof.oriancy.com/)** · **[Browse All 32 Rules (`/rules.html`)](https://runnerproof.oriancy.com/rules.html)** · **[RunnerProof vs zizmor & actionlint](https://runnerproof.oriancy.com/runnerproof-vs-zizmor-actionlint.html)** · **[Unlock Pro Pack ($49 Solo / $99 Team · Polar.sh)](https://buy.polar.sh/polar_cl_R1Dv8vy1a8cYwpaF0p3oyocRHiqEk0jpfm6Cu1Jpv4n)**
+
 *(0 bytes uploaded · 0 GitHub App OAuth · verifiable `0` network requests during scan in DevTools)*
+
+---
+
+## Free Core (MIT) vs. Pro Auditor Pack ($49 Solo / $99 Team)
+
+| Capability | Free MIT Core & Browser (`$0`) | Pro Solo (`$49` one-time) | Team & CRA/SOC 2 (`$99` one-time) |
+|---|:---:|:---:|:---:|
+| All `32` rules (`GHA001–GHA032`) & 2025–2026 IOC scanner | Yes | Yes | Yes |
+| 0-upload browser scanner + offline hardened YAML diff + JSON summary | Yes | Yes | Yes |
+| Local MIT CLI (`node dist/cli.js .`, `--dry-run`) & GitHub Action | Yes | Yes | Yes |
+| Live `git ls-remote` SHA auto-pinner (`--fix --resolve-remote`, public & private repos) | — | Yes | Yes |
+| SARIF 2.1.0 for GitHub Code Scanning | — | Yes | Yes |
+| SOC 2 CC8.1 / SLSA / EU CRA Art. 14 Markdown Dossier + Safe CSV + `MANIFEST.sha256` | — | Yes | Yes |
+| Activations (workstations + CI runners, 14-day offline grace) | Unlimited | 3 | 15 + Multi-Repo `--repos-dir` |
+| Org SHA policy checklist, Renovate/Dependabot 7-day cooldown configs, 15 RFP answers & PR SARIF gate | — | — | Yes |
+| **Checkout (Polar.sh, one-time)** | [Launch Web Scanner](https://runnerproof.oriancy.com/) | [Buy Solo — $49](https://buy.polar.sh/polar_cl_R1Dv8vy1a8cYwpaF0p3oyocRHiqEk0jpfm6Cu1Jpv4n) | [Buy Team — $99](https://buy.polar.sh/polar_cl_0hOgebsvGIL4pPcvVWDS0m5LC7EIFxrVRcalc416Y0j) |
+
+- **Oriancy DevSecOps Quartet Bundle** ([StackGuard](https://github.com/sebastienborne42/stackguard) + [ComplyProof](https://github.com/sebastienborne42/complyproof) + RunnerProof + [LeastProof](https://github.com/sebastienborne42/leastproof)): [Solo `$139` (save `$47`)](https://buy.polar.sh/polar_cl_xiP6MgTNEa7FvtiUf53Vh8FB3UvMM1QYjR0mH0VbT6Y) · [Team `$249` (save `$147`)](https://buy.polar.sh/polar_cl_hnJpkutnVnBghDVEi8mMHl9kWItLkTCf6kN440UiWh1) · Instant Polar.sh MoR VAT invoice · **14-day money-back guarantee**.
 
 ---
 
@@ -89,27 +111,7 @@ node dist/cli.js . --format pack --out ./auditor-evidence
 | **Token Blast Radius & OIDC** | `GHA017–GHA024` | Missing `permissions:`, `permissions: write-all`, write scopes on untrusted PR triggers, `secrets: inherit`, top-level `id-token: write`, missing `persist-credentials: false`, static AWS/GCP/Azure keys instead of OIDC |
 | **Runners, Hardening & Compliance** | `GHA025–GHA032` | Self-hosted runners on public/PR events, missing `timeout-minutes`, `continue-on-error` masking security steps, `curl \| bash` remote scripts, missing concurrency, environment approval gates (`SOC 2 CC8.1`), SLSA provenance (`SLSA v1.0`), EU CRA Art. 14 traceability |
 
-Full rule catalog & remediation guides: [runnerproof.oriancy.com/github-actions-security-scanner.html](https://runnerproof.oriancy.com/github-actions-security-scanner.html)
-
----
-
-## Free MIT Core vs. Pro Auditor Pack (One-Time · 0 Subscriptions)
-
-| Capability | Free MIT Core & Browser (`$0`) | Pro Solo (`$49` one-time) | Team & CRA/SOC 2 (`$99` one-time) |
-|---|:---:|:---:|:---:|
-| All `32` rules (`GHA001–GHA032`) & 2025–2026 IOC scanner | Yes | Yes | Yes |
-| 0-upload browser scanner + offline hardened YAML diff + JSON summary | Yes | Yes | Yes |
-| Local MIT CLI (`node dist/cli.js .`, `--dry-run`) | Yes | Yes | Yes |
-| Live `git ls-remote` SHA auto-pinner (`--fix --resolve-remote`, public & private repos) | — | Yes | Yes |
-| SARIF 2.1.0 for GitHub Code Scanning | — | Yes | Yes |
-| SOC 2 CC8.1 / SLSA / EU CRA Art. 14 Markdown Dossier + Safe CSV + `MANIFEST.sha256` | — | Yes | Yes |
-| Activations (workstations + CI runners, 14-day offline grace) | Unlimited | 3 | 15 + Multi-Repo `--repos-dir` |
-| Org SHA policy checklist, Renovate/Dependabot 7-day cooldown configs, 15 RFP answers & PR SARIF gate | — | — | Yes |
-| **Checkout (Polar.sh, one-time)** | [Launch Web Scanner](https://runnerproof.oriancy.com/) | [Buy Solo — $49](https://buy.polar.sh/polar_cl_R1Dv8vy1a8cYwpaF0p3oyocRHiqEk0jpfm6Cu1Jpv4n) | [Buy Team — $99](https://buy.polar.sh/polar_cl_0hOgebsvGIL4pPcvVWDS0m5LC7EIFxrVRcalc416Y0j) |
-
-**Oriancy Local DevSecOps Quartet Bundle** *(StackGuard + ComplyProof + RunnerProof + LeastProof — all 4 local CLIs & auditor packs on one-time licenses)*:
-- **Quartet Solo (`$139`, save `$47`)**: https://buy.polar.sh/polar_cl_xiP6MgTNEa7FvtiUf53Vh8FB3UvMM1QYjR0mH0VbT6Y
-- **Quartet Team (`$249`, save `$147`)**: https://buy.polar.sh/polar_cl_hnJpkutnVnBghDVEi8mMHl9kWItLkTCf6kN440UiWh1
+Full rule catalog & remediation guides: [runnerproof.oriancy.com/rules.html](https://runnerproof.oriancy.com/rules.html) · [GitHub Actions Security Scanner](https://runnerproof.oriancy.com/github-actions-security-scanner.html)
 
 ---
 

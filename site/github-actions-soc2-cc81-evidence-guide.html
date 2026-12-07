@@ -20,68 +20,90 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="stylesheet" href="/styles.css" />
     <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@type": "TechArticle",
-        "headline": "GitHub Actions SOC 2 CC8.1 and EU CRA Article 14 CI/CD Audit Evidence Guide",
-        "description": "Practical implementation guide for producing deterministic, SHA-256 sealed GitHub Actions evidence for SOC 2 CC8.1 change management, EU CRA Article 14 vulnerability reporting readiness, and SLSA v1.0 build provenance.",
-        "url": "https://runnerproof.oriancy.com/github-actions-soc2-cc81-evidence-guide.html",
-        "mainEntityOfPage": "https://runnerproof.oriancy.com/github-actions-soc2-cc81-evidence-guide.html",
-        "datePublished": "2026-12-06",
-        "dateModified": "2026-12-06",
-        "proficiencyLevel": "Intermediate",
-        "dependencies": "GitHub Actions, SLSA v1.0, Node.js 20+",
-        "author": {
-          "@type": "Organization",
-          "name": "Oriancy",
-          "url": "https://oriancy.com/"
-        },
-        "publisher": {
-          "@type": "Organization",
-          "name": "Oriancy",
-          "url": "https://oriancy.com/"
-        }
-      }
-    </script>
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "GitHub Actions SOC 2 CC8.1 and EU CRA Article 14 CI/CD Audit Evidence Guide",
+  "description": "Practical implementation guide for producing deterministic, SHA-256 sealed GitHub Actions evidence for SOC 2 CC8.1 change management, EU CRA Article 14 vulnerability reporting readiness, and SLSA v1.0 build provenance.",
+  "url": "https://runnerproof.oriancy.com/github-actions-soc2-cc81-evidence-guide.html",
+  "mainEntityOfPage": "https://runnerproof.oriancy.com/github-actions-soc2-cc81-evidence-guide.html",
+  "datePublished": "2026-12-06",
+  "dateModified": "2026-12-07",
+  "proficiencyLevel": "Intermediate",
+  "dependencies": "GitHub Actions, SLSA v1.0, Node.js 20+",
+  "author": {
+    "@type": "Organization",
+    "name": "Oriancy",
+    "url": "https://oriancy.com/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "@id": "https://oriancy.com/#organization",
+    "name": "Oriancy",
+    "url": "https://oriancy.com/",
+    "logo": "https://oriancy.com/og.png"
+  }
+}
+</script>
     <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@type": "FAQPage",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "What evidence do SOC 2 CC8.1 auditors ask for on GitHub Actions release pipelines?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "SOC 2 CC8.1 (Change Management) auditors verify that production releases require authorized approval gates (GitHub Environments with required reviewers), immutable build dependencies (40-char SHA-pinned actions), least-privilege CI tokens, and tamper-evident scan logs proving no unapproved workflow changes reached production."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "How does EU CRA Article 14 intersect with GitHub Actions security?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Active since September 11, 2026, EU Cyber Resilience Act Article 14 requires 24-hour early warning and 72-hour vulnerability notification to ENISA for actively exploited vulnerabilities in digital products. Automated IOC scanning (CVE-2025-30066, CVE-2025-30154, GhostAction, Shai-Hulud) plus SLSA build provenance attestations provide auditable proof of CI/CD integrity."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Why seal CI/CD audit dossiers with MANIFEST.sha256?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "A cryptographic SHA-256 manifest hashing the SARIF report, Markdown dossier, and CSV findings lets external SOC 2 or ISO 27001 auditors independently verify that evidence artifacts were not edited after generation."
-            }
-          }
-        ]
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What evidence do SOC 2 CC8.1 auditors ask for on GitHub Actions release pipelines?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "SOC 2 CC8.1 (Change Management) auditors verify that production releases require authorized approval gates (GitHub Environments with required reviewers), immutable build dependencies (40-char SHA-pinned actions), least-privilege CI tokens, and tamper-evident scan logs proving no unapproved workflow changes reached production."
       }
-    </script>
+    },
+    {
+      "@type": "Question",
+      "name": "How does EU CRA Article 14 intersect with GitHub Actions security?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Active since September 11, 2026, EU Cyber Resilience Act Article 14 requires 24-hour early warning and 72-hour vulnerability notification to ENISA for actively exploited vulnerabilities in digital products. Automated IOC scanning (CVE-2025-30066, CVE-2025-30154, GhostAction, Shai-Hulud) plus SLSA build provenance attestations provide auditable proof of CI/CD integrity."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why seal CI/CD audit dossiers with MANIFEST.sha256?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A cryptographic SHA-256 manifest hashing the SARIF report, Markdown dossier, and CSV findings lets external SOC 2 or ISO 27001 auditors independently verify that evidence artifacts were not edited after generation."
+      }
+    }
+  ]
+}
+</script>
     <meta property="og:image" content="https://runnerproof.oriancy.com/og.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="RunnerProof: Audit GitHub Actions workflows for supply-chain exploits, 100% in your browser." />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:image" content="https://runnerproof.oriancy.com/og.png" />
-  </head>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://runnerproof.oriancy.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "GitHub Actions SOC 2 CC8.1 & EU CRA Art. 14 Audit Evidence Guide",
+      "item": "https://runnerproof.oriancy.com/github-actions-soc2-cc81-evidence-guide.html"
+    }
+  ]
+}
+  </script>
+</head>
   <body data-initial-snippet="snippet-soc2-vuln">
     <header class="site-header">
       <div class="wrap header-inner">

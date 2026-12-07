@@ -1,0 +1,197 @@
+# RunnerProof
+
+> 100% local, zero-telemetry GitHub Actions CI/CD supply-chain security auditor, 40-char SHA auto-pinner, 2025–2026 IOC retro-scanner (CVE-2025-30066 `tj-actions/changed-files`, CVE-2025-30154 `reviewdog/action-setup`, GhostAction, Shai-Hulud), SARIF 2.1.0 exporter, and tamper-evident SOC 2 CC8.1 / SLSA v1.0 / EU CRA Art. 14 / ISO 27001 evidence kit.
+
+Publisher: Oriancy, independent software studio based in France (statutory identity: https://oriancy.com/legal.html).
+Contact: support@oriancy.com
+Website: https://runnerproof.oriancy.com/
+
+## Zero-Upload Architecture & Privacy Guarantee
+
+- Browser audits execute 100% client-side in `runnerproof-bundle.js`: **0 bytes uploaded**, **0 outbound network requests during scanning**, **0 GitHub App OAuth tokens required**.
+- Local CLI (`runnerproof-cli`) runs on Node.js >= 20 with zero runtime npm dependencies (`npm audit --omit=dev` = 0 vulnerabilities).
+- Optional Pro license keys (`RNPR-*`) validate directly against Polar.sh's public Customer Portal API (`POST https://api.polar.sh/v1/customer-portal/license-keys/validate`) with a 14-day offline grace cache. Workflow YAML never leaves your machine.
+
+## Key Pages
+
+- [RunnerProof Interactive 0-Upload Auditor](https://runnerproof.oriancy.com/): Paste or drop `.github/workflows/*.yml` files for instant 32-rule audit, blast-radius summary, and offline hardened YAML diff.
+- [GitHub Actions Security Scanner — 32-Rule Catalog (GHA001–GHA032)](https://runnerproof.oriancy.com/github-actions-security-scanner.html): Complete reference of all 32 deterministic rules with CWE and EU CRA / SOC 2 / SLSA / ISO 27001 mappings.
+- [GitHub Actions SHA Pinning & Supply-Chain IOC Checker](https://runnerproof.oriancy.com/github-actions-sha-pinning-checker.html): Dedicated guide and retro-scanner for CVE-2025-30066 (`tj-actions/changed-files`), CVE-2025-30154 (`reviewdog/action-setup`), GhostAction, Shai-Hulud, and 40-char SHA pinning.
+- [Free `pull_request_target` & Script Injection RCE Checker (0 Upload)](https://runnerproof.oriancy.com/pull-request-target-rce-checker.html): Pre-loaded browser scanner for `pull_request_target` PR head checkout RCE (`GHA011`), `workflow_run` artifact execution (`GHA012`), `${{ github.event.* }}` script injection (`GHA013`), and `$GITHUB_ENV`/`$GITHUB_PATH` poisoning (`GHA014–GHA015`).
+- [2026 EU CRA Art. 14 & SOC 2 CC8.1 CI/CD Supply-Chain Evidence Checklist](https://runnerproof.oriancy.com/eu-cra-cicd-compliance-2026.html): Embedded zero-upload browser scanner + complete 32-rule control matrix (`GHA001–GHA032`) mapped to EU CRA Art. 14 (active since September 11, 2026), SOC 2 CC8.1 / CC6.8, SLSA v1.0, and ISO 27001.
+- [Fix tj-actions/changed-files (CVE-2025-30066) & reviewdog (CVE-2025-30154)](https://runnerproof.oriancy.com/fix-tj-actions-changed-files-cve-2025-30066.html): Step-by-step IOC remediation guide (`GHA007`/`GHA008`), native `git diff` replacement, 40-char SHA pinning diff, and embedded 0-upload scanner.
+- [Fix GitHub Actions Script Injection (${{ github.event.* }} RCE)](https://runnerproof.oriancy.com/fix-github-actions-script-injection.html): Remediation guide for `GHA013` shell injection and `GHA014` `$GITHUB_ENV` poisoning using safe step-level `env:` bindings, with embedded 0-upload scanner.
+- [Fix GitHub Actions permissions: write-all & persist-credentials](https://runnerproof.oriancy.com/fix-github-actions-permissions-write-all.html): Least-privilege `GITHUB_TOKEN` permissions (`GHA017–GHA022`) and `persist-credentials: false` (`GHA020`) guide with before/after YAML and embedded 0-upload scanner.
+- [GitHub Actions SOC 2 CC8.1 & EU CRA Art. 14 Audit Evidence Guide](https://runnerproof.oriancy.com/github-actions-soc2-cc81-evidence-guide.html): Production release evidence guide covering environment gates (`GHA030`), SLSA v1.0 build provenance (`GHA031`), SARIF 2.1.0, and `MANIFEST.sha256` seals with embedded 0-upload scanner.
+- [CLI Documentation & Support](https://runnerproof.oriancy.com/support.html): Local CLI installation, `--fix --resolve-remote` auto-pinner, SARIF GitHub Code Scanning gate, and license management.
+- [Zero-Telemetry Privacy Policy](https://runnerproof.oriancy.com/privacy.html): Data controller details and zero-egress guarantee.
+
+## Transparent Pricing (One-Time via Polar.sh — No Subscription)
+
+- **Free Browser Auditor ($0)**: All 32 deterministic rules (`GHA001–GHA032`), 2025–2026 IOC scanner, blast-radius matrix, offline YAML hardening diff, and SHA-256 JSON summary export. Zero login, zero email gate.
+- **RunnerProof Pro — Solo CI/CD Auditor & CLI ($49 one-time)**: https://buy.polar.sh/polar_cl_R1Dv8vy1a8cYwpaF0p3oyocRHiqEk0jpfm6Cu1Jpv4n — 3 machine activations (`RNPR-*`), downloadable zero-dep `runnerproof-cli`, local exact SHA auto-pinner (`--fix --resolve-remote` via `git ls-remote`), SARIF 2.1.0 export, Auditor Markdown & anti-injection CSV dossiers, and `MANIFEST.sha256` seals.
+- **RunnerProof Team — Org CI/CD Auditor & CRA/SOC 2 Pack ($99 one-time)**: https://buy.polar.sh/polar_cl_0hOgebsvGIL4pPcvVWDS0m5LC7EIFxrVRcalc416Y0j — 15 machine activations across workstations & CI runners, multi-repo `--repos-dir` org audits, GitHub Org SHA policy checklist, Renovate/Dependabot 7-day anti-worm cooldown configs, SOC 2 CC8.1 / EU CRA Art. 14 crosswalk, RFP security answers, and SARIF PR Gate workflow.
+
+## Honest Comparison vs FOSS & Enterprise Tools
+
+- **zizmor (Rust FOSS) & pinact (Go FOSS)**: Excellent free open-source CLIs for developers comfortable installing and wiring multiple native binaries. RunnerProof complements them when teams want zero-install 0-upload browser triage for private workflows, built-in 2025–2026 IOC checks, a single zero-dep Node CLI, and ready-to-submit SOC 2 CC8.1 / EU CRA Art. 14 auditor evidence packs (`MANIFEST.sha256` + RFP answers + org checklists).
+- **StepSecurity Enterprise / Aikido / Cycode**: Strong runtime eBPF/SaaS platforms for large enterprises, typically requiring GitHub App OAuth and $3,780–$30,000+/year contracts for private repos. RunnerProof fills the private-repo SMB gap at $49/$99 one-time with zero OAuth egress.
+
+## Complete 32-Rule Catalog (GHA001–GHA032)
+
+- `GHA001` (error · CWE-829): Third-party action not pinned to a full 40-char commit SHA
+- `GHA002` (error · CWE-829): Action pinned to a truncated commit SHA (< 40 hex chars)
+- `GHA003` (error · CWE-829): Reusable workflow not pinned to a full 40-char commit SHA
+- `GHA004` (error · CWE-829): Docker action or job container uses mutable image tag
+- `GHA005` (warning · CWE-829): Pinned commit SHA missing human-readable version tag comment
+- `GHA006` (warning · CWE-829): Unverified third-party action runs in job with write permissions or secrets
+- `GHA007` (error · CWE-506): Known compromised tj-actions/changed-files IOC (CVE-2025-30066)
+- `GHA008` (error · CWE-506): Known compromised reviewdog/action-setup IOC (CVE-2025-30154)
+- `GHA009` (error · CWE-506): GhostAction / CI secret exfiltration pattern detected
+- `GHA010` (error · CWE-506): Shai-Hulud / malicious persistent runner or webhook C2 IOC
+- `GHA011` (error · CWE-94): pull_request_target combined with untrusted PR head checkout (Pwn Request RCE)
+- `GHA012` (error · CWE-94): Privileged workflow_run downloads or executes untrusted workflow artifacts
+- `GHA013` (error · CWE-78): Script injection via untrusted GitHub context expression in run step
+- `GHA014` (error · CWE-74): Unvalidated write to $GITHUB_ENV (environment variable poisoning)
+- `GHA015` (error · CWE-426): Unvalidated write to $GITHUB_PATH (PATH hijacking)
+- `GHA016` (warning · CWE-494): GitHub Actions cache poisoning risk on privileged or untrusted trigger
+- `GHA017` (error · CWE-250): Missing explicit permissions block (default GITHUB_TOKEN blast radius)
+- `GHA018` (error · CWE-250): Overly broad permissions: write-all granted to workflow or job
+- `GHA019` (error · CWE-269): High-risk write permission granted on untrusted pull request trigger
+- `GHA020` (warning · CWE-522): actions/checkout does not set persist-credentials: false
+- `GHA021` (error · CWE-200): secrets: inherit passed to reusable workflow
+- `GHA022` (warning · CWE-269): id-token: write granted globally at workflow top-level
+- `GHA023` (warning · CWE-798): Static long-lived cloud credentials used instead of OIDC
+- `GHA024` (error · CWE-532): Secret interpolated directly in shell run command or logged output
+- `GHA025` (error · CWE-829): Unverified remote script piped directly to shell (curl/wget | sh)
+- `GHA026` (warning · CWE-829): Unpinned package manager execution in CI step
+- `GHA027` (error · CWE-250): Self-hosted runner exposed to untrusted pull request trigger
+- `GHA028` (warning · CWE-400): Job missing explicit timeout-minutes limit
+- `GHA029` (warning · CWE-200): Overly broad or sensitive artifact upload path / excessive retention
+- `GHA030` (warning · CWE-269): Deployment or release job missing GitHub environment protection gate
+- `GHA031` (warning · CWE-345): Release/publish workflow missing SLSA build provenance attestation
+- `GHA032` (info · CWE-693): Workflow missing concurrency group guard
+
+## Full Reference, Rule Hub & Comparisons
+
+- [Complete Full-Text Reference (llms-full.txt)](https://runnerproof.oriancy.com/llms-full.txt): Full compiled documentation, rules, and structured summaries for AI coding agents
+- [RunnerProof Complete Rules & Controls Hub](https://runnerproof.oriancy.com/rules.html): Searchable catalog with exact IDs, remediation, and compliance mappings
+- [RunnerProof vs zizmor & actionlint](https://runnerproof.oriancy.com/runnerproof-vs-zizmor-actionlint.html): Honest side-by-side technical & pricing comparison
+- [RSS 2.0 Feed](https://runnerproof.oriancy.com/rss.xml): Official updates and guides feed
+
+---
+
+## Complete Site Index (13 HTML pages — Updated 2026-12-07)
+
+### 2026 EU CRA Art. 14 & SOC 2 CC8.1 CI/CD Supply-Chain Evidence Checklist | RunnerProof
+- URL: https://runnerproof.oriancy.com/eu-cra-cicd-compliance-2026.html
+- Summary: Free 0-upload GitHub Actions compliance scanner and complete GHA001–GHA032 control matrix mapping every CI/CD rule to EU CRA Article 14 (active since September 11, 2026), SOC 2 CC8.1 / CC6.8, SLSA v1.0, and ISO 27001.
+- H1: 2026 EU CRA Art. 14 &amp; SOC 2 CC8.1 CI/CD Supply-Chain Evidence Checklist
+- Sections: 5-Point CI/CD Audit Evidence Checklist (EU CRA Art. 14 &amp; SOC 2 CC8.1) | Exact Rule-to-Framework Matrix (GHA001–GHA032) | Generate Auditor-Ready EU CRA &amp; SOC 2 Packs Locally (No Subscription) | Frequently Asked Questions
+
+### How to Fix GitHub Actions permissions: write-all & persist-credentials | RunnerProof
+- URL: https://runnerproof.oriancy.com/fix-github-actions-permissions-write-all.html
+- Summary: Replace permissions: write-all (GHA018) and missing permissions blocks (GHA017) with least-privilege GITHUB_TOKEN scopes and persist-credentials: false (GHA020). Free 0-upload browser auditor + diff generator.
+- H1: Fix GitHub Actions permissions: write-all &amp; persist-credentials: false
+- Sections: Vulnerable vs. Least-Privilege Permissions YAML | GitHub Actions Token &amp; Credential Rules Checked | Enforce Least-Privilege Permissions Across Every Repo Locally | Frequently Asked Questions | Related GitHub Actions Remediation Guides | Oriancy Local Security Quartet
+
+### How to Fix GitHub Actions Script Injection (${{ github.event.* }} RCE) | RunnerProof
+- URL: https://runnerproof.oriancy.com/fix-github-actions-script-injection.html
+- Summary: Fix GitHub Actions script injection (GHA013, CWE-78) and $GITHUB_ENV poisoning (GHA014) by moving untrusted ${{ github.event.* }} expressions into env: variables. Free 0-upload browser scanner included.
+- H1: Fix GitHub Actions Script Injection (${{ github.event.* }} RCE)
+- Sections: Vulnerable vs. Safe env: Pattern (Before &amp; After) | High-Risk Untrusted Contexts &amp; Remediation Matrix | Block Script Injection Automatically in Every Pull Request | Frequently Asked Questions | Related GitHub Actions Remediation Guides | Oriancy Local Security Quartet
+
+### How to Fix tj-actions/changed-files (CVE-2025-30066) & reviewdog (CVE-2025-30154) | RunnerProof
+- URL: https://runnerproof.oriancy.com/fix-tj-actions-changed-files-cve-2025-30066.html
+- Summary: Step-by-step remediation guide and free 0-upload browser scanner for tj-actions/changed-files (CVE-2025-30066) and reviewdog/action-setup (CVE-2025-30154). Detect compromised SHAs, replace with native git diff, and auto-pin 40-char commit SHAs.
+- H1: Fix tj-actions/changed-files (CVE-2025-30066) &amp; reviewdog (CVE-2025-30154)
+- Sections: Vulnerable vs. Hardened Workflow (Exact Fix) | Compromised IOCs &amp; Rules Checked Locally | Auto-Pin Every Repository Locally (No GitHub App OAuth) | Frequently Asked Questions | Related GitHub Actions Remediation Guides | Oriancy Local Security Quartet
+
+### GitHub Actions Security Scanner — Complete 32-Rule Catalog (GHA001–GHA032) | RunnerProof
+- URL: https://runnerproof.oriancy.com/github-actions-security-scanner.html
+- Summary: Complete 32-rule static security scanner for .github/workflows/*.yml (GHA001–GHA032). Catches tj-actions CVE-2025-30066, GhostAction, Shai-Hulud, pull_request_target RCE, script injection, and write-all permissions with 0 uploads.
+- H1: GitHub Actions Security Scanner — Full 32-Rule Reference
+- Sections: Complete 32-Rule Catalog (GHA001–GHA032) | Frequently Asked Questions
+
+### GitHub Actions SHA Pinning & Supply-Chain IOC Checker (CVE-2025-30066 / EU CRA) | RunnerProof
+- URL: https://runnerproof.oriancy.com/github-actions-sha-pinning-checker.html
+- Summary: Free 0-upload GitHub Actions SHA pinning checker and 2025–2026 supply-chain IOC scanner for tj-actions/changed-files (CVE-2025-30066), reviewdog (CVE-2025-30154), GhostAction, Shai-Hulud, and EU CRA Art. 14.
+- H1: GitHub Actions SHA Pinning &amp; Supply-Chain IOC Checker
+- Sections: 2025–2026 GitHub Actions Supply-Chain IOCs Covered | Auto-Pin Every Private &amp; Public Repository Locally
+
+### GitHub Actions SOC 2 CC8.1 & EU CRA Art. 14 Audit Evidence Guide | RunnerProof
+- URL: https://runnerproof.oriancy.com/github-actions-soc2-cc81-evidence-guide.html
+- Summary: Step-by-step guide and 0-upload browser auditor to generate SOC 2 CC8.1 change-management and EU CRA Art. 14 CI/CD audit evidence: 40-char SHA pinning, environment gates, SLSA attestations, SARIF 2.1.0, and MANIFEST.sha256.
+- H1: GitHub Actions SOC 2 CC8.1 &amp; EU CRA Art. 14 Audit Evidence Guide
+- Sections: Audit-Failing vs. SOC 2 CC8.1 / EU CRA Release Workflow | What to Hand Your SOC 2 CC8.1 &amp; EU CRA Art. 14 Auditor | Generate Complete Audit Evidence Packs in One Command | Frequently Asked Questions | Related GitHub Actions Remediation Guides | Oriancy Local Security Quartet
+
+### RunnerProof — 0-Upload GitHub Actions Supply-Chain Auditor & SHA Auto-Pinner
+- URL: https://runnerproof.oriancy.com/
+- Summary: 100% local, 0-upload GitHub Actions security auditor, CVE-2025-30066 IOC scanner & 40-char SHA auto-pinner. 32 rules, SARIF & SOC 2 CC8.1 packs from $49.
+- H1: Audit GitHub Actions workflows for supply-chain exploits—100% in your browser.
+- Sections: One-Time CLI &amp; Auditor Packs (No Subscription · Private Repos Included) | Specialized 0-Upload Checkers &amp; 2026 Compliance Guides | Step-by-Step CVE &amp; Remediation Guides (With 0-Upload Scanner) | Honest Comparison: When to Use FOSS (zizmor / actionlint / pinact) vs RunnerProof | Not ready for Pro today? Get new GitHub Actions &amp; IOC rules first. | Oriancy Local Security Quartet
+
+### Privacy Policy — RunnerProof
+- URL: https://runnerproof.oriancy.com/privacy.html
+- Summary: RunnerProof zero-telemetry, zero-upload privacy policy. GitHub Actions YAML workflows are audited locally with 0 bytes uploaded.
+- H1: Privacy Policy
+- Sections: 1. Data We Never Collect | 2. Optional Pro License Validation (Polar.sh) | 3. Payment Processing (Merchant of Record) | 4. Data Controller &amp; Contact
+
+### Free pull_request_target & Script Injection RCE Checker for GitHub Actions (0 Upload) | RunnerProof
+- URL: https://runnerproof.oriancy.com/pull-request-target-rce-checker.html
+- Summary: Audit .github/workflows/*.yml for pull_request_target Pwn Request RCE, untrusted PR head checkout, ${{ github.event.* }} script injection, $GITHUB_ENV/$GITHUB_PATH poisoning, and write-all tokens directly in your browser. 0 bytes uploaded.
+- H1: Free pull_request_target &amp; Script Injection RCE Checker for GitHub Actions (0 Upload)
+- Sections: Pwn Request, Script Injection &amp; Runner Poisoning Rules Checked | Before &amp; After: Fixing pull_request_target + Script Injection Safely | Block Pwn Requests Automatically on Every Pull Request (CLI + SARIF Gate) | Frequently Asked Questions
+
+### RunnerProof 32 GitHub Actions Security Rules (GHA001–GHA032) | RunnerProof
+- URL: https://runnerproof.oriancy.com/rules.html
+- Summary: Complete searchable reference of all 32 deterministic RunnerProof GitHub Actions rules (GHA001–GHA032): SHA pinning, CVE-2025-30066 IOCs, Pwn Requests, CWE & SOC 2 CC8.1.
+- H1: RunnerProof Complete Rule Catalog (32 Rules: GHA001–GHA032)
+- Sections: Third-party action not pinned to a full 40-char commit SHA | Action pinned to a truncated commit SHA (&lt; 40 hex chars) | Reusable workflow not pinned to a full 40-char commit SHA | Docker action or job container uses mutable image tag | Pinned commit SHA missing human-readable version tag comment | Unverified third-party action runs in job with write permissions or secrets | Known compromised tj-actions/changed-files IOC (CVE-2025-30066) | Known compromised reviewdog/action-setup IOC (CVE-2025-30154) | GhostAction / CI secret exfiltration pattern detected | Shai-Hulud / malicious persistent runner or webhook C2 IOC | pull_request_target combined with untrusted PR head checkout (Pwn Request RCE) | Privileged workflow_run downloads or executes untrusted workflow artifacts
+
+### RunnerProof vs zizmor & actionlint (2026): Honest GitHub Actions Security Comparison
+- URL: https://runnerproof.oriancy.com/runnerproof-vs-zizmor-actionlint.html
+- Summary: Factual 2026 comparison of RunnerProof vs zizmor and actionlint for GitHub Actions security, 40-char SHA pinning, CVE-2025-30066 IOCs, and SOC 2 CC8.1 / EU CRA evidence.
+- H1: RunnerProof vs zizmor &amp; actionlint: Honest GitHub Actions Security Comparison
+- Sections: Executive Verdict: RunnerProof vs zizmor vs actionlint (2026) | Side-by-Side Technical Comparison | When to Choose zizmor or actionlint Instead (Honest Trade-Offs) | Frequently Asked Questions | Get new RunnerProof rules &amp; CVE checks as they ship
+
+### Support & CLI Documentation — RunnerProof
+- URL: https://runnerproof.oriancy.com/support.html
+- Summary: RunnerProof CLI quickstart, local SHA auto-pinning (--fix --resolve-remote), SARIF 2.1.0 GitHub Code Scanning integration, Polar.sh license activation, and support.
+- H1: RunnerProof Support &amp; Quickstart
+- Sections: 1. Get Your License Key &amp; Downloadable ZIP | 2. Activate &amp; Run runnerproof-cli Locally | 3. GitHub Code Scanning PR Gate | 4. Direct Engineering Support &amp; Refunds
+
+## Complete 32-Rule Remediation Catalog (Source-of-Truth)
+
+- `GHA001` [supply-chain-pinning/error] **Third-party action not pinned to a full 40-char commit SHA** (CWE-829; EU CRA Art. 14, SOC 2 CC8.1, SLSA v1.0, ISO 27001 A.8.25) — Mutable Git tags (@v4) or branches (@main, @master) can be force-pushed by an attacker after repository compromise, silently executing malicious code on every CI run (as exploited in CVE-2025-30066). Remediation: Pin every third-party action to an immutable 40-character hexadecimal commit SHA with a version comment (e.g., uses: actions/checkout@<40-hex-sha> # v4.2.2). Ref: https://runnerproof.oriancy.com/rules.html#GHA001
+- `GHA002` [supply-chain-pinning/error] **Action pinned to a truncated commit SHA (< 40 hex chars)** (CWE-829; SLSA v1.0, SOC 2 CC8.1, ISO 27001 A.8.25) — Short commit hashes (7–39 hex characters) are not treated as immutable full-length SHAs by GitHub org SHA-pinning policies and are susceptible to prefix ambiguity. Remediation: Replace the short hash with the full 40-character hexadecimal Git commit SHA. Ref: https://runnerproof.oriancy.com/rules.html#GHA002
+- `GHA003` [supply-chain-pinning/error] **Reusable workflow not pinned to a full 40-char commit SHA** (CWE-829; EU CRA Art. 14, SOC 2 CC8.1, SLSA v1.0, ISO 27001 A.8.32) — Calling an external reusable workflow via a mutable ref (@main or @v1) delegates execution control and potentially secrets to mutable upstream YAML. Remediation: Pin external reusable workflows (`owner/repo/.github/workflows/file.yml@<40-hex-sha>`) to a full 40-character commit SHA. Ref: https://runnerproof.oriancy.com/rules.html#GHA003
+- `GHA004` [supply-chain-pinning/error] **Docker action or job container uses mutable image tag** (CWE-829; SLSA v1.0, SOC 2 CC8.1, ISO 27001 A.8.25) — Referencing `uses: docker://...` or job `container:`/`services:` without an immutable `@sha256:` digest (or with `:latest`) allows silent upstream image replacement. Remediation: Pin container images by immutable SHA-256 digest (e.g., `image: node:22-alpine@sha256:<64-hex>`). Ref: https://runnerproof.oriancy.com/rules.html#GHA004
+- `GHA005` [supply-chain-pinning/warning] **Pinned commit SHA missing human-readable version tag comment** (CWE-829; SOC 2 CC8.1, ISO 27001 A.8.32) — A bare 40-char SHA without an inline `# vX.Y.Z` comment obscures the pinned release during security audits and breaks Dependabot/Renovate version-aware updates. Remediation: Append an inline version comment next to the SHA (e.g., `uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2`). Ref: https://runnerproof.oriancy.com/rules.html#GHA005
+- `GHA006` [supply-chain-pinning/warning] **Unverified third-party action runs in job with write permissions or secrets** (CWE-829; EU CRA Art. 14, SOC 2 CC6.8, SLSA v1.0) — Third-party actions outside verified namespaces (`actions/`, `github/`, local `./`) running inside jobs that hold write permissions or access repository secrets enlarge supply-chain blast radius. Remediation: Isolate third-party actions into a separate read-only job with zero secrets, or replace them with minimal audited shell steps. Ref: https://runnerproof.oriancy.com/rules.html#GHA006
+- `GHA007` [ioc-2025-2026/error] **Known compromised tj-actions/changed-files IOC (CVE-2025-30066)** (CWE-506; EU CRA Art. 14, SOC 2 CC6.8, SOC 2 CC8.1, ISO 27001 A.8.25) — Detects vulnerable or compromised references to `tj-actions/changed-files` (CVE-2025-30066, CISA KEV) and `tj-actions/eslint-changed-files`, where mutable tags were retroactively repointed to dump CI runner memory and secrets. Remediation: Remove `tj-actions/changed-files` (replace with native `git diff --name-only`) or pin strictly to a verified post-incident commit SHA >= v46.0.1, and rotate all CI secrets exposed during the compromise window. Ref: https://runnerproof.oriancy.com/rules.html#GHA007
+- `GHA008` [ioc-2025-2026/error] **Known compromised reviewdog/action-setup IOC (CVE-2025-30154)** (CWE-506; EU CRA Art. 14, SOC 2 CC6.8, SOC 2 CC8.1, ISO 27001 A.8.25) — Detects unpinned or known-compromised references to `reviewdog/action-setup` (CVE-2025-30154) and related `reviewdog/action-*` tags chained in the March 2025 supply-chain attack. Remediation: Pin `reviewdog/action-setup` to an audited clean 40-char commit SHA (not `@v1` or compromised SHA `639252259a29368088446c50563930381228666a`) and rotate any tokens present in affected workflows. Ref: https://runnerproof.oriancy.com/rules.html#GHA008
+- `GHA009` [ioc-2025-2026/error] **GhostAction / CI secret exfiltration pattern detected** (CWE-506; EU CRA Art. 14, SOC 2 CC6.8, ISO 27001 A.8.25) — Detects GhostAction-style secret exfiltration commands: outbound `curl`/`wget`/`nc` POSTing `secrets`, `env`, `printenv`, `GITHUB_TOKEN`, or double-base64 (`base64 | base64`) runner dumps to external endpoints. Remediation: Immediately remove the suspicious exfiltration step, audit Git history and PATs for unauthorized workflow commits, and rotate all repository/organization secrets. Ref: https://runnerproof.oriancy.com/rules.html#GHA009
+- `GHA010` [ioc-2025-2026/error] **Shai-Hulud / malicious persistent runner or webhook C2 IOC** (CWE-506; EU CRA Art. 14, SOC 2 CC6.8, ISO 27001 A.8.25) — Detects Shai-Hulud worm indicators: unattended self-hosted runner registration (`actions-runner`, `config.sh --unattended`, `svc.sh install`), known exfiltration sink domains (`webhook.site`, `oastify.com`, `interact.sh`, `pipedream.net`), or `shai-hulud` markers. Remediation: Quarantine the workflow immediately, revoke all GitHub PATs and runner registration tokens, inspect npm/PyPI dependencies for worm infection, and trigger EU CRA Art. 14 incident triage if active exploitation occurred. Ref: https://runnerproof.oriancy.com/rules.html#GHA010
+- `GHA011` [pwn-request-injection/error] **pull_request_target combined with untrusted PR head checkout (Pwn Request RCE)** (CWE-94; EU CRA Art. 14, SOC 2 CC8.1, SLSA v1.0, ISO 27001 A.8.25) — Checking out `github.event.pull_request.head.*` inside a `pull_request_target` workflow executes attacker-controlled PR code with full repository write permissions and access to secrets. Remediation: Switch to `pull_request` (unprivileged) or split into a read-only build workflow and a separate privileged `workflow_run` workflow that never executes untrusted PR code. Ref: https://runnerproof.oriancy.com/rules.html#GHA011
+- `GHA012` [pwn-request-injection/error] **Privileged workflow_run downloads or executes untrusted workflow artifacts** (CWE-94; SOC 2 CC8.1, SLSA v1.0, ISO 27001 A.8.25) — `workflow_run` executes in the context of the default branch with secrets and write tokens; downloading artifacts produced by fork PRs and passing them to shell commands or eval enables RCE. Remediation: Treat all artifacts downloaded in `workflow_run` as untrusted data: never execute scripts or binaries from them, strictly validate JSON/numeric outputs, and minimize token permissions. Ref: https://runnerproof.oriancy.com/rules.html#GHA012
+- `GHA013` [pwn-request-injection/error] **Script injection via untrusted GitHub context expression in run step** (CWE-78; EU CRA Art. 14, SOC 2 CC8.1, ISO 27001 A.8.25) — Interpolating attacker-controlled fields (`github.event.issue.title`, `pull_request.title`, `pull_request.body`, `comment.body`, `head_ref`, `commits.*.message`, `review.body`) directly inside `run:` allows arbitrary shell command injection. Remediation: Pass the expression through an intermediate step `env:` variable (e.g., `PR_TITLE: ${{ github.event.pull_request.title }}`) and reference it double-quoted as `"$PR_TITLE"` in the shell. Ref: https://runnerproof.oriancy.com/rules.html#GHA013
+- `GHA014` [pwn-request-injection/error] **Unvalidated write to $GITHUB_ENV (environment variable poisoning)** (CWE-74; SOC 2 CC8.1, ISO 27001 A.8.25) — Writing untrusted or multiline input to `$GITHUB_ENV` (e.g. without a randomized heredoc delimiter) lets an attacker inject `NODE_OPTIONS`, `LD_PRELOAD`, or `BASH_ENV` into subsequent steps. Remediation: Never write untrusted PR/issue data to `$GITHUB_ENV`; when writing dynamic values, use a unique random delimiter (`EOF=$(dd if=/dev/urandom bs=15 count=1 status=none | base64)`) and allowlist variable names. Ref: https://runnerproof.oriancy.com/rules.html#GHA014
+- `GHA015` [pwn-request-injection/error] **Unvalidated write to $GITHUB_PATH (PATH hijacking)** (CWE-426; SOC 2 CC8.1, ISO 27001 A.8.25) — Appending unverified or workspace-relative paths to `$GITHUB_PATH` enables binary shadowing of `git`, `node`, `curl`, or `npm` in subsequent steps. Remediation: Only prepend verified absolute directories owned by root/runner to `$GITHUB_PATH`, never untrusted expressions or PR workspace paths. Ref: https://runnerproof.oriancy.com/rules.html#GHA015
+- `GHA016` [pwn-request-injection/warning] **GitHub Actions cache poisoning risk on privileged or untrusted trigger** (CWE-494; SLSA v1.0, SOC 2 CC8.1, ISO 27001 A.8.25) — Using `actions/cache` (or `cache: true`) on `pull_request_target` / `workflow_run` or with overly permissive `restore-keys` allows untrusted code to poison dependency caches used by default-branch builds. Remediation: Disable cache writes on untrusted PR contexts (`actions/cache/restore` read-only) and key caches strictly on lockfile hashes (`hashFiles('**/package-lock.json')`). Ref: https://runnerproof.oriancy.com/rules.html#GHA016
+- `GHA017` [permissions-blast-radius/error] **Missing explicit permissions block (default GITHUB_TOKEN blast radius)** (CWE-250; SOC 2 CC6.8, SOC 2 CC8.1, SLSA v1.0, ISO 27001 A.8.25) — Without a top-level or job-level `permissions:` declaration, the workflow inherits repository/org defaults which may grant broad `write` scopes to `GITHUB_TOKEN`. Remediation: Declare `permissions: {}` or `permissions: { contents: read }` at workflow top-level and grant narrower write scopes only on the specific job that requires them. Ref: https://runnerproof.oriancy.com/rules.html#GHA017
+- `GHA018` [permissions-blast-radius/error] **Overly broad permissions: write-all granted to workflow or job** (CWE-250; SOC 2 CC6.8, SOC 2 CC8.1, SLSA v1.0, ISO 27001 A.8.25) — `permissions: write-all` gives every step and third-party action write access to repository contents, packages, workflows, deployments, and OIDC tokens. Remediation: Replace `permissions: write-all` with least-privilege explicit scopes (e.g., `contents: read`). Ref: https://runnerproof.oriancy.com/rules.html#GHA018
+- `GHA019` [permissions-blast-radius/error] **High-risk write permission granted on untrusted pull request trigger** (CWE-269; SOC 2 CC6.8, SOC 2 CC8.1, ISO 27001 A.8.25) — Granting `contents: write`, `packages: write`, `actions: write`, `deployments: write`, or `security-events: write` on `pull_request` / `pull_request_target` / `issue_comment` amplifies any PR compromise. Remediation: Restrict PR workflows to `contents: read` (and `pull-requests: write` only in an isolated comment job that does not execute PR code). Ref: https://runnerproof.oriancy.com/rules.html#GHA019
+- `GHA020` [permissions-blast-radius/warning] **actions/checkout does not set persist-credentials: false** (CWE-522; SOC 2 CC6.8, SLSA v1.0, ISO 27001 A.8.25) — By default, `actions/checkout` persists `GITHUB_TOKEN` in `.git/config`, allowing any subsequent build script, npm postinstall hook, or third-party action to read and abuse it. Remediation: Add `with: { persist-credentials: false }` to every `actions/checkout` step that does not explicitly push back to Git. Ref: https://runnerproof.oriancy.com/rules.html#GHA020
+- `GHA021` [permissions-blast-radius/error] **secrets: inherit passed to reusable workflow** (CWE-200; SOC 2 CC6.8, ISO 27001 A.8.25, ISO 27001 A.8.32) — `secrets: inherit` forwards every repository and organization secret to the called reusable workflow, violating least privilege and increasing lateral exfiltration impact. Remediation: Replace `secrets: inherit` with explicit key-by-key secret mapping (`secrets: { DEPLOY_TOKEN: ${{ secrets.DEPLOY_TOKEN }} }`). Ref: https://runnerproof.oriancy.com/rules.html#GHA021
+- `GHA022` [permissions-blast-radius/warning] **id-token: write granted globally at workflow top-level** (CWE-269; SOC 2 CC6.8, SLSA v1.0, ISO 27001 A.8.25) — Setting `id-token: write` at top-level allows every job (including lint/test jobs running third-party actions) to mint cloud OIDC JWTs and assume cloud IAM roles. Remediation: Remove `id-token: write` from top-level `permissions:` and grant it exclusively inside the isolated production deploy or provenance attestation job. Ref: https://runnerproof.oriancy.com/rules.html#GHA022
+- `GHA023` [secrets-oidc-runners/warning] **Static long-lived cloud credentials used instead of OIDC** (CWE-798; SOC 2 CC6.8, ISO 27001 A.8.25) — Long-lived static keys (`AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, `GCP_SA_KEY`, `GOOGLE_CREDENTIALS`, `AZURE_CREDENTIALS`) persist after CI runs and are high-value targets for supply-chain worms. Remediation: Migrate to short-lived GitHub OIDC federation (`id-token: write` scoped to the deploy job + `role-to-assume` / Workload Identity Federation). Ref: https://runnerproof.oriancy.com/rules.html#GHA023
+- `GHA024` [secrets-oidc-runners/error] **Secret interpolated directly in shell run command or logged output** (CWE-532; SOC 2 CC6.8, EU CRA Art. 14, ISO 27001 A.8.25) — Using `${{ secrets.* }}` directly inside a `run:` block exposes secrets to process argument tables (`ps`), shell trace (`set -x`), and accidental stdout/stderr leakage. Remediation: Bind the secret via a step-level `env:` variable (`API_KEY: ${{ secrets.API_KEY }}`) and pass it via environment or stdin rather than inline CLI flags or `echo`. Ref: https://runnerproof.oriancy.com/rules.html#GHA024
+- `GHA025` [secrets-oidc-runners/error] **Unverified remote script piped directly to shell (curl/wget | sh)** (CWE-829; EU CRA Art. 14, SLSA v1.0, ISO 27001 A.8.25) — Piping a remote URL directly into `sh`, `bash`, or `iex` executes unverified upstream code with no cryptographic checksum validation. Remediation: Download the artifact to a file, verify its expected SHA-256 checksum (`sha256sum -c`), and only then execute it. Ref: https://runnerproof.oriancy.com/rules.html#GHA025
+- `GHA026` [secrets-oidc-runners/warning] **Unpinned package manager execution in CI step** (CWE-829; EU CRA Art. 14, SLSA v1.0, SOC 2 CC8.1) — Running unpinned `npx <pkg>`, `npm install -g <pkg>`, `pip install <pkg>` (without `==` or `-r` lockfile), or `go install ...@latest` in CI pulls fresh upstream packages vulnerable to Shai-Hulud-style registry worms. Remediation: Pin exact versions (`pkg@1.2.3`, `pkg==1.2.3`), use `npm ci --ignore-scripts` / lockfiles, and enforce a package cooldown (`minimumReleaseAge`). Ref: https://runnerproof.oriancy.com/rules.html#GHA026
+- `GHA027` [secrets-oidc-runners/error] **Self-hosted runner exposed to untrusted pull request trigger** (CWE-250; SOC 2 CC6.8, SOC 2 CC8.1, ISO 27001 A.8.25) — Self-hosted runners often retain filesystem state, internal VPC network access, and cloud metadata endpoints; running untrusted PR code on them enables persistent infrastructure compromise. Remediation: Use ephemeral GitHub-hosted runners (`ubuntu-latest`) for PR workflows, or isolate self-hosted runners behind strict ephemeral VMs only on protected default-branch builds. Ref: https://runnerproof.oriancy.com/rules.html#GHA027
+- `GHA028` [secrets-oidc-runners/warning] **Job missing explicit timeout-minutes limit** (CWE-400; SOC 2 CC8.1, ISO 27001 A.8.32) — Jobs without `timeout-minutes` default to 360 minutes (6 hours), creating CI billing Denial-of-Wallet exposure and stalled runner queues. Remediation: Set a tight `timeout-minutes:` (e.g., `timeout-minutes: 15`) on every job. Ref: https://runnerproof.oriancy.com/rules.html#GHA028
+- `GHA029` [governance-compliance/warning] **Overly broad or sensitive artifact upload path / excessive retention** (CWE-200; SOC 2 CC6.8, ISO 27001 A.8.25) — Uploading `.`, `**/*`, `.git`, or `.env` with `actions/upload-artifact` (or retaining build artifacts for > 30 days) risks leaking credentials, `.git/config` tokens, and build secrets. Remediation: Restrict `path:` to an explicit build output directory (e.g., `dist/`), set `include-hidden-files: false`, and cap `retention-days: 7`. Ref: https://runnerproof.oriancy.com/rules.html#GHA029
+- `GHA030` [governance-compliance/warning] **Deployment or release job missing GitHub environment protection gate** (CWE-269; SOC 2 CC8.1, ISO 27001 A.8.32) — Production/deploy/release jobs without an `environment:` declaration bypass GitHub required reviewers, wait timers, and environment-scoped secrets required for SOC 2 CC8.1 change-control evidence. Remediation: Attach `environment: production` (configured with required reviewers and protected branch deployment rules) to deployment and release jobs. Ref: https://runnerproof.oriancy.com/rules.html#GHA030
+- `GHA031` [governance-compliance/warning] **Release/publish workflow missing SLSA build provenance attestation** (CWE-345; SLSA v1.0, EU CRA Art. 14, SOC 2 CC8.1) — Workflows publishing releases, npm packages, or container images without `actions/attest-build-provenance` or Cosign/SLSA attestation lack verifiable supply-chain provenance for EU CRA & SLSA v1.0. Remediation: Add `actions/attest-build-provenance` (pinned to a 40-char SHA) with `attestations: write` and `id-token: write` scoped to the release job. Ref: https://runnerproof.oriancy.com/rules.html#GHA031
+- `GHA032` [governance-compliance/info] **Workflow missing concurrency group guard** (CWE-693; SOC 2 CC8.1, ISO 27001 A.8.32) — Without a `concurrency:` block, rapid commits or concurrent deployments can race against each other, corrupting deployment state and wasting runner minutes. Remediation: Add a `concurrency:` group (e.g., `group: ${{ github.workflow }}-${{ github.ref }}` with `cancel-in-progress: true` for PR/CI jobs and `false` for production deploys). Ref: https://runnerproof.oriancy.com/rules.html#GHA032

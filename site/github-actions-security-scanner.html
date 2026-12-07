@@ -20,60 +20,102 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="stylesheet" href="/styles.css" />
     <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@type": "WebApplication",
-        "name": "RunnerProof GitHub Actions Security Scanner",
-        "url": "https://runnerproof.oriancy.com/github-actions-security-scanner.html",
-        "applicationCategory": "SecurityApplication",
-        "operatingSystem": "Any",
-        "description": "32-rule client-side static security scanner for GitHub Actions workflows (GHA001-GHA032) with zero code upload.",
-        "offers": [
-          { "@type": "Offer", "name": "Free Browser Scanner", "price": "0", "priceCurrency": "USD" },
-          { "@type": "Offer", "name": "RunnerProof Pro Solo CLI", "price": "49", "priceCurrency": "USD" },
-          { "@type": "Offer", "name": "RunnerProof Team Pack", "price": "99", "priceCurrency": "USD" }
-        ]
-      }
-    </script>
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "RunnerProof GitHub Actions Security Scanner",
+  "url": "https://runnerproof.oriancy.com/github-actions-security-scanner.html",
+  "applicationCategory": "SecurityApplication",
+  "operatingSystem": "Any",
+  "description": "32-rule client-side static security scanner for GitHub Actions workflows (GHA001-GHA032) with zero code upload.",
+  "offers": [
+    {
+      "@type": "Offer",
+      "name": "Free Browser Scanner",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    {
+      "@type": "Offer",
+      "name": "RunnerProof Pro Solo CLI",
+      "price": "49",
+      "priceCurrency": "USD"
+    },
+    {
+      "@type": "Offer",
+      "name": "RunnerProof Team Pack",
+      "price": "99",
+      "priceCurrency": "USD"
+    }
+  ],
+  "publisher": {
+    "@type": "Organization",
+    "@id": "https://oriancy.com/#organization",
+    "name": "Oriancy",
+    "url": "https://oriancy.com/",
+    "logo": "https://oriancy.com/og.png"
+  }
+}
+</script>
     <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@type": "FAQPage",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "Does RunnerProof upload my .github/workflows/*.yml files to a server?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "No. All 32 rules (GHA001-GHA032) run 100% client-side in your browser via runnerproof-bundle.js or locally via runnerproof-cli with zero outbound network requests during scanning."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Which compliance frameworks are mapped by RunnerProof rules?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Every finding is mapped to CWE identifiers and EU CRA Art. 14 (active since September 11, 2026), SOC 2 CC8.1 / CC6.8, SLSA v1.0, and ISO 27001 A.8.25 / A.8.32."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Can RunnerProof export SARIF 2.1.0 for GitHub Code Scanning?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Yes. Both the Pro browser unlock and runnerproof-cli export standard SARIF 2.1.0 ready for github/codeql-action/upload-sarif alongside Markdown dossiers, anti-injection CSVs, and MANIFEST.sha256."
-            }
-          }
-        ]
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Does RunnerProof upload my .github/workflows/*.yml files to a server?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. All 32 rules (GHA001-GHA032) run 100% client-side in your browser via runnerproof-bundle.js or locally via runnerproof-cli with zero outbound network requests during scanning."
       }
-    </script>
+    },
+    {
+      "@type": "Question",
+      "name": "Which compliance frameworks are mapped by RunnerProof rules?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Every finding is mapped to CWE identifiers and EU CRA Art. 14 (active since September 11, 2026), SOC 2 CC8.1 / CC6.8, SLSA v1.0, and ISO 27001 A.8.25 / A.8.32."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can RunnerProof export SARIF 2.1.0 for GitHub Code Scanning?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Both the Pro browser unlock and runnerproof-cli export standard SARIF 2.1.0 ready for github/codeql-action/upload-sarif alongside Markdown dossiers, anti-injection CSVs, and MANIFEST.sha256."
+      }
+    }
+  ]
+}
+</script>
     <meta property="og:image" content="https://runnerproof.oriancy.com/og.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="RunnerProof: Audit GitHub Actions workflows for supply-chain exploits, 100% in your browser." />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:image" content="https://runnerproof.oriancy.com/og.png" />
-  </head>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://runnerproof.oriancy.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "GitHub Actions Security Scanner — Complete 32-Rule Catalog (GHA001–GHA032)",
+      "item": "https://runnerproof.oriancy.com/github-actions-security-scanner.html"
+    }
+  ]
+}
+  </script>
+</head>
   <body>
     <header class="site-header">
       <div class="wrap header-inner">

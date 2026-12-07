@@ -78,6 +78,7 @@ export function exportSarif210(audit: MultiAuditResult): Record<string, unknown>
               help: {
                 text: `${r.remediation} Controls: ${r.compliance.join(", ")} (${r.cwe}).`,
               },
+              helpUri: `https://runnerproof.oriancy.com/rules.html#${r.id}`,
               defaultConfiguration: { level: levelMap[r.severity] },
               properties: {
                 tags: ["security", "github-actions", "ci-cd", r.cwe, ...r.compliance],

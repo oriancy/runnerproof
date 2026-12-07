@@ -20,68 +20,90 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="stylesheet" href="/styles.css" />
     <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@type": "TechArticle",
-        "headline": "How to Fix GitHub Actions permissions: write-all and Missing persist-credentials: false",
-        "description": "Least-privilege GITHUB_TOKEN remediation guide covering GHA017, GHA018, GHA019, GHA020, and GHA022 with exact YAML before/after diffs and an embedded 0-upload scanner.",
-        "url": "https://runnerproof.oriancy.com/fix-github-actions-permissions-write-all.html",
-        "mainEntityOfPage": "https://runnerproof.oriancy.com/fix-github-actions-permissions-write-all.html",
-        "datePublished": "2026-12-06",
-        "dateModified": "2026-12-06",
-        "proficiencyLevel": "Intermediate",
-        "dependencies": "GitHub Actions",
-        "author": {
-          "@type": "Organization",
-          "name": "Oriancy",
-          "url": "https://oriancy.com/"
-        },
-        "publisher": {
-          "@type": "Organization",
-          "name": "Oriancy",
-          "url": "https://oriancy.com/"
-        }
-      }
-    </script>
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "How to Fix GitHub Actions permissions: write-all and Missing persist-credentials: false",
+  "description": "Least-privilege GITHUB_TOKEN remediation guide covering GHA017, GHA018, GHA019, GHA020, and GHA022 with exact YAML before/after diffs and an embedded 0-upload scanner.",
+  "url": "https://runnerproof.oriancy.com/fix-github-actions-permissions-write-all.html",
+  "mainEntityOfPage": "https://runnerproof.oriancy.com/fix-github-actions-permissions-write-all.html",
+  "datePublished": "2026-12-06",
+  "dateModified": "2026-12-07",
+  "proficiencyLevel": "Intermediate",
+  "dependencies": "GitHub Actions",
+  "author": {
+    "@type": "Organization",
+    "name": "Oriancy",
+    "url": "https://oriancy.com/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "@id": "https://oriancy.com/#organization",
+    "name": "Oriancy",
+    "url": "https://oriancy.com/",
+    "logo": "https://oriancy.com/og.png"
+  }
+}
+</script>
     <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@type": "FAQPage",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "Why is permissions: write-all (or omitting permissions:) dangerous in GitHub Actions?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "permissions: write-all grants the job's GITHUB_TOKEN write access to repository contents, packages, pull requests, releases, issues, and deployments. If any dependency, test script, or third-party action is compromised, the attacker can push malicious commits, publish poisoned releases, or exfiltrate private code."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Why should actions/checkout always set persist-credentials: false?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "By default, actions/checkout writes the runner's GITHUB_TOKEN into .git/config on disk. Any subsequent build script, npm postinstall hook, or compromised test can read .git/config and reuse the token. Setting persist-credentials: false removes the stored token immediately after checkout."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Where should I declare write permissions when a single job needs to publish or comment?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Set top-level workflow permissions to contents: read (or permissions: {}) as a strict default, then grant the narrowest write scope (for example packages: write or pull-requests: write) strictly on the single job that requires it."
-            }
-          }
-        ]
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Why is permissions: write-all (or omitting permissions:) dangerous in GitHub Actions?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "permissions: write-all grants the job's GITHUB_TOKEN write access to repository contents, packages, pull requests, releases, issues, and deployments. If any dependency, test script, or third-party action is compromised, the attacker can push malicious commits, publish poisoned releases, or exfiltrate private code."
       }
-    </script>
+    },
+    {
+      "@type": "Question",
+      "name": "Why should actions/checkout always set persist-credentials: false?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "By default, actions/checkout writes the runner's GITHUB_TOKEN into .git/config on disk. Any subsequent build script, npm postinstall hook, or compromised test can read .git/config and reuse the token. Setting persist-credentials: false removes the stored token immediately after checkout."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Where should I declare write permissions when a single job needs to publish or comment?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Set top-level workflow permissions to contents: read (or permissions: {}) as a strict default, then grant the narrowest write scope (for example packages: write or pull-requests: write) strictly on the single job that requires it."
+      }
+    }
+  ]
+}
+</script>
     <meta property="og:image" content="https://runnerproof.oriancy.com/og.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="RunnerProof: Audit GitHub Actions workflows for supply-chain exploits, 100% in your browser." />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:image" content="https://runnerproof.oriancy.com/og.png" />
-  </head>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://runnerproof.oriancy.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "How to Fix GitHub Actions permissions: write-all & persist-credentials",
+      "item": "https://runnerproof.oriancy.com/fix-github-actions-permissions-write-all.html"
+    }
+  ]
+}
+  </script>
+</head>
   <body data-initial-snippet="snippet-perms-vuln">
     <header class="site-header">
       <div class="wrap header-inner">

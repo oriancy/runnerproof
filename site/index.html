@@ -4,10 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>RunnerProof — 0-Upload GitHub Actions Supply-Chain Auditor &amp; SHA Auto-Pinner</title>
-    <meta
-      name="description"
-      content="Audit .github/workflows/*.yml for tj-actions CVE-2025-30066, GhostAction, Shai-Hulud, pull_request_target RCE, unpinned SHAs &amp; write-all permissions in your browser. 32 rules, 0 bytes uploaded, 0 GitHub OAuth."
-    />
+    <meta name="description" content="100% local, 0-upload GitHub Actions security auditor, CVE-2025-30066 IOC scanner & 40-char SHA auto-pinner. 32 rules, SARIF & SOC 2 CC8.1 packs from $49." />
     <link rel="canonical" href="https://runnerproof.oriancy.com/" />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://runnerproof.oriancy.com/" />
@@ -20,32 +17,51 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="stylesheet" href="/styles.css" />
     <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@type": "WebApplication",
-        "name": "RunnerProof",
-        "url": "https://runnerproof.oriancy.com/",
-        "applicationCategory": "DeveloperApplication",
-        "operatingSystem": "Any (Browser / Node.js 20+ CLI)",
-        "description": "100% client-side, zero-upload GitHub Actions security scanner, 40-char SHA auto-pinner, and 2025-2026 supply-chain IOC auditor (GHA001-GHA032).",
-        "offers": [
-          { "@type": "Offer", "name": "Free Browser Auditor", "price": "0", "priceCurrency": "USD" },
-          { "@type": "Offer", "name": "RunnerProof Pro — Solo CI/CD Auditor & CLI", "price": "49", "priceCurrency": "USD" },
-          { "@type": "Offer", "name": "RunnerProof Team — Org CI/CD Auditor & CRA/SOC 2 Pack", "price": "99", "priceCurrency": "USD" }
-        ],
-        "publisher": {
-          "@type": "Organization",
-          "name": "Oriancy"
-        }
-      }
-    </script>
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "RunnerProof",
+  "url": "https://runnerproof.oriancy.com/",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "Any (Browser / Node.js 20+ CLI)",
+  "description": "100% client-side, zero-upload GitHub Actions security scanner, 40-char SHA auto-pinner, and 2025-2026 supply-chain IOC auditor (GHA001-GHA032).",
+  "offers": [
+    {
+      "@type": "Offer",
+      "name": "Free Browser Auditor",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    {
+      "@type": "Offer",
+      "name": "RunnerProof Pro — Solo CI/CD Auditor & CLI",
+      "price": "49",
+      "priceCurrency": "USD"
+    },
+    {
+      "@type": "Offer",
+      "name": "RunnerProof Team — Org CI/CD Auditor & CRA/SOC 2 Pack",
+      "price": "99",
+      "priceCurrency": "USD"
+    }
+  ],
+  "publisher": {
+    "@type": "Organization",
+    "@id": "https://oriancy.com/#organization",
+    "name": "Oriancy",
+    "url": "https://oriancy.com/",
+    "logo": "https://oriancy.com/og.png"
+  }
+}
+</script>
     <meta property="og:image" content="https://runnerproof.oriancy.com/og.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="RunnerProof: Audit GitHub Actions workflows for supply-chain exploits, 100% in your browser." />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:image" content="https://runnerproof.oriancy.com/og.png" />
-  </head>
+    <link rel="alternate" type="application/rss+xml" title="RunnerProof RSS Feed" href="https://runnerproof.oriancy.com/rss.xml" />
+</head>
   <body data-default-example="pwnRequest">
     <header class="site-header">
       <div class="wrap header-inner">
@@ -497,6 +513,10 @@
           <a href="mailto:support@oriancy.com">support@oriancy.com</a>
         </div>
         <div class="footer-links">
+          <a href="/rules.html">32 Rules Hub</a>
+          <a href="/runnerproof-vs-zizmor-actionlint.html">vs zizmor & actionlint</a>
+          <a href="/llms-full.txt">llms-full.txt</a>
+          <a href="/rss.xml">RSS</a>
           <a href="/github-actions-security-scanner.html">32 Rules</a>
           <a href="/github-actions-sha-pinning-checker.html">SHA Pinning</a>
           <a href="/pull-request-target-rce-checker.html">PR Target RCE</a>
@@ -507,6 +527,7 @@
           <a href="/llms.txt">llms.txt</a>
         </div>
       </div>
+          <div class="wrap"><div class="oriancy-suite-bridge" style="width:100%;margin-top:14px;padding-top:12px;border-top:1px solid var(--border,#e5e7eb);font-size:0.84rem;color:var(--ink-muted,#4b5563);display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;"><strong>Oriancy Suite:</strong> <a href="https://oriancy.com/">Oriancy Hub</a> <a href="https://freshguard.oriancy.com/" rel="noopener">FreshGuard (Confluence)</a> <a href="https://dutyproof.oriancy.com/" rel="noopener">DutyProof (Jira SoD)</a> <a href="https://incidentproof.oriancy.com/" rel="noopener">IncidentProof (JSM DORA)</a> <a href="https://stackblueprint.oriancy.com/" rel="noopener">StackBlueprint (n8n)</a> <a href="https://ledgerandlaw.oriancy.com/" rel="noopener">Ledger &amp; Law</a></div></div>
     </footer>
 
     <script src="/runnerproof-bundle.js"></script>

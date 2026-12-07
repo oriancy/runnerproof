@@ -325,6 +325,21 @@ async function main(): Promise<void> {
           `[${f.severity.toUpperCase()}] ${f.ruleId} ${f.file}:${f.line} — ${f.message}`,
         );
       }
+      const tipRoot = fs.statSync(path.resolve(target)).isDirectory() ? path.resolve(target) : path.dirname(path.resolve(target));
+      let quartetTip = "Tip: Oriancy DevSecOps Quartet (StackGuard · LeastProof · ComplyProof) — 100% local CLI tools → https://oriancy.com/#quartet-bundles";
+      try {
+        const rootEntries = fs.readdirSync(tipRoot);
+        if (rootEntries.includes("mcp.json") || rootEntries.includes("docker-compose.yml")) {
+          quartetTip = "Tip: MCP/Docker configs detected — audit 72 security rules locally with StackGuard (https://stackguard.oriancy.com/)";
+        } else if (rootEntries.some((e) => e.endsWith(".tf"))) {
+          quartetTip = "Tip: Terraform files detected — audit AWS IAM & Terraform least-privilege locally with LeastProof (https://leastproof.oriancy.com/)";
+        } else if (rootEntries.includes("package.json") || rootEntries.includes("requirements.txt")) {
+          quartetTip = "Tip: Project manifests detected — generate a local EU AI Act / DORA AI-BOM with ComplyProof (https://complyproof.oriancy.com/)";
+        }
+      } catch {
+        // ignore directory inspection errors
+      }
+      summaryLines.push("", quartetTip);
       rendered = summaryLines.join("\n") + "\n";
     }
 

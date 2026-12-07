@@ -93,6 +93,11 @@
       html += `</div>`;
     }
 
+    html += `<div class="plg-share-bar" style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:12px 0 16px;">`;
+    html += `<button type="button" class="btn btn-secondary btn-sm" id="rp-copy-pr-badge">Copy README Badge &amp; PR Security Summary</button>`;
+    html += `<span id="rp-copy-pr-status" style="font-size:0.84rem;color:var(--ink-muted,#4b5563);" aria-live="polite"></span>`;
+    html += `</div>`;
+
     if (audit.findings.length === 0 && (!firstWf || !firstWf.parseError)) {
       html += `<div class="finding-card" style="border-left-color: var(--green);">`;
       html += `<div class="finding-head"><span class="badge badge-pass">PASS · 0 FINDINGS</span><strong>Hardened workflow verified across all 32 rules (GHA001–GHA032)</strong></div>`;
@@ -117,6 +122,36 @@
     }
 
     resultsEl.innerHTML = html;
+
+    const rpCopyBtn = document.getElementById("rp-copy-pr-badge");
+    const rpCopyStatus = document.getElementById("rp-copy-pr-status");
+    if (rpCopyBtn) {
+      rpCopyBtn.addEventListener("click", async () => {
+        const badgeColor = audit.totals.error === 0 ? "16a34a" : "d97706";
+        const badgeMsg = audit.totals.error === 0 ? "SHA%20Pinned" : `${audit.totals.error}%20errors`;
+        const topFinding = audit.findings[0]
+          ? `${audit.findings[0].ruleId} — ${audit.findings[0].title}`
+          : "0 findings across 32 GHA supply-chain rules";
+        const md = [
+          `[![RunnerProof CI](https://img.shields.io/badge/RunnerProof-${badgeMsg}-${badgeColor})](https://runnerproof.oriancy.com?utm_source=github&utm_medium=readme_badge)`,
+          "",
+          `### RunnerProof Supply-Chain Audit — Score ${audit.totals.averageScore}/100 (Grade ${audit.totals.grade})`,
+          "| Severity | Count | Key Finding |",
+          "| --- | ---: | --- |",
+          `| Error / Critical | ${audit.totals.error} | ${audit.totals.error > 0 ? topFinding : "No compromised IOC or Pwn Request detected"} |`,
+          `| Warning | ${audit.totals.warning} | ${audit.totals.warning > 0 && audit.totals.error === 0 ? topFinding : "—"} |`,
+          `| Info | ${audit.totals.info} | ${audit.totals.files} workflow(s) audited locally |`,
+          "",
+          "*Scanned 100% locally (0 bytes uploaded) with [RunnerProof](https://runnerproof.oriancy.com?utm_source=pr_comment) · [All 32 Rules (`GHA001–GHA032`)](https://runnerproof.oriancy.com/rules.html)*",
+        ].join("\n");
+        try {
+          await navigator.clipboard.writeText(md);
+          if (rpCopyStatus) rpCopyStatus.textContent = "Copied README badge & PR Security Summary Markdown to clipboard.";
+        } catch {
+          if (rpCopyStatus) rpCopyStatus.textContent = "Clipboard unavailable — check browser clipboard permissions.";
+        }
+      });
+    }
 
     if (diffEl) {
       if (patch && patch.changed && patch.unifiedDiff) {

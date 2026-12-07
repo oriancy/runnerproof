@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>RunnerProof — GitHub Actions Supply-Chain Security &amp; SHA Pinning</title>
+    <link>https://runnerproof.oriancy.com/</link>
+    <description>32 GitHub Actions security rules (GHA001–GHA032), CVE-2025-30066 remediation, and supply-chain hardening guides.</description>
+    <language>en-us</language>
+    <lastBuildDate>Mon, 07 Dec 2026 19:00:00 +0000</lastBuildDate>
+    <atom:link href="https://runnerproof.oriancy.com/rss.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>2026 EU CRA Art. 14 &amp; SOC 2 CC8.1 CI/CD Supply-Chain Evidence Checklist | RunnerProof</title>
+      <link>https://runnerproof.oriancy.com/eu-cra-cicd-compliance-2026.html</link>
+      <guid isPermaLink="true">https://runnerproof.oriancy.com/eu-cra-cicd-compliance-2026.html</guid>
+      <pubDate>Mon, 07 Dec 2026 19:00:00 +0000</pubDate>
+      <description>Free 0-upload GitHub Actions compliance scanner and complete GHA001–GHA032 control matrix mapping every CI/CD rule to EU CRA Article 14 (active since September 11, 2026), SOC 2 CC8.1 / CC6.8, SLSA v1.0, and ISO 27001.</description>
+    </item>
+    <item>
+      <title>How to Fix GitHub Actions permissions: write-all &amp; persist-credentials | RunnerProof</title>
+      <link>https://runnerproof.oriancy.com/fix-github-actions-permissions-write-all.html</link>
+      <guid isPermaLink="true">https://runnerproof.oriancy.com/fix-github-actions-permissions-write-all.html</guid>
+      <pubDate>Mon, 07 Dec 2026 19:00:00 +0000</pubDate>
+      <description>Replace permissions: write-all (GHA018) and missing permissions blocks (GHA017) with least-privilege GITHUB_TOKEN scopes and persist-credentials: false (GHA020). Free 0-upload browser auditor + diff generator.</description>
+    </item>
+    <item>
+      <title>How to Fix GitHub Actions Script Injection (${{ github.event.* }} RCE) | RunnerProof</title>
+      <link>https://runnerproof.oriancy.com/fix-github-actions-script-injection.html</link>
+      <guid isPermaLink="true">https://runnerproof.oriancy.com/fix-github-actions-script-injection.html</guid>
+      <pubDate>Mon, 07 Dec 2026 19:00:00 +0000</pubDate>
+      <description>Fix GitHub Actions script injection (GHA013, CWE-78) and $GITHUB_ENV poisoning (GHA014) by moving untrusted ${{ github.event.* }} expressions into env: variables. Free 0-upload browser scanner included.</description>
+    </item>
+    <item>
+      <title>How to Fix tj-actions/changed-files (CVE-2025-30066) &amp; reviewdog (CVE-2025-30154) | RunnerProof</title>
+      <link>https://runnerproof.oriancy.com/fix-tj-actions-changed-files-cve-2025-30066.html</link>
+      <guid isPermaLink="true">https://runnerproof.oriancy.com/fix-tj-actions-changed-files-cve-2025-30066.html</guid>
+      <pubDate>Mon, 07 Dec 2026 19:00:00 +0000</pubDate>
+      <description>Step-by-step remediation guide and free 0-upload browser scanner for tj-actions/changed-files (CVE-2025-30066) and reviewdog/action-setup (CVE-2025-30154). Detect compromised SHAs, replace with native git diff, and auto-pin 40-char commit SHAs.</description>
+    </item>
+    <item>
+      <title>GitHub Actions Security Scanner — Complete 32-Rule Catalog (GHA001–GHA032) | RunnerProof</title>
+      <link>https://runnerproof.oriancy.com/github-actions-security-scanner.html</link>
+      <guid isPermaLink="true">https://runnerproof.oriancy.com/github-actions-security-scanner.html</guid>
+      <pubDate>Mon, 07 Dec 2026 19:00:00 +0000</pubDate>
+      <description>Complete 32-rule static security scanner for .github/workflows/*.yml (GHA001–GHA032). Catches tj-actions CVE-2025-30066, GhostAction, Shai-Hulud, pull_request_target RCE, script injection, and write-all permissions with 0 uploads.</description>
+    </item>
+    <item>
+      <title>GitHub Actions SHA Pinning &amp; Supply-Chain IOC Checker (CVE-2025-30066 / EU CRA) | RunnerProof</title>
+      <link>https://runnerproof.oriancy.com/github-actions-sha-pinning-checker.html</link>
+      <guid isPermaLink="true">https://runnerproof.oriancy.com/github-actions-sha-pinning-checker.html</guid>
+      <pubDate>Mon, 07 Dec 2026 19:00:00 +0000</pubDate>
+      <description>Free 0-upload GitHub Actions SHA pinning checker and 2025–2026 supply-chain IOC scanner for tj-actions/changed-files (CVE-2025-30066), reviewdog (CVE-2025-30154), GhostAction, Shai-Hulud, and EU CRA Art. 14.</description>
+    </item>
+    <item>
+      <title>GitHub Actions SOC 2 CC8.1 &amp; EU CRA Art. 14 Audit Evidence Guide | RunnerProof</title>
+      <link>https://runnerproof.oriancy.com/github-actions-soc2-cc81-evidence-guide.html</link>
+      <guid isPermaLink="true">https://runnerproof.oriancy.com/github-actions-soc2-cc81-evidence-guide.html</guid>
+      <pubDate>Mon, 07 Dec 2026 19:00:00 +0000</pubDate>
+      <description>Step-by-step guide and 0-upload browser auditor to generate SOC 2 CC8.1 change-management and EU CRA Art. 14 CI/CD audit evidence: 40-char SHA pinning, environment gates, SLSA attestations, SARIF 2.1.0, and MANIFEST.sha256.</description>
+    </item>
+    <item>
+      <title>RunnerProof — 0-Upload GitHub Actions Supply-Chain Auditor &amp; SHA Auto-Pinner</title>
+      <link>https://runnerproof.oriancy.com/</link>
+      <guid isPermaLink="true">https://runnerproof.oriancy.com/</guid>
+      <pubDate>Mon, 07 Dec 2026 19:00:00 +0000</pubDate>
+      <description>100% local, 0-upload GitHub Actions security auditor, CVE-2025-30066 IOC scanner &amp; 40-char SHA auto-pinner. 32 rules, SARIF &amp; SOC 2 CC8.1 packs from $49.</description>
+    </item>
+    <item>
+      <title>Free pull_request_target &amp; Script Injection RCE Checker for GitHub Actions (0 Upload) | RunnerProof</title>
+      <link>https://runnerproof.oriancy.com/pull-request-target-rce-checker.html</link>
+      <guid isPermaLink="true">https://runnerproof.oriancy.com/pull-request-target-rce-checker.html</guid>
+      <pubDate>Mon, 07 Dec 2026 19:00:00 +0000</pubDate>
+      <description>Audit .github/workflows/*.yml for pull_request_target Pwn Request RCE, untrusted PR head checkout, ${{ github.event.* }} script injection, $GITHUB_ENV/$GITHUB_PATH poisoning, and write-all tokens directly in your browser. 0 bytes uploaded.</description>
+    </item>
+    <item>
+      <title>RunnerProof 32 GitHub Actions Security Rules (GHA001–GHA032) | RunnerProof</title>
+      <link>https://runnerproof.oriancy.com/rules.html</link>
+      <guid isPermaLink="true">https://runnerproof.oriancy.com/rules.html</guid>
+      <pubDate>Mon, 07 Dec 2026 19:00:00 +0000</pubDate>
+      <description>Complete searchable reference of all 32 deterministic RunnerProof GitHub Actions rules (GHA001–GHA032): SHA pinning, CVE-2025-30066 IOCs, Pwn Requests, CWE &amp; SOC 2 CC8.1.</description>
+    </item>
+    <item>
+      <title>RunnerProof vs zizmor &amp; actionlint (2026): Honest GitHub Actions Security Comparison</title>
+      <link>https://runnerproof.oriancy.com/runnerproof-vs-zizmor-actionlint.html</link>
+      <guid isPermaLink="true">https://runnerproof.oriancy.com/runnerproof-vs-zizmor-actionlint.html</guid>
+      <pubDate>Mon, 07 Dec 2026 19:00:00 +0000</pubDate>
+      <description>Factual 2026 comparison of RunnerProof vs zizmor and actionlint for GitHub Actions security, 40-char SHA pinning, CVE-2025-30066 IOCs, and SOC 2 CC8.1 / EU CRA evidence.</description>
+    </item>
+    <item>
+      <title>Support &amp; CLI Documentation — RunnerProof</title>
+      <link>https://runnerproof.oriancy.com/support.html</link>
+      <guid isPermaLink="true">https://runnerproof.oriancy.com/support.html</guid>
+      <pubDate>Mon, 07 Dec 2026 19:00:00 +0000</pubDate>
+      <description>RunnerProof CLI quickstart, local SHA auto-pinning (--fix --resolve-remote), SARIF 2.1.0 GitHub Code Scanning integration, Polar.sh license activation, and support.</description>
+    </item>
+  </channel>
+</rss>

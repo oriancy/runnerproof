@@ -1,0 +1,618 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>RunnerProof 32 GitHub Actions Security Rules (GHA001–GHA032) | RunnerProof</title>
+    <meta name="description" content="Complete searchable reference of all 32 deterministic RunnerProof GitHub Actions rules (GHA001–GHA032): SHA pinning, CVE-2025-30066 IOCs, Pwn Requests, CWE &amp; SOC 2 CC8.1." />
+    <link rel="canonical" href="https://runnerproof.oriancy.com/rules.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="RunnerProof" />
+    <meta property="og:url" content="https://runnerproof.oriancy.com/rules.html" />
+    <meta property="og:title" content="RunnerProof 32 GitHub Actions Security Rules (GHA001–GHA032) | RunnerProof" />
+    <meta property="og:description" content="Complete searchable reference of all 32 deterministic RunnerProof GitHub Actions rules (GHA001–GHA032): SHA pinning, CVE-2025-30066 IOCs, Pwn Requests, CWE &amp; SOC 2 CC8.1." />
+    <meta property="og:image" content="https://runnerproof.oriancy.com/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="RunnerProof 32 GitHub Actions Security Rules (GHA001–GHA032) | RunnerProof" />
+    <meta name="twitter:description" content="Complete searchable reference of all 32 deterministic RunnerProof GitHub Actions rules (GHA001–GHA032): SHA pinning, CVE-2025-30066 IOCs, Pwn Requests, CWE &amp; SOC 2 CC8.1." />
+    <meta name="twitter:image" content="https://runnerproof.oriancy.com/og.png" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="stylesheet" href="/styles.css" />
+    <style>
+      .hub-toolbar { display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin:18px 0; padding:14px; border:1px solid var(--border,#e5e7eb); border-radius:10px; background:var(--surface,#fff); }
+      .hub-toolbar input, .hub-toolbar select { padding:8px 12px; border:1px solid var(--border,#d1d5db); border-radius:8px; font:inherit; background:var(--bg,#f9fafb); color:var(--ink,#111827); }
+      .hub-toolbar input { flex:1 1 240px; }
+      .rule-grid { display:grid; gap:14px; margin:18px 0 32px; }
+      .rule-card { border:1px solid var(--border,#e5e7eb); border-radius:10px; padding:16px 18px; background:var(--surface,#fff); scroll-margin-top:84px; }
+      .rule-card-head { display:flex; flex-wrap:wrap; gap:8px 10px; align-items:center; margin-bottom:8px; }
+      .rule-id { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-weight:700; font-size:0.9rem; padding:2px 8px; border-radius:6px; background:#141413; color:#f7f5f0; }
+      .rule-pill { font-size:0.75rem; font-weight:600; padding:2px 8px; border-radius:999px; border:1px solid var(--border,#d1d5db); text-transform:uppercase; }
+      .rule-pill-err { background:#fef2f2; color:#991b1b; border-color:#fecaca; }
+      .rule-pill-warn { background:#fffbeb; color:#92400e; border-color:#fde68a; }
+      .rule-pill-info { background:#f0f9ff; color:#075985; border-color:#bae6fd; }
+      .rule-tags { display:flex; flex-wrap:wrap; gap:6px; margin-top:10px; }
+      .rule-tag { font-size:0.78rem; padding:2px 8px; border-radius:6px; background:var(--bg,#f3f4f6); border:1px solid var(--border,#e5e7eb); color:var(--ink-muted,#374151); }
+      .rule-copy-btn { margin-left:auto; font-size:0.78rem; padding:4px 9px; border-radius:6px; border:1px solid var(--border,#d1d5db); background:var(--bg,#f9fafb); color:var(--ink,#111827); cursor:pointer; }
+      .answer-capsule { border-left:4px solid #141413; padding:12px 16px; background:var(--surface,#fff); border-radius:0 8px 8px 0; margin:14px 0 20px; font-size:0.98rem; line-height:1.55; }
+      .vs-table-wrap { overflow-x:auto; margin:18px 0 26px; }
+      .vs-table { width:100%; border-collapse:collapse; background:var(--surface,#fff); border:1px solid var(--border,#e5e7eb); font-size:0.92rem; }
+      .vs-table th, .vs-table td { text-align:left; padding:11px 13px; border-bottom:1px solid var(--border,#e5e7eb); vertical-align:top; }
+      .vs-table th { background:var(--bg,#f3f4f6); font-weight:700; }
+      .pro-strip { border:1px solid var(--border,#d1d5db); border-radius:12px; padding:18px 20px; background:var(--surface,#fff); margin:24px 0; display:flex; flex-wrap:wrap; gap:14px; align-items:center; justify-content:space-between; }
+    </style>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "RunnerProof Complete Rule Catalog (32 Rules: GHA001–GHA032)",
+      "description": "Complete searchable reference of all 32 GitHub Actions supply-chain security rules in RunnerProof.",
+      "url": "https://runnerproof.oriancy.com/rules.html",
+      "datePublished": "2026-12-07",
+      "dateModified": "2026-12-07",
+      "author": {
+        "@type": "Organization",
+        "@id": "https://oriancy.com/#organization",
+        "name": "Oriancy",
+        "url": "https://oriancy.com/",
+        "logo": "https://oriancy.com/og.png"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "@id": "https://oriancy.com/#organization",
+        "name": "Oriancy",
+        "url": "https://oriancy.com/",
+        "logo": "https://oriancy.com/og.png"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://runnerproof.oriancy.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "32 Rules Catalog",
+          "item": "https://runnerproof.oriancy.com/rules.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="/">
+          <img src="/favicon.svg" alt="RunnerProof logo" width="28" height="28" />
+          <span>RunnerProof</span>
+        </a>
+        <nav class="top-nav" aria-label="Primary">
+          <a href="/#scanner">Scanner</a>
+          <a href="/rules.html" aria-current="page">32 Rules</a>
+          <a href="/runnerproof-vs-zizmor-actionlint.html">vs zizmor &amp; actionlint</a>
+          <a href="/github-actions-sha-pinning-checker.html">SHA &amp; IOCs</a>
+          <a href="/pull-request-target-rce-checker.html">PR Target RCE</a>
+          <a href="/eu-cra-cicd-compliance-2026.html">EU CRA / SOC 2</a>
+          <a href="/#pricing">Pricing</a>
+          <a href="https://github.com/sebastienborne42/runnerproof" target="_blank" rel="noopener">GitHub (MIT)</a>
+        </nav>
+        <a class="header-pro-cta" href="https://buy.polar.sh/polar_cl_R1Dv8vy1a8cYwpaF0p3oyocRHiqEk0jpfm6Cu1Jpv4n" rel="noopener">Pro $49</a>
+      </div>
+    </header>
+
+    <main class="wrap" style="padding-top:28px;padding-bottom:44px;">
+      <nav aria-label="Breadcrumb" style="font-size:0.85rem;color:var(--ink-muted,#4b5563);margin-bottom:12px;">
+        <a href="/">Home</a> &rsaquo; <span>RunnerProof Complete Rule Catalog (32 Rules: GHA001–GHA032)</span>
+      </nav>
+      <p class="kicker">32 Deterministic GitHub Actions Rules · SARIF 2.1.0 Reference · Updated December 2026</p>
+      <h1>RunnerProof Complete Rule Catalog (32 Rules: GHA001–GHA032)</h1>
+      <p class="lead">Generated directly from RunnerProof's source code. Paste any <code>.github/workflows/*.yml</code> in the 0-upload browser scanner or run <code>node dist/cli.js .</code> locally.</p>
+      <div class="cta-row" style="display:flex;flex-wrap:wrap;gap:10px;margin:16px 0 22px;">
+        <a class="btn btn-primary" href="/#scanner">Test Locally in Browser (0 Upload)</a>
+        <a class="btn btn-secondary" href="https://buy.polar.sh/polar_cl_R1Dv8vy1a8cYwpaF0p3oyocRHiqEk0jpfm6Cu1Jpv4n" rel="noopener">Unlock Pro Solo ($49 One-Time)</a>
+        <a class="btn btn-secondary" href="https://buy.polar.sh/polar_cl_0hOgebsvGIL4pPcvVWDS0m5LC7EIFxrVRcalc416Y0j" rel="noopener">Team Pack ($99)</a>
+      </div>
+
+      <div class="answer-capsule">
+        <strong>Complete RunnerProof Rule Catalog (32 GitHub Actions rules, <code>GHA001–GHA032</code>):</strong> Generated directly from RunnerProof's zero-dependency TypeScript engine covering 40-char SHA pinning, 2025–2026 supply-chain IOCs (<code>CVE-2025-30066</code>, <code>CVE-2025-30154</code>, GhostAction, Shai-Hulud), Pwn Requests, script injection, token blast radius, and EU CRA / SOC 2 CC8.1 compliance. Every SARIF 2.1.0 finding links directly to its <code>#GHA###</code> anchor below.
+      </div>
+      <div class="hub-toolbar" role="search">
+        <label class="sr-only" for="rules-search">Filter rules</label>
+        <input id="rules-search" type="search" placeholder="Search by rule ID (GHA001–GHA032), CVE-2025-30066, CWE, SOC 2, or keyword…" />
+        <label class="sr-only" for="rules-category">Pillar</label>
+        <select id="rules-category">
+          <option value="all">All pillars (32)</option>
+          <option value="supply-chain-pinning">supply-chain-pinning (6)</option>
+          <option value="ioc-2025-2026">ioc-2025-2026 (4)</option>
+          <option value="pwn-request-injection">pwn-request-injection (6)</option>
+          <option value="permissions-blast-radius">permissions-blast-radius (6)</option>
+          <option value="secrets-oidc-runners">secrets-oidc-runners (6)</option>
+          <option value="governance-compliance">governance-compliance (4)</option>
+        </select>
+        <label class="sr-only" for="rules-severity">Severity</label>
+        <select id="rules-severity">
+          <option value="all">All severities</option>
+          <option value="error">Error</option>
+          <option value="warning">Warning</option>
+          <option value="info">Info</option>
+        </select>
+        <span id="rules-visible-count" style="font-size:0.86rem;color:var(--ink-muted,#4b5563);">Showing 32 of 32 entries</span>
+      </div>
+      <section class="rule-grid" aria-label="RunnerProof 32 GitHub Actions Rules">
+      <article id="GHA001" class="rule-card" data-rule-card data-category="supply-chain-pinning" data-severity="error" data-search="gha001 third-party action not pinned to a full 40-char commit sha supply-chain-pinning error mutable git tags (@v4) or branches (@main, @master) can be force-pushed by an attacker after repository compromise, silently executing malicious code on every ci run (as exploited in cve-2025-30066). pin every third-party action to an immutable 40-character hexadecimal commit sha with a version comment (e.g., uses: actions/checkout@&lt;40-hex-sha&gt; # v4.2.2). cwe-829 eu cra art. 14 soc 2 cc8.1 slsa v1.0 iso 27001 a.8.25">
+        <div class="rule-card-head">
+          <span class="rule-id">GHA001</span>
+          <span class="rule-pill rule-pill-err">error</span>
+          <span class="rule-pill">supply-chain-pinning</span>
+          <button type="button" class="rule-copy-btn" data-copy-anchor="GHA001">Copy link</button>
+        </div>
+        <h2 style="font-size:1.08rem;margin:6px 0;">Third-party action not pinned to a full 40-char commit SHA</h2>
+        <p style="margin:6px 0;">Mutable Git tags (@v4) or branches (@main, @master) can be force-pushed by an attacker after repository compromise, silently executing malicious code on every CI run (as exploited in CVE-2025-30066).</p>
+        <p style="margin:8px 0 0;font-size:0.92rem;"><strong>Remediation:</strong> Pin every third-party action to an immutable 40-character hexadecimal commit SHA with a version comment (e.g., uses: actions/checkout@&lt;40-hex-sha&gt; # v4.2.2).</p>
+        <div class="rule-tags"><span class="rule-tag">CWE-829</span><span class="rule-tag">EU CRA Art. 14</span><span class="rule-tag">SOC 2 CC8.1</span><span class="rule-tag">SLSA v1.0</span><span class="rule-tag">ISO 27001 A.8.25</span></div>
+      </article>
+      <article id="GHA002" class="rule-card" data-rule-card data-category="supply-chain-pinning" data-severity="error" data-search="gha002 action pinned to a truncated commit sha (&lt; 40 hex chars) supply-chain-pinning error short commit hashes (7–39 hex characters) are not treated as immutable full-length shas by github org sha-pinning policies and are susceptible to prefix ambiguity. replace the short hash with the full 40-character hexadecimal git commit sha. cwe-829 slsa v1.0 soc 2 cc8.1 iso 27001 a.8.25">
+        <div class="rule-card-head">
+          <span class="rule-id">GHA002</span>
+          <span class="rule-pill rule-pill-err">error</span>
+          <span class="rule-pill">supply-chain-pinning</span>
+          <button type="button" class="rule-copy-btn" data-copy-anchor="GHA002">Copy link</button>
+        </div>
+        <h2 style="font-size:1.08rem;margin:6px 0;">Action pinned to a truncated commit SHA (&lt; 40 hex chars)</h2>
+        <p style="margin:6px 0;">Short commit hashes (7–39 hex characters) are not treated as immutable full-length SHAs by GitHub org SHA-pinning policies and are susceptible to prefix ambiguity.</p>
+        <p style="margin:8px 0 0;font-size:0.92rem;"><strong>Remediation:</strong> Replace the short hash with the full 40-character hexadecimal Git commit SHA.</p>
+        <div class="rule-tags"><span class="rule-tag">CWE-829</span><span class="rule-tag">SLSA v1.0</span><span class="rule-tag">SOC 2 CC8.1</span><span class="rule-tag">ISO 27001 A.8.25</span></div>
+      </article>
+      <article id="GHA003" class="rule-card" data-rule-card data-category="supply-chain-pinning" data-severity="error" data-search="gha003 reusable workflow not pinned to a full 40-char commit sha supply-chain-pinning error calling an external reusable workflow via a mutable ref (@main or @v1) delegates execution control and potentially secrets to mutable upstream yaml. pin external reusable workflows (`owner/repo/.github/workflows/file.yml@&lt;40-hex-sha&gt;`) to a full 40-character commit sha. cwe-829 eu cra art. 14 soc 2 cc8.1 slsa v1.0 iso 27001 a.8.32">
+        <div class="rule-card-head">
+          <span class="rule-id">GHA003</span>
+          <span class="rule-pill rule-pill-err">error</span>
+          <span class="rule-pill">supply-chain-pinning</span>
+          <button type="button" class="rule-copy-btn" data-copy-anchor="GHA003">Copy link</button>
+        </div>
+        <h2 style="font-size:1.08rem;margin:6px 0;">Reusable workflow not pinned to a full 40-char commit SHA</h2>
+        <p style="margin:6px 0;">Calling an external reusable workflow via a mutable ref (@main or @v1) delegates execution control and potentially secrets to mutable upstream YAML.</p>
+        <p style="margin:8px 0 0;font-size:0.92rem;"><strong>Remediation:</strong> Pin external reusable workflows (`owner/repo/.github/workflows/file.yml@&lt;40-hex-sha&gt;`) to a full 40-character commit SHA.</p>
+        <div class="rule-tags"><span class="rule-tag">CWE-829</span><span class="rule-tag">EU CRA Art. 14</span><span class="rule-tag">SOC 2 CC8.1</span><span class="rule-tag">SLSA v1.0</span><span class="rule-tag">ISO 27001 A.8.32</span></div>
+      </article>
+      <article id="GHA004" class="rule-card" data-rule-card data-category="supply-chain-pinning" data-severity="error" data-search="gha004 docker action or job container uses mutable image tag supply-chain-pinning error referencing `uses: docker://...` or job `container:`/`services:` without an immutable `@sha256:` digest (or with `:latest`) allows silent upstream image replacement. pin container images by immutable sha-256 digest (e.g., `image: node:22-alpine@sha256:&lt;64-hex&gt;`). cwe-829 slsa v1.0 soc 2 cc8.1 iso 27001 a.8.25">
+        <div class="rule-card-head">
+          <span class="rule-id">GHA004</span>
+          <span class="rule-pill rule-pill-err">error</span>
+          <span class="rule-pill">supply-chain-pinning</span>
+          <button type="button" class="rule-copy-btn" data-copy-anchor="GHA004">Copy link</button>
+        </div>
+        <h2 style="font-size:1.08rem;margin:6px 0;">Docker action or job container uses mutable image tag</h2>
+        <p style="margin:6px 0;">Referencing `uses: docker://...` or job `container:`/`services:` without an immutable `@sha256:` digest (or with `:latest`) allows silent upstream image replacement.</p>
+        <p style="margin:8px 0 0;font-size:0.92rem;"><strong>Remediation:</strong> Pin container images by immutable SHA-256 digest (e.g., `image: node:22-alpine@sha256:&lt;64-hex&gt;`).</p>
+        <div class="rule-tags"><span class="rule-tag">CWE-829</span><span class="rule-tag">SLSA v1.0</span><span class="rule-tag">SOC 2 CC8.1</span><span class="rule-tag">ISO 27001 A.8.25</span></div>
+      </article>
+      <article id="GHA005" class="rule-card" data-rule-card data-category="supply-chain-pinning" data-severity="warning" data-search="gha005 pinned commit sha missing human-readable version tag comment supply-chain-pinning warning a bare 40-char sha without an inline `# vx.y.z` comment obscures the pinned release during security audits and breaks dependabot/renovate version-aware updates. append an inline version comment next to the sha (e.g., `uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2`). cwe-829 soc 2 cc8.1 iso 27001 a.8.32">
+        <div class="rule-card-head">
+          <span class="rule-id">GHA005</span>
+          <span class="rule-pill rule-pill-warn">warning</span>
+          <span class="rule-pill">supply-chain-pinning</span>
+          <button type="button" class="rule-copy-btn" data-copy-anchor="GHA005">Copy link</button>
+        </div>
+        <h2 style="font-size:1.08rem;margin:6px 0;">Pinned commit SHA missing human-readable version tag comment</h2>
+        <p style="margin:6px 0;">A bare 40-char SHA without an inline `# vX.Y.Z` comment obscures the pinned release during security audits and breaks Dependabot/Renovate version-aware updates.</p>
+        <p style="margin:8px 0 0;font-size:0.92rem;"><strong>Remediation:</strong> Append an inline version comment next to the SHA (e.g., `uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2`).</p>
+        <div class="rule-tags"><span class="rule-tag">CWE-829</span><span class="rule-tag">SOC 2 CC8.1</span><span class="rule-tag">ISO 27001 A.8.32</span></div>
+      </article>
+      <article id="GHA006" class="rule-card" data-rule-card data-category="supply-chain-pinning" data-severity="warning" data-search="gha006 unverified third-party action runs in job with write permissions or secrets supply-chain-pinning warning third-party actions outside verified namespaces (`actions/`, `github/`, local `./`) running inside jobs that hold write permissions or access repository secrets enlarge supply-chain blast radius. isolate third-party actions into a separate read-only job with zero secrets, or replace them with minimal audited shell steps. cwe-829 eu cra art. 14 soc 2 cc6.8 slsa v1.0">
+        <div class="rule-card-head">
+          <span class="rule-id">GHA006</span>
+          <span class="rule-pill rule-pill-warn">warning</span>
+          <span class="rule-pill">supply-chain-pinning</span>
+          <button type="button" class="rule-copy-btn" data-copy-anchor="GHA006">Copy link</button>
+        </div>
+        <h2 style="font-size:1.08rem;margin:6px 0;">Unverified third-party action runs in job with write permissions or secrets</h2>
+        <p style="margin:6px 0;">Third-party actions outside verified namespaces (`actions/`, `github/`, local `./`) running inside jobs that hold write permissions or access repository secrets enlarge supply-chain blast radius.</p>
+        <p style="margin:8px 0 0;font-size:0.92rem;"><strong>Remediation:</strong> Isolate third-party actions into a separate read-only job with zero secrets, or replace them with minimal audited shell steps.</p>
+        <div class="rule-tags"><span class="rule-tag">CWE-829</span><span class="rule-tag">EU CRA Art. 14</span><span class="rule-tag">SOC 2 CC6.8</span><span class="rule-tag">SLSA v1.0</span></div>
+      </article>
+      <article id="GHA007" class="rule-card" data-rule-card data-category="ioc-2025-2026" data-severity="error" data-search="gha007 known compromised tj-actions/changed-files ioc (cve-2025-30066) ioc-2025-2026 error detects vulnerable or compromised references to `tj-actions/changed-files` (cve-2025-30066, cisa kev) and `tj-actions/eslint-changed-files`, where mutable tags were retroactively repointed to dump ci runner memory and secrets. remove `tj-actions/changed-files` (replace with native `git diff --name-only`) or pin strictly to a verified post-incident commit sha &gt;= v46.0.1, and rotate all ci secrets exposed during the compromise window. cwe-506 eu cra art. 14 soc 2 cc6.8 soc 2 cc8.1 iso 27001 a.8.25 ioc: cve-2025-30066 / ghsa-mrrh-fwg8-r2c3">
+        <div class="rule-card-head">
+          <span class="rule-id">GHA007</span>
+          <span class="rule-pill rule-pill-err">error</span>
+          <span class="rule-pill">ioc-2025-2026</span>
+          <button type="button" class="rule-copy-btn" data-copy-anchor="GHA007">Copy link</button>
+        </div>
+        <h2 style="font-size:1.08rem;margin:6px 0;">Known compromised tj-actions/changed-files IOC (CVE-2025-30066)</h2>
+        <p style="margin:6px 0;">Detects vulnerable or compromised references to `tj-actions/changed-files` (CVE-2025-30066, CISA KEV) and `tj-actions/eslint-changed-files`, where mutable tags were retroactively repointed to dump CI runner memory and secrets.</p>
+        <p style="margin:8px 0 0;font-size:0.92rem;"><strong>Remediation:</strong> Remove `tj-actions/changed-files` (replace with native `git diff --name-only`) or pin strictly to a verified post-incident commit SHA &gt;= v46.0.1, and rotate all CI secrets exposed during the compromise window.</p>
+        <div class="rule-tags"><span class="rule-tag">CWE-506</span><span class="rule-tag">EU CRA Art. 14</span><span class="rule-tag">SOC 2 CC6.8</span><span class="rule-tag">SOC 2 CC8.1</span><span class="rule-tag">ISO 27001 A.8.25</span><span class="rule-tag">IOC: CVE-2025-30066 / GHSA-mrrh-fwg8-r2c3</span></div>
+      </article>
+      <article id="GHA008" class="rule-card" data-rule-card data-category="ioc-2025-2026" data-severity="error" data-search="gha008 known compromised reviewdog/action-setup ioc (cve-2025-30154) ioc-2025-2026 error detects unpinned or known-compromised references to `reviewdog/action-setup` (cve-2025-30154) and related `reviewdog/action-*` tags chained in the march 2025 supply-chain attack. pin `reviewdog/action-setup` to an audited clean 40-char commit sha (not `@v1` or compromised sha `639252259a29368088446c50563930381228666a`) and rotate any tokens present in affected workflows. cwe-506 eu cra art. 14 soc 2 cc6.8 soc 2 cc8.1 iso 27001 a.8.25 ioc: cve-2025-30154">
+        <div class="rule-card-head">
+          <span class="rule-id">GHA008</span>
+          <span class="rule-pill rule-pill-err">error</span>
+          <span class="rule-pill">ioc-2025-2026</span>
+          <button type="button" class="rule-copy-btn" data-copy-anchor="GHA008">Copy link</button>
+        </div>
+        <h2 style="font-size:1.08rem;margin:6px 0;">Known compromised reviewdog/action-setup IOC (CVE-2025-30154)</h2>
+        <p style="margin:6px 0;">Detects unpinned or known-compromised references to `reviewdog/action-setup` (CVE-2025-30154) and related `reviewdog/action-*` tags chained in the March 2025 supply-chain attack.</p>
+        <p style="margin:8px 0 0;font-size:0.92rem;"><strong>Remediation:</strong> Pin `reviewdog/action-setup` to an audited clean 40-char commit SHA (not `@v1` or compromised SHA `639252259a29368088446c50563930381228666a`) and rotate any tokens present in affected workflows.</p>
+        <div class="rule-tags"><span class="rule-tag">CWE-506</span><span class="rule-tag">EU CRA Art. 14</span><span class="rule-tag">SOC 2 CC6.8</span><span class="rule-tag">SOC 2 CC8.1</span><span class="rule-tag">ISO 27001 A.8.25</span><span class="rule-tag">IOC: CVE-2025-30154</span></div>
+      </article>
+      <article id="GHA009" class="rule-card" data-rule-card data-category="ioc-2025-2026" data-severity="error" data-search="gha009 ghostaction / ci secret exfiltration pattern detected ioc-2025-2026 error detects ghostaction-style secret exfiltration commands: outbound `curl`/`wget`/`nc` posting `secrets`, `env`, `printenv`, `github_token`, or double-base64 (`base64 | base64`) runner dumps to external endpoints. immediately remove the suspicious exfiltration step, audit git history and pats for unauthorized workflow commits, and rotate all repository/organization secrets. cwe-506 eu cra art. 14 soc 2 cc6.8 iso 27001 a.8.25 ioc: ghostaction campaign (2025–2026)">
+        <div class="rule-card-head">
+          <span class="rule-id">GHA009</span>
+          <span class="rule-pill rule-pill-err">error</span>
+          <span class="rule-pill">ioc-2025-2026</span>
+          <button type="button" class="rule-copy-btn" data-copy-anchor="GHA009">Copy link</button>
+        </div>
+        <h2 style="font-size:1.08rem;margin:6px 0;">GhostAction / CI secret exfiltration pattern detected</h2>
+        <p style="margin:6px 0;">Detects GhostAction-style secret exfiltration commands: outbound `curl`/`wget`/`nc` POSTing `secrets`, `env`, `printenv`, `GITHUB_TOKEN`, or double-base64 (`base64 | base64`) runner dumps to external endpoints.</p>
+        <p style="margin:8px 0 0;font-size:0.92rem;"><strong>Remediation:</strong> Immediately remove the suspicious exfiltration step, audit Git history and PATs for unauthorized workflow commits, and rotate all repository/organization secrets.</p>
+        <div class="rule-tags"><span class="rule-tag">CWE-506</span><span class="rule-tag">EU CRA Art. 14</span><span class="rule-tag">SOC 2 CC6.8</span><span class="rule-tag">ISO 27001 A.8.25</span><span class="rule-tag">IOC: GhostAction Campaign (2025–2026)</span></div>
+      </article>
+      <article id="GHA010" class="rule-card" data-rule-card data-category="ioc-2025-2026" data-severity="error" data-search="gha010 shai-hulud / malicious persistent runner or webhook c2 ioc ioc-2025-2026 error detects shai-hulud worm indicators: unattended self-hosted runner registration (`actions-runner`, `config.sh --unattended`, `svc.sh install`), known exfiltration sink domains (`webhook.site`, `oastify.com`, `interact.sh`, `pipedream.net`), or `shai-hulud` markers. quarantine the workflow immediately, revoke all github pats and runner registration tokens, inspect npm/pypi dependencies for worm infection, and trigger eu cra art. 14 incident triage if active exploitation occurred. cwe-506 eu cra art. 14 soc 2 cc6.8 iso 27001 a.8.25 ioc: shai-hulud 1.0/2.0 campaign (2025–2026)">
+        <div class="rule-card-head">
+          <span class="rule-id">GHA010</span>
+          <span class="rule-pill rule-pill-err">error</span>
+          <span class="rule-pill">ioc-2025-2026</span>
+          <button type="button" class="rule-copy-btn" data-copy-anchor="GHA010">Copy link</button>
+        </div>
+        <h2 style="font-size:1.08rem;margin:6px 0;">Shai-Hulud / malicious persistent runner or webhook C2 IOC</h2>
+        <p style="margin:6px 0;">Detects Shai-Hulud worm indicators: unattended self-hosted runner registration (`actions-runner`, `config.sh --unattended`, `svc.sh install`), known exfiltration sink domains (`webhook.site`, `oastify.com`, `interact.sh`, `pipedream.net`), or `shai-hulud` markers.</p>
+        <p style="margin:8px 0 0;font-size:0.92rem;"><strong>Remediation:</strong> Quarantine the workflow immediately, revoke all GitHub PATs and runner registration tokens, inspect npm/PyPI dependencies for worm infection, and trigger EU CRA Art. 14 incident triage if active exploitation occurred.</p>
+        <div class="rule-tags"><span class="rule-tag">CWE-506</span><span class="rule-tag">EU CRA Art. 14</span><span class="rule-tag">SOC 2 CC6.8</span><span class="rule-tag">ISO 27001 A.8.25</span><span class="rule-tag">IOC: Shai-Hulud 1.0/2.0 Campaign (2025–2026)</span></div>
+      </article>
+      <article id="GHA011" class="rule-card" data-rule-card data-category="pwn-request-injection" data-severity="error" data-search="gha011 pull_request_target combined with untrusted pr head checkout (pwn request rce) pwn-request-injection error checking out `github.event.pull_request.head.*` inside a `pull_request_target` workflow executes attacker-controlled pr code with full repository write permissions and access to secrets. switch to `pull_request` (unprivileged) or split into a read-only build workflow and a separate privileged `workflow_run` workflow that never executes untrusted pr code. cwe-94 eu cra art. 14 soc 2 cc8.1 slsa v1.0 iso 27001 a.8.25">
+        <div class="rule-card-head">
+          <span class="rule-id">GHA011</span>
+          <span class="rule-pill rule-pill-err">error</span>
+          <span class="rule-pill">pwn-request-injection</span>
+          <button type="button" class="rule-copy-btn" data-copy-anchor="GHA011">Copy link</button>
+        </div>
+        <h2 style="font-size:1.08rem;margin:6px 0;">pull_request_target combined with untrusted PR head checkout (Pwn Request RCE)</h2>
+        <p style="margin:6px 0;">Checking out `github.event.pull_request.head.*` inside a `pull_request_target` workflow executes attacker-controlled PR code with full repository write permissions and access to secrets.</p>
+        <p style="margin:8px 0 0;font-size:0.92rem;"><strong>Remediation:</strong> Switch to `pull_request` (unprivileged) or split into a read-only build workflow and a separate privileged `workflow_run` workflow that never executes untrusted PR code.</p>
+        <div class="rule-tags"><span class="rule-tag">CWE-94</span><span class="rule-tag">EU CRA Art. 14</span><span class="rule-tag">SOC 2 CC8.1</span><span class="rule-tag">SLSA v1.0</span><span class="rule-tag">ISO 27001 A.8.25</span></div>
+      </article>
+      <article id="GHA012" class="rule-card" data-rule-card data-category="pwn-request-injection" data-severity="error" data-search="gha012 privileged workflow_run downloads or executes untrusted workflow artifacts pwn-request-injection error `workflow_run` executes in the context of the default branch with secrets and write tokens; downloading artifacts produced by fork prs and passing them to shell commands or eval enables rce. treat all artifacts downloaded in `workflow_run` as untrusted data: never execute scripts or binaries from them, strictly validate json/numeric outputs, and minimize token permissions. cwe-94 soc 2 cc8.1 slsa v1.0 iso 27001 a.8.25">
+        <div class="rule-card-head">
+          <span class="rule-id">GHA012</span>
+          <span class="rule-pill rule-pill-err">error</span>
+          <span class="rule-pill">pwn-request-injection</span>
+          <button type="button" class="rule-copy-btn" data-copy-anchor="GHA012">Copy link</button>
+        </div>
+        <h2 style="font-size:1.08rem;margin:6px 0;">Privileged workflow_run downloads or executes untrusted workflow artifacts</h2>
+        <p style="margin:6px 0;">`workflow_run` executes in the context of the default branch with secrets and write tokens; downloading artifacts produced by fork PRs and passing them to shell commands or eval enables RCE.</p>
+        <p style="margin:8px 0 0;font-size:0.92rem;"><strong>Remediation:</strong> Treat all artifacts downloaded in `workflow_run` as untrusted data: never execute scripts or binaries from them, strictly validate JSON/numeric outputs, and minimize token permissions.</p>
+        <div class="rule-tags"><span class="rule-tag">CWE-94</span><span class="rule-tag">SOC 2 CC8.1</span><span class="rule-tag">SLSA v1.0</span><span class="rule-tag">ISO 27001 A.8.25</span></div>
+      </article>
+      <article id="GHA013" class="rule-card" data-rule-card data-category="pwn-request-injection" data-severity="error" data-search="gha013 script injection via untrusted github context expression in run step pwn-request-injection error interpolating attacker-controlled fields (`github.event.issue.title`, `pull_request.title`, `pull_request.body`, `comment.body`, `head_ref`, `commits.*.message`, `review.body`) directly inside `run:` allows arbitrary shell command injection. pass the expression through an intermediate step `env:` variable (e.g., `pr_title: ${{ github.event.pull_request.title }}`) and reference it double-quoted as `&quot;$pr_title&quot;` in the shell. cwe-78 eu cra art. 14 soc 2 cc8.1 iso 27001 a.8.25">
+        <div class="rule-card-head">
+          <span class="rule-id">GHA013</span>
+          <span class="rule-pill rule-pill-err">error</span>
+          <span class="rule-pill">pwn-request-injection</span>
+          <button type="button" class="rule-copy-btn" data-copy-anchor="GHA013">Copy link</button>
+        </div>
+        <h2 style="font-size:1.08rem;margin:6px 0;">Script injection via untrusted GitHub context expression in run step</h2>
+        <p style="margin:6px 0;">Interpolating attacker-controlled fields (`github.event.issue.title`, `pull_request.title`, `pull_request.body`, `comment.body`, `head_ref`, `commits.*.message`, `review.body`) directly inside `run:` allows arbitrary shell command injection.</p>
+        <p style="margin:8px 0 0;font-size:0.92rem;"><strong>Remediation:</strong> Pass the expression through an intermediate step `env:` variable (e.g., `PR_TITLE: ${{ github.event.pull_request.title }}`) and reference it double-quoted as `&quot;$PR_TITLE&quot;` in the shell.</p>
+        <div class="rule-tags"><span class="rule-tag">CWE-78</span><span class="rule-tag">EU CRA Art. 14</span><span class="rule-tag">SOC 2 CC8.1</span><span class="rule-tag">ISO 27001 A.8.25</span></div>
+      </article>
+      <article id="GHA014" class="rule-card" data-rule-card data-category="pwn-request-injection" data-severity="error" data-search="gha014 unvalidated write to $github_env (environment variable poisoning) pwn-request-injection error writing untrusted or multiline input to `$github_env` (e.g. without a randomized heredoc delimiter) lets an attacker inject `node_options`, `ld_preload`, or `bash_env` into subsequent steps. never write untrusted pr/issue data to `$github_env`; when writing dynamic values, use a unique random delimiter (`eof=$(dd if=/dev/urandom bs=15 count=1 status=none | base64)`) and allowlist variable names. cwe-74 soc 2 cc8.1 iso 27001 a.8.25">
+        <div class="rule-card-head">
+          <span class="rule-id">GHA014</span>
+          <span class="rule-pill rule-pill-err">error</span>
+          <span class="rule-pill">pwn-request-injection</span>
+          <button type="button" class="rule-copy-btn" data-copy-anchor="GHA014">Copy link</button>
+        </div>
+        <h2 style="font-size:1.08rem;margin:6px 0;">Unvalidated write to $GITHUB_ENV (environment variable poisoning)</h2>
+        <p style="margin:6px 0;">Writing untrusted or multiline input to `$GITHUB_ENV` (e.g. without a randomized heredoc delimiter) lets an attacker inject `NODE_OPTIONS`, `LD_PRELOAD`, or `BASH_ENV` into subsequent steps.</p>
+        <p style="margin:8px 0 0;font-size:0.92rem;"><strong>Remediation:</strong> Never write untrusted PR/issue data to `$GITHUB_ENV`; when writing dynamic values, use a unique random delimiter (`EOF=$(dd if=/dev/urandom bs=15 count=1 status=none | base64)`) and allowlist variable names.</p>
+        <div class="rule-tags"><span class="rule-tag">CWE-74</span><span class="rule-tag">SOC 2 CC8.1</span><span class="rule-tag">ISO 27001 A.8.25</span></div>
+      </article>
+      <article id="GHA015" class="rule-card" data-rule-card data-category="pwn-request-injection" data-severity="error" data-search="gha015 unvalidated write to $github_path (path hijacking) pwn-request-injection error appending unverified or workspace-relative paths to `$github_path` enables binary shadowing of `git`, `node`, `curl`, or `npm` in subsequent steps. only prepend verified absolute directories owned by root/runner to `$github_path`, never untrusted expressions or pr workspace paths. cwe-426 soc 2 cc8.1 iso 27001 a.8.25">
+        <div class="rule-card-head">
+          <span class="rule-id">GHA015</span>
+          <span class="rule-pill rule-pill-err">error</span>
+          <span class="rule-pill">pwn-request-injection</span>
+          <button type="button" class="rule-copy-btn" data-copy-anchor="GHA015">Copy link</button>
+        </div>
+        <h2 style="font-size:1.08rem;margin:6px 0;">Unvalidated write to $GITHUB_PATH (PATH hijacking)</h2>
+        <p style="margin:6px 0;">Appending unverified or workspace-relative paths to `$GITHUB_PATH` enables binary shadowing of `git`, `node`, `curl`, or `npm` in subsequent steps.</p>
+        <p style="margin:8px 0 0;font-size:0.92rem;"><strong>Remediation:</strong> Only prepend verified absolute directories owned by root/runner to `$GITHUB_PATH`, never untrusted expressions or PR workspace paths.</p>
+        <div class="rule-tags"><span class="rule-tag">CWE-426</span><span class="rule-tag">SOC 2 CC8.1</span><span class="rule-tag">ISO 27001 A.8.25</span></div>
+      </article>
+      <article id="GHA016" class="rule-card" data-rule-card data-category="pwn-request-injection" data-severity="warning" data-search="gha016 github actions cache poisoning risk on privileged or untrusted trigger pwn-request-injection warning using `actions/cache` (or `cache: true`) on `pull_request_target` / `workflow_run` or with overly permissive `restore-keys` allows untrusted code to poison dependency caches used by default-branch builds. disable cache writes on untrusted pr contexts (`actions/cache/restore` read-only) and key caches strictly on lockfile hashes (`hashfiles('**/package-lock.json')`). cwe-494 slsa v1.0 soc 2 cc8.1 iso 27001 a.8.25">
+        <div class="rule-card-head">
+          <span class="rule-id">GHA016</span>
+          <span class="rule-pill rule-pill-warn">warning</span>
+          <span class="rule-pill">pwn-request-injection</span>
+          <button type="button" class="rule-copy-btn" data-copy-anchor="GHA016">Copy link</button>
+        </div>
+        <h2 style="font-size:1.08rem;margin:6px 0;">GitHub Actions cache poisoning risk on privileged or untrusted trigger</h2>
+        <p style="margin:6px 0;">Using `actions/cache` (or `cache: true`) on `pull_request_target` / `workflow_run` or with overly permissive `restore-keys` allows untrusted code to poison dependency caches used by default-branch builds.</p>
+        <p style="margin:8px 0 0;font-size:0.92rem;"><strong>Remediation:</strong> Disable cache writes on untrusted PR contexts (`actions/cache/restore` read-only) and key caches strictly on lockfile hashes (`hashFiles('**/package-lock.json')`).</p>
+        <div class="rule-tags"><span class="rule-tag">CWE-494</span><span class="rule-tag">SLSA v1.0</span><span class="rule-tag">SOC 2 CC8.1</span><span class="rule-tag">ISO 27001 A.8.25</span></div>
+      </article>
+      <article id="GHA017" class="rule-card" data-rule-card data-category="permissions-blast-radius" data-severity="error" data-search="gha017 missing explicit permissions block (default github_token blast radius) permissions-blast-radius error without a top-level or job-level `permissions:` declaration, the workflow inherits repository/org defaults which may grant broad `write` scopes to `github_token`. declare `permissions: {}` or `permissions: { contents: read }` at workflow top-level and grant narrower write scopes only on the specific job that requires them. cwe-250 soc 2 cc6.8 soc 2 cc8.1 slsa v1.0 iso 27001 a.8.25">
+        <div class="rule-card-head">
+          <span class="rule-id">GHA017</span>
+          <span class="rule-pill rule-pill-err">error</span>
+          <span class="rule-pill">permissions-blast-radius</span>
+          <button type="button" class="rule-copy-btn" data-copy-anchor="GHA017">Copy link</button>
+        </div>
+        <h2 style="font-size:1.08rem;margin:6px 0;">Missing explicit permissions block (default GITHUB_TOKEN blast radius)</h2>
+        <p style="margin:6px 0;">Without a top-level or job-level `permissions:` declaration, the workflow inherits repository/org defaults which may grant broad `write` scopes to `GITHUB_TOKEN`.</p>
+        <p style="margin:8px 0 0;font-size:0.92rem;"><strong>Remediation:</strong> Declare `permissions: {}` or `permissions: { contents: read }` at workflow top-level and grant narrower write scopes only on the specific job that requires them.</p>
+        <div class="rule-tags"><span class="rule-tag">CWE-250</span><span class="rule-tag">SOC 2 CC6.8</span><span class="rule-tag">SOC 2 CC8.1</span><span class="rule-tag">SLSA v1.0</span><span class="rule-tag">ISO 27001 A.8.25</span></div>
+      </article>
+      <article id="GHA018" class="rule-card" data-rule-card data-category="permissions-blast-radius" data-severity="error" data-search="gha018 overly broad permissions: write-all granted to workflow or job permissions-blast-radius error `permissions: write-all` gives every step and third-party action write access to repository contents, packages, workflows, deployments, and oidc tokens. replace `permissions: write-all` with least-privilege explicit scopes (e.g., `contents: read`). cwe-250 soc 2 cc6.8 soc 2 cc8.1 slsa v1.0 iso 27001 a.8.25">
+        <div class="rule-card-head">
+          <span class="rule-id">GHA018</span>
+          <span class="rule-pill rule-pill-err">error</span>
+          <span class="rule-pill">permissions-blast-radius</span>
+          <button type="button" class="rule-copy-btn" data-copy-anchor="GHA018">Copy link</button>
+        </div>
+        <h2 style="font-size:1.08rem;margin:6px 0;">Overly broad permissions: write-all granted to workflow or job</h2>
+        <p style="margin:6px 0;">`permissions: write-all` gives every step and third-party action write access to repository contents, packages, workflows, deployments, and OIDC tokens.</p>
+        <p style="margin:8px 0 0;font-size:0.92rem;"><strong>Remediation:</strong> Replace `permissions: write-all` with least-privilege explicit scopes (e.g., `contents: read`).</p>
+        <div class="rule-tags"><span class="rule-tag">CWE-250</span><span class="rule-tag">SOC 2 CC6.8</span><span class="rule-tag">SOC 2 CC8.1</span><span class="rule-tag">SLSA v1.0</span><span class="rule-tag">ISO 27001 A.8.25</span></div>
+      </article>
+      <article id="GHA019" class="rule-card" data-rule-card data-category="permissions-blast-radius" data-severity="error" data-search="gha019 high-risk write permission granted on untrusted pull request trigger permissions-blast-radius error granting `contents: write`, `packages: write`, `actions: write`, `deployments: write`, or `security-events: write` on `pull_request` / `pull_request_target` / `issue_comment` amplifies any pr compromise. restrict pr workflows to `contents: read` (and `pull-requests: write` only in an isolated comment job that does not execute pr code). cwe-269 soc 2 cc6.8 soc 2 cc8.1 iso 27001 a.8.25">
+        <div class="rule-card-head">
+          <span class="rule-id">GHA019</span>
+          <span class="rule-pill rule-pill-err">error</span>
+          <span class="rule-pill">permissions-blast-radius</span>
+          <button type="button" class="rule-copy-btn" data-copy-anchor="GHA019">Copy link</button>
+        </div>
+        <h2 style="font-size:1.08rem;margin:6px 0;">High-risk write permission granted on untrusted pull request trigger</h2>
+        <p style="margin:6px 0;">Granting `contents: write`, `packages: write`, `actions: write`, `deployments: write`, or `security-events: write` on `pull_request` / `pull_request_target` / `issue_comment` amplifies any PR compromise.</p>
+        <p style="margin:8px 0 0;font-size:0.92rem;"><strong>Remediation:</strong> Restrict PR workflows to `contents: read` (and `pull-requests: write` only in an isolated comment job that does not execute PR code).</p>
+        <div class="rule-tags"><span class="rule-tag">CWE-269</span><span class="rule-tag">SOC 2 CC6.8</span><span class="rule-tag">SOC 2 CC8.1</span><span class="rule-tag">ISO 27001 A.8.25</span></div>
+      </article>
+      <article id="GHA020" class="rule-card" data-rule-card data-category="permissions-blast-radius" data-severity="warning" data-search="gha020 actions/checkout does not set persist-credentials: false permissions-blast-radius warning by default, `actions/checkout` persists `github_token` in `.git/config`, allowing any subsequent build script, npm postinstall hook, or third-party action to read and abuse it. add `with: { persist-credentials: false }` to every `actions/checkout` step that does not explicitly push back to git. cwe-522 soc 2 cc6.8 slsa v1.0 iso 27001 a.8.25">
+        <div class="rule-card-head">
+          <span class="rule-id">GHA020</span>
+          <span class="rule-pill rule-pill-warn">warning</span>
+          <span class="rule-pill">permissions-blast-radius</span>
+          <button type="button" class="rule-copy-btn" data-copy-anchor="GHA020">Copy link</button>
+        </div>
+        <h2 style="font-size:1.08rem;margin:6px 0;">actions/checkout does not set persist-credentials: false</h2>
+        <p style="margin:6px 0;">By default, `actions/checkout` persists `GITHUB_TOKEN` in `.git/config`, allowing any subsequent build script, npm postinstall hook, or third-party action to read and abuse it.</p>
+        <p style="margin:8px 0 0;font-size:0.92rem;"><strong>Remediation:</strong> Add `with: { persist-credentials: false }` to every `actions/checkout` step that does not explicitly push back to Git.</p>
+        <div class="rule-tags"><span class="rule-tag">CWE-522</span><span class="rule-tag">SOC 2 CC6.8</span><span class="rule-tag">SLSA v1.0</span><span class="rule-tag">ISO 27001 A.8.25</span></div>
+      </article>
+      <article id="GHA021" class="rule-card" data-rule-card data-category="permissions-blast-radius" data-severity="error" data-search="gha021 secrets: inherit passed to reusable workflow permissions-blast-radius error `secrets: inherit` forwards every repository and organization secret to the called reusable workflow, violating least privilege and increasing lateral exfiltration impact. replace `secrets: inherit` with explicit key-by-key secret mapping (`secrets: { deploy_token: ${{ secrets.deploy_token }} }`). cwe-200 soc 2 cc6.8 iso 27001 a.8.25 iso 27001 a.8.32">
+        <div class="rule-card-head">
+          <span class="rule-id">GHA021</span>
+          <span class="rule-pill rule-pill-err">error</span>
+          <span class="rule-pill">permissions-blast-radius</span>
+          <button type="button" class="rule-copy-btn" data-copy-anchor="GHA021">Copy link</button>
+        </div>
+        <h2 style="font-size:1.08rem;margin:6px 0;">secrets: inherit passed to reusable workflow</h2>
+        <p style="margin:6px 0;">`secrets: inherit` forwards every repository and organization secret to the called reusable workflow, violating least privilege and increasing lateral exfiltration impact.</p>
+        <p style="margin:8px 0 0;font-size:0.92rem;"><strong>Remediation:</strong> Replace `secrets: inherit` with explicit key-by-key secret mapping (`secrets: { DEPLOY_TOKEN: ${{ secrets.DEPLOY_TOKEN }} }`).</p>
+        <div class="rule-tags"><span class="rule-tag">CWE-200</span><span class="rule-tag">SOC 2 CC6.8</span><span class="rule-tag">ISO 27001 A.8.25</span><span class="rule-tag">ISO 27001 A.8.32</span></div>
+      </article>
+      <article id="GHA022" class="rule-card" data-rule-card data-category="permissions-blast-radius" data-severity="warning" data-search="gha022 id-token: write granted globally at workflow top-level permissions-blast-radius warning setting `id-token: write` at top-level allows every job (including lint/test jobs running third-party actions) to mint cloud oidc jwts and assume cloud iam roles. remove `id-token: write` from top-level `permissions:` and grant it exclusively inside the isolated production deploy or provenance attestation job. cwe-269 soc 2 cc6.8 slsa v1.0 iso 27001 a.8.25">
+        <div class="rule-card-head">
+          <span class="rule-id">GHA022</span>
+          <span class="rule-pill rule-pill-warn">warning</span>
+          <span class="rule-pill">permissions-blast-radius</span>
+          <button type="button" class="rule-copy-btn" data-copy-anchor="GHA022">Copy link</button>
+        </div>
+        <h2 style="font-size:1.08rem;margin:6px 0;">id-token: write granted globally at workflow top-level</h2>
+        <p style="margin:6px 0;">Setting `id-token: write` at top-level allows every job (including lint/test jobs running third-party actions) to mint cloud OIDC JWTs and assume cloud IAM roles.</p>
+        <p style="margin:8px 0 0;font-size:0.92rem;"><strong>Remediation:</strong> Remove `id-token: write` from top-level `permissions:` and grant it exclusively inside the isolated production deploy or provenance attestation job.</p>
+        <div class="rule-tags"><span class="rule-tag">CWE-269</span><span class="rule-tag">SOC 2 CC6.8</span><span class="rule-tag">SLSA v1.0</span><span class="rule-tag">ISO 27001 A.8.25</span></div>
+      </article>
+      <article id="GHA023" class="rule-card" data-rule-card data-category="secrets-oidc-runners" data-severity="warning" data-search="gha023 static long-lived cloud credentials used instead of oidc secrets-oidc-runners warning long-lived static keys (`aws_access_key_id`, `aws_secret_access_key`, `gcp_sa_key`, `google_credentials`, `azure_credentials`) persist after ci runs and are high-value targets for supply-chain worms. migrate to short-lived github oidc federation (`id-token: write` scoped to the deploy job + `role-to-assume` / workload identity federation). cwe-798 soc 2 cc6.8 iso 27001 a.8.25">
+        <div class="rule-card-head">
+          <span class="rule-id">GHA023</span>
+          <span class="rule-pill rule-pill-warn">warning</span>
+          <span class="rule-pill">secrets-oidc-runners</span>
+          <button type="button" class="rule-copy-btn" data-copy-anchor="GHA023">Copy link</button>
+        </div>
+        <h2 style="font-size:1.08rem;margin:6px 0;">Static long-lived cloud credentials used instead of OIDC</h2>
+        <p style="margin:6px 0;">Long-lived static keys (`AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, `GCP_SA_KEY`, `GOOGLE_CREDENTIALS`, `AZURE_CREDENTIALS`) persist after CI runs and are high-value targets for supply-chain worms.</p>
+        <p style="margin:8px 0 0;font-size:0.92rem;"><strong>Remediation:</strong> Migrate to short-lived GitHub OIDC federation (`id-token: write` scoped to the deploy job + `role-to-assume` / Workload Identity Federation).</p>
+        <div class="rule-tags"><span class="rule-tag">CWE-798</span><span class="rule-tag">SOC 2 CC6.8</span><span class="rule-tag">ISO 27001 A.8.25</span></div>
+      </article>
+      <article id="GHA024" class="rule-card" data-rule-card data-category="secrets-oidc-runners" data-severity="error" data-search="gha024 secret interpolated directly in shell run command or logged output secrets-oidc-runners error using `${{ secrets.* }}` directly inside a `run:` block exposes secrets to process argument tables (`ps`), shell trace (`set -x`), and accidental stdout/stderr leakage. bind the secret via a step-level `env:` variable (`api_key: ${{ secrets.api_key }}`) and pass it via environment or stdin rather than inline cli flags or `echo`. cwe-532 soc 2 cc6.8 eu cra art. 14 iso 27001 a.8.25">
+        <div class="rule-card-head">
+          <span class="rule-id">GHA024</span>
+          <span class="rule-pill rule-pill-err">error</span>
+          <span class="rule-pill">secrets-oidc-runners</span>
+          <button type="button" class="rule-copy-btn" data-copy-anchor="GHA024">Copy link</button>
+        </div>
+        <h2 style="font-size:1.08rem;margin:6px 0;">Secret interpolated directly in shell run command or logged output</h2>
+        <p style="margin:6px 0;">Using `${{ secrets.* }}` directly inside a `run:` block exposes secrets to process argument tables (`ps`), shell trace (`set -x`), and accidental stdout/stderr leakage.</p>
+        <p style="margin:8px 0 0;font-size:0.92rem;"><strong>Remediation:</strong> Bind the secret via a step-level `env:` variable (`API_KEY: ${{ secrets.API_KEY }}`) and pass it via environment or stdin rather than inline CLI flags or `echo`.</p>
+        <div class="rule-tags"><span class="rule-tag">CWE-532</span><span class="rule-tag">SOC 2 CC6.8</span><span class="rule-tag">EU CRA Art. 14</span><span class="rule-tag">ISO 27001 A.8.25</span></div>
+      </article>
+      <article id="GHA025" class="rule-card" data-rule-card data-category="secrets-oidc-runners" data-severity="error" data-search="gha025 unverified remote script piped directly to shell (curl/wget | sh) secrets-oidc-runners error piping a remote url directly into `sh`, `bash`, or `iex` executes unverified upstream code with no cryptographic checksum validation. download the artifact to a file, verify its expected sha-256 checksum (`sha256sum -c`), and only then execute it. cwe-829 eu cra art. 14 slsa v1.0 iso 27001 a.8.25">
+        <div class="rule-card-head">
+          <span class="rule-id">GHA025</span>
+          <span class="rule-pill rule-pill-err">error</span>
+          <span class="rule-pill">secrets-oidc-runners</span>
+          <button type="button" class="rule-copy-btn" data-copy-anchor="GHA025">Copy link</button>
+        </div>
+        <h2 style="font-size:1.08rem;margin:6px 0;">Unverified remote script piped directly to shell (curl/wget | sh)</h2>
+        <p style="margin:6px 0;">Piping a remote URL directly into `sh`, `bash`, or `iex` executes unverified upstream code with no cryptographic checksum validation.</p>
+        <p style="margin:8px 0 0;font-size:0.92rem;"><strong>Remediation:</strong> Download the artifact to a file, verify its expected SHA-256 checksum (`sha256sum -c`), and only then execute it.</p>
+        <div class="rule-tags"><span class="rule-tag">CWE-829</span><span class="rule-tag">EU CRA Art. 14</span><span class="rule-tag">SLSA v1.0</span><span class="rule-tag">ISO 27001 A.8.25</span></div>
+      </article>
+      <article id="GHA026" class="rule-card" data-rule-card data-category="secrets-oidc-runners" data-severity="warning" data-search="gha026 unpinned package manager execution in ci step secrets-oidc-runners warning running unpinned `npx &lt;pkg&gt;`, `npm install -g &lt;pkg&gt;`, `pip install &lt;pkg&gt;` (without `==` or `-r` lockfile), or `go install ...@latest` in ci pulls fresh upstream packages vulnerable to shai-hulud-style registry worms. pin exact versions (`pkg@1.2.3`, `pkg==1.2.3`), use `npm ci --ignore-scripts` / lockfiles, and enforce a package cooldown (`minimumreleaseage`). cwe-829 eu cra art. 14 slsa v1.0 soc 2 cc8.1">
+        <div class="rule-card-head">
+          <span class="rule-id">GHA026</span>
+          <span class="rule-pill rule-pill-warn">warning</span>
+          <span class="rule-pill">secrets-oidc-runners</span>
+          <button type="button" class="rule-copy-btn" data-copy-anchor="GHA026">Copy link</button>
+        </div>
+        <h2 style="font-size:1.08rem;margin:6px 0;">Unpinned package manager execution in CI step</h2>
+        <p style="margin:6px 0;">Running unpinned `npx &lt;pkg&gt;`, `npm install -g &lt;pkg&gt;`, `pip install &lt;pkg&gt;` (without `==` or `-r` lockfile), or `go install ...@latest` in CI pulls fresh upstream packages vulnerable to Shai-Hulud-style registry worms.</p>
+        <p style="margin:8px 0 0;font-size:0.92rem;"><strong>Remediation:</strong> Pin exact versions (`pkg@1.2.3`, `pkg==1.2.3`), use `npm ci --ignore-scripts` / lockfiles, and enforce a package cooldown (`minimumReleaseAge`).</p>
+        <div class="rule-tags"><span class="rule-tag">CWE-829</span><span class="rule-tag">EU CRA Art. 14</span><span class="rule-tag">SLSA v1.0</span><span class="rule-tag">SOC 2 CC8.1</span></div>
+      </article>
+      <article id="GHA027" class="rule-card" data-rule-card data-category="secrets-oidc-runners" data-severity="error" data-search="gha027 self-hosted runner exposed to untrusted pull request trigger secrets-oidc-runners error self-hosted runners often retain filesystem state, internal vpc network access, and cloud metadata endpoints; running untrusted pr code on them enables persistent infrastructure compromise. use ephemeral github-hosted runners (`ubuntu-latest`) for pr workflows, or isolate self-hosted runners behind strict ephemeral vms only on protected default-branch builds. cwe-250 soc 2 cc6.8 soc 2 cc8.1 iso 27001 a.8.25">
+        <div class="rule-card-head">
+          <span class="rule-id">GHA027</span>
+          <span class="rule-pill rule-pill-err">error</span>
+          <span class="rule-pill">secrets-oidc-runners</span>
+          <button type="button" class="rule-copy-btn" data-copy-anchor="GHA027">Copy link</button>
+        </div>
+        <h2 style="font-size:1.08rem;margin:6px 0;">Self-hosted runner exposed to untrusted pull request trigger</h2>
+        <p style="margin:6px 0;">Self-hosted runners often retain filesystem state, internal VPC network access, and cloud metadata endpoints; running untrusted PR code on them enables persistent infrastructure compromise.</p>
+        <p style="margin:8px 0 0;font-size:0.92rem;"><strong>Remediation:</strong> Use ephemeral GitHub-hosted runners (`ubuntu-latest`) for PR workflows, or isolate self-hosted runners behind strict ephemeral VMs only on protected default-branch builds.</p>
+        <div class="rule-tags"><span class="rule-tag">CWE-250</span><span class="rule-tag">SOC 2 CC6.8</span><span class="rule-tag">SOC 2 CC8.1</span><span class="rule-tag">ISO 27001 A.8.25</span></div>
+      </article>
+      <article id="GHA028" class="rule-card" data-rule-card data-category="secrets-oidc-runners" data-severity="warning" data-search="gha028 job missing explicit timeout-minutes limit secrets-oidc-runners warning jobs without `timeout-minutes` default to 360 minutes (6 hours), creating ci billing denial-of-wallet exposure and stalled runner queues. set a tight `timeout-minutes:` (e.g., `timeout-minutes: 15`) on every job. cwe-400 soc 2 cc8.1 iso 27001 a.8.32">
+        <div class="rule-card-head">
+          <span class="rule-id">GHA028</span>
+          <span class="rule-pill rule-pill-warn">warning</span>
+          <span class="rule-pill">secrets-oidc-runners</span>
+          <button type="button" class="rule-copy-btn" data-copy-anchor="GHA028">Copy link</button>
+        </div>
+        <h2 style="font-size:1.08rem;margin:6px 0;">Job missing explicit timeout-minutes limit</h2>
+        <p style="margin:6px 0;">Jobs without `timeout-minutes` default to 360 minutes (6 hours), creating CI billing Denial-of-Wallet exposure and stalled runner queues.</p>
+        <p style="margin:8px 0 0;font-size:0.92rem;"><strong>Remediation:</strong> Set a tight `timeout-minutes:` (e.g., `timeout-minutes: 15`) on every job.</p>
+        <div class="rule-tags"><span class="rule-tag">CWE-400</span><span class="rule-tag">SOC 2 CC8.1</span><span class="rule-tag">ISO 27001 A.8.32</span></div>
+      </article>
+      <article id="GHA029" class="rule-card" data-rule-card data-category="governance-compliance" data-severity="warning" data-search="gha029 overly broad or sensitive artifact upload path / excessive retention governance-compliance warning uploading `.`, `**/*`, `.git`, or `.env` with `actions/upload-artifact` (or retaining build artifacts for &gt; 30 days) risks leaking credentials, `.git/config` tokens, and build secrets. restrict `path:` to an explicit build output directory (e.g., `dist/`), set `include-hidden-files: false`, and cap `retention-days: 7`. cwe-200 soc 2 cc6.8 iso 27001 a.8.25">
+        <div class="rule-card-head">
+          <span class="rule-id">GHA029</span>
+          <span class="rule-pill rule-pill-warn">warning</span>
+          <span class="rule-pill">governance-compliance</span>
+          <button type="button" class="rule-copy-btn" data-copy-anchor="GHA029">Copy link</button>
+        </div>
+        <h2 style="font-size:1.08rem;margin:6px 0;">Overly broad or sensitive artifact upload path / excessive retention</h2>
+        <p style="margin:6px 0;">Uploading `.`, `**/*`, `.git`, or `.env` with `actions/upload-artifact` (or retaining build artifacts for &gt; 30 days) risks leaking credentials, `.git/config` tokens, and build secrets.</p>
+        <p style="margin:8px 0 0;font-size:0.92rem;"><strong>Remediation:</strong> Restrict `path:` to an explicit build output directory (e.g., `dist/`), set `include-hidden-files: false`, and cap `retention-days: 7`.</p>
+        <div class="rule-tags"><span class="rule-tag">CWE-200</span><span class="rule-tag">SOC 2 CC6.8</span><span class="rule-tag">ISO 27001 A.8.25</span></div>
+      </article>
+      <article id="GHA030" class="rule-card" data-rule-card data-category="governance-compliance" data-severity="warning" data-search="gha030 deployment or release job missing github environment protection gate governance-compliance warning production/deploy/release jobs without an `environment:` declaration bypass github required reviewers, wait timers, and environment-scoped secrets required for soc 2 cc8.1 change-control evidence. attach `environment: production` (configured with required reviewers and protected branch deployment rules) to deployment and release jobs. cwe-269 soc 2 cc8.1 iso 27001 a.8.32">
+        <div class="rule-card-head">
+          <span class="rule-id">GHA030</span>
+          <span class="rule-pill rule-pill-warn">warning</span>
+          <span class="rule-pill">governance-compliance</span>
+          <button type="button" class="rule-copy-btn" data-copy-anchor="GHA030">Copy link</button>
+        </div>
+        <h2 style="font-size:1.08rem;margin:6px 0;">Deployment or release job missing GitHub environment protection gate</h2>
+        <p style="margin:6px 0;">Production/deploy/release jobs without an `environment:` declaration bypass GitHub required reviewers, wait timers, and environment-scoped secrets required for SOC 2 CC8.1 change-control evidence.</p>
+        <p style="margin:8px 0 0;font-size:0.92rem;"><strong>Remediation:</strong> Attach `environment: production` (configured with required reviewers and protected branch deployment rules) to deployment and release jobs.</p>
+        <div class="rule-tags"><span class="rule-tag">CWE-269</span><span class="rule-tag">SOC 2 CC8.1</span><span class="rule-tag">ISO 27001 A.8.32</span></div>
+      </article>
+      <article id="GHA031" class="rule-card" data-rule-card data-category="governance-compliance" data-severity="warning" data-search="gha031 release/publish workflow missing slsa build provenance attestation governance-compliance warning workflows publishing releases, npm packages, or container images without `actions/attest-build-provenance` or cosign/slsa attestation lack verifiable supply-chain provenance for eu cra &amp; slsa v1.0. add `actions/attest-build-provenance` (pinned to a 40-char sha) with `attestations: write` and `id-token: write` scoped to the release job. cwe-345 slsa v1.0 eu cra art. 14 soc 2 cc8.1">
+        <div class="rule-card-head">
+          <span class="rule-id">GHA031</span>
+          <span class="rule-pill rule-pill-warn">warning</span>
+          <span class="rule-pill">governance-compliance</span>
+          <button type="button" class="rule-copy-btn" data-copy-anchor="GHA031">Copy link</button>
+        </div>
+        <h2 style="font-size:1.08rem;margin:6px 0;">Release/publish workflow missing SLSA build provenance attestation</h2>
+        <p style="margin:6px 0;">Workflows publishing releases, npm packages, or container images without `actions/attest-build-provenance` or Cosign/SLSA attestation lack verifiable supply-chain provenance for EU CRA &amp; SLSA v1.0.</p>
+        <p style="margin:8px 0 0;font-size:0.92rem;"><strong>Remediation:</strong> Add `actions/attest-build-provenance` (pinned to a 40-char SHA) with `attestations: write` and `id-token: write` scoped to the release job.</p>
+        <div class="rule-tags"><span class="rule-tag">CWE-345</span><span class="rule-tag">SLSA v1.0</span><span class="rule-tag">EU CRA Art. 14</span><span class="rule-tag">SOC 2 CC8.1</span></div>
+      </article>
+      <article id="GHA032" class="rule-card" data-rule-card data-category="governance-compliance" data-severity="info" data-search="gha032 workflow missing concurrency group guard governance-compliance info without a `concurrency:` block, rapid commits or concurrent deployments can race against each other, corrupting deployment state and wasting runner minutes. add a `concurrency:` group (e.g., `group: ${{ github.workflow }}-${{ github.ref }}` with `cancel-in-progress: true` for pr/ci jobs and `false` for production deploys). cwe-693 soc 2 cc8.1 iso 27001 a.8.32">
+        <div class="rule-card-head">
+          <span class="rule-id">GHA032</span>
+          <span class="rule-pill rule-pill-info">info</span>
+          <span class="rule-pill">governance-compliance</span>
+          <button type="button" class="rule-copy-btn" data-copy-anchor="GHA032">Copy link</button>
+        </div>
+        <h2 style="font-size:1.08rem;margin:6px 0;">Workflow missing concurrency group guard</h2>
+        <p style="margin:6px 0;">Without a `concurrency:` block, rapid commits or concurrent deployments can race against each other, corrupting deployment state and wasting runner minutes.</p>
+        <p style="margin:8px 0 0;font-size:0.92rem;"><strong>Remediation:</strong> Add a `concurrency:` group (e.g., `group: ${{ github.workflow }}-${{ github.ref }}` with `cancel-in-progress: true` for PR/CI jobs and `false` for production deploys).</p>
+        <div class="rule-tags"><span class="rule-tag">CWE-693</span><span class="rule-tag">SOC 2 CC8.1</span><span class="rule-tag">ISO 27001 A.8.32</span></div>
+      </article>
+      </section>
+      <div class="pro-strip">
+        <div>
+          <strong>Need SARIF 2.1.0, CI gates, and tamper-evident SHA-256 auditor packs?</strong>
+          <p style="margin:4px 0 0;color:var(--ink-muted,#4b5563);font-size:0.9rem;">One-time Polar.sh license · 0 subscriptions · Instant VAT invoice · 14-day money-back guarantee · Or bundle all 4 Quartet tools for $139 Solo / $249 Team.</p>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;">
+          <a class="btn btn-primary btn-sm" href="https://buy.polar.sh/polar_cl_R1Dv8vy1a8cYwpaF0p3oyocRHiqEk0jpfm6Cu1Jpv4n" rel="noopener">RunnerProof Pro $49</a>
+          <a class="btn btn-secondary btn-sm" href="https://buy.polar.sh/polar_cl_xiP6MgTNEa7FvtiUf53Vh8FB3UvMM1QYjR0mH0VbT6Y" rel="noopener">Quartet Solo $139</a>
+        </div>
+      </div>
+
+      <section id="waitlist-capture" class="capture-band" aria-label="Release notes and free rules">
+        <div class="capture-copy">
+          <p class="capture-kicker">RELEASE NOTES &amp; FREE RULES · 0 SPAM</p>
+          <h2>Get new RunnerProof rules &amp; CVE checks as they ship</h2>
+          <p>Zero-spam changelog updates when new static rules, compliance mappings, and hardened templates are released.</p>
+        </div>
+        <form
+          class="capture-form"
+          action="https://waitlist.oriancy.com/api/waitlist"
+          method="post"
+          data-waitlist-form
+          data-product="runnerproof"
+          data-source="runnerproof-rules"
+          data-success-msg="Confirmed. Release notes &amp; new free rules are queued."
+          data-already-msg="You are already subscribed to release notes."
+          novalidate
+        >
+          <input type="hidden" name="product" value="runnerproof" />
+          <input type="hidden" name="source" value="runnerproof-rules" />
+          <label class="sr-only" for="runnerproof-rules-email">Work or personal email</label>
+          <input id="runnerproof-rules-email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="you@company.com" required />
+          <div class="hp-field" aria-hidden="true">
+            <label for="runnerproof-rules-hp">Website</label>
+            <input id="runnerproof-rules-hp" name="website_hp" type="text" tabindex="-1" autocomplete="off" />
+          </div>
+          <button type="submit" class="capture-submit">Get Pro release notes &amp; new rules</button>
+          <p class="capture-meta">Zero spam. Unsubscribe anytime. Stored privately on Cloudflare KV — never sold.</p>
+          <p class="capture-status" data-waitlist-status role="status" aria-live="polite"></p>
+        </form>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <div class="footer-row" style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;align-items:center;">
+          <div>
+            © 2026 <a href="https://oriancy.com/">Oriancy</a> · <a href="https://oriancy.com/legal.html">Legal notice</a> · <a href="mailto:support@oriancy.com">support@oriancy.com</a>
+          </div>
+          <div class="footer-links">
+            <a href="/rules.html">32 Rules Hub</a>
+            <a href="/runnerproof-vs-zizmor-actionlint.html">vs zizmor &amp; actionlint</a>
+            <a href="/github-actions-security-scanner.html">GHA Scanner</a>
+            <a href="/github-actions-sha-pinning-checker.html">SHA Pinner</a>
+            <a href="/pull-request-target-rce-checker.html">PR Target RCE</a>
+            <a href="/privacy.html">Privacy</a>
+            <a href="/support.html">Support</a>
+            <a href="/rss.xml">RSS</a>
+            <a href="/llms.txt">llms.txt</a>
+          </div>
+        </div>
+
+      <div class="oriancy-suite-bridge" style="margin-top:18px;padding-top:14px;border-top:1px solid var(--border,#e5e7eb);font-size:0.86rem;color:var(--ink-muted,#4b5563);display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;">
+        <strong>Oriancy Suite:</strong>
+        <a href="https://oriancy.com/">Oriancy Hub</a>
+        <a href="https://stackguard.oriancy.com/">StackGuard</a>
+        <a href="https://complyproof.oriancy.com/">ComplyProof</a>
+        <a href="https://runnerproof.oriancy.com/">RunnerProof</a>
+        <a href="https://leastproof.oriancy.com/">LeastProof</a>
+        <a href="https://freshguard.oriancy.com/">FreshGuard (Confluence)</a>
+        <a href="https://dutyproof.oriancy.com/">DutyProof (Jira SoD)</a>
+        <a href="https://incidentproof.oriancy.com/">IncidentProof (JSM DORA)</a>
+        <a href="https://stackblueprint.oriancy.com/">StackBlueprint (n8n)</a>
+        <a href="https://ledgerandlaw.oriancy.com/">Ledger &amp; Law</a>
+      </div>
+      </div>
+    </footer>
+    <script defer src="/rules-ui.js"></script>
+    <script defer src="/waitlist.js"></script>
+  </body>
+</html>

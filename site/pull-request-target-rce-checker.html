@@ -23,73 +23,110 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="stylesheet" href="/styles.css" />
     <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@type": "WebApplication",
-        "name": "RunnerProof pull_request_target & Script Injection RCE Checker",
-        "url": "https://runnerproof.oriancy.com/pull-request-target-rce-checker.html",
-        "applicationCategory": "SecurityApplication",
-        "operatingSystem": "Any (Browser / Node.js 20+ CLI)",
-        "description": "100% client-side, zero-upload GitHub Actions security scanner for pull_request_target Pwn Request RCE (GHA011), workflow_run artifact execution (GHA012), ${{ github.event.* }} script injection (GHA013), and $GITHUB_ENV/$GITHUB_PATH poisoning (GHA014-GHA015).",
-        "offers": [
-          { "@type": "Offer", "name": "Free Browser RCE Checker", "price": "0", "priceCurrency": "USD" },
-          { "@type": "Offer", "name": "RunnerProof Pro — Solo CI/CD Auditor & CLI", "price": "49", "priceCurrency": "USD" },
-          { "@type": "Offer", "name": "RunnerProof Team — Org CI/CD Auditor & CRA/SOC 2 Pack", "price": "99", "priceCurrency": "USD" }
-        ],
-        "publisher": {
-          "@type": "Organization",
-          "name": "Oriancy",
-          "url": "https://oriancy.com/"
-        }
-      }
-    </script>
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "RunnerProof pull_request_target & Script Injection RCE Checker",
+  "url": "https://runnerproof.oriancy.com/pull-request-target-rce-checker.html",
+  "applicationCategory": "SecurityApplication",
+  "operatingSystem": "Any (Browser / Node.js 20+ CLI)",
+  "description": "100% client-side, zero-upload GitHub Actions security scanner for pull_request_target Pwn Request RCE (GHA011), workflow_run artifact execution (GHA012), ${{ github.event.* }} script injection (GHA013), and $GITHUB_ENV/$GITHUB_PATH poisoning (GHA014-GHA015).",
+  "offers": [
+    {
+      "@type": "Offer",
+      "name": "Free Browser RCE Checker",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    {
+      "@type": "Offer",
+      "name": "RunnerProof Pro — Solo CI/CD Auditor & CLI",
+      "price": "49",
+      "priceCurrency": "USD"
+    },
+    {
+      "@type": "Offer",
+      "name": "RunnerProof Team — Org CI/CD Auditor & CRA/SOC 2 Pack",
+      "price": "99",
+      "priceCurrency": "USD"
+    }
+  ],
+  "publisher": {
+    "@type": "Organization",
+    "@id": "https://oriancy.com/#organization",
+    "name": "Oriancy",
+    "url": "https://oriancy.com/",
+    "logo": "https://oriancy.com/og.png"
+  }
+}
+</script>
     <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@type": "FAQPage",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "Why is pull_request_target combined with actions/checkout of the PR head an instant RCE?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Unlike pull_request, the pull_request_target trigger runs in the security context of the base repository with repository secrets and a write-capable GITHUB_TOKEN. Checking out github.event.pull_request.head.sha or github.event.pull_request.head.ref and running build scripts, linters, or npm/Makefile targets executes attacker-controlled code from a fork with full repository privileges."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "How do I fix ${{ github.event.* }} script injection in GitHub Actions run steps?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Never interpolate untrusted expressions like github.event.pull_request.title, issue.body, comment.body, or github.head_ref directly inside a run: shell script. Pass them through a step-level env: variable (for example PR_TITLE: ${{ github.event.pull_request.title }}) and reference the variable double-quoted as \"$PR_TITLE\" inside the shell command."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "What is the safest alternative when a workflow must comment on a fork PR or apply labels?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Split the pipeline into two workflows: run untrusted build and test steps inside an unprivileged pull_request workflow with contents: read and zero secrets, upload a strictly validated data-only artifact (such as a JSON number or label name), and trigger a separate workflow_run workflow that reads the artifact as data without ever checking out or executing fork code."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Does this pull_request_target checker upload my private workflow YAML to a server?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "No. The entire 32-rule deterministic YAML AST scanner (runnerproof-bundle.js) executes locally in browser memory with 0 bytes uploaded, 0 outbound requests during scanning, and 0 GitHub App OAuth tokens required."
-            }
-          }
-        ]
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Why is pull_request_target combined with actions/checkout of the PR head an instant RCE?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Unlike pull_request, the pull_request_target trigger runs in the security context of the base repository with repository secrets and a write-capable GITHUB_TOKEN. Checking out github.event.pull_request.head.sha or github.event.pull_request.head.ref and running build scripts, linters, or npm/Makefile targets executes attacker-controlled code from a fork with full repository privileges."
       }
-    </script>
+    },
+    {
+      "@type": "Question",
+      "name": "How do I fix ${{ github.event.* }} script injection in GitHub Actions run steps?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Never interpolate untrusted expressions like github.event.pull_request.title, issue.body, comment.body, or github.head_ref directly inside a run: shell script. Pass them through a step-level env: variable (for example PR_TITLE: ${{ github.event.pull_request.title }}) and reference the variable double-quoted as \"$PR_TITLE\" inside the shell command."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the safest alternative when a workflow must comment on a fork PR or apply labels?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Split the pipeline into two workflows: run untrusted build and test steps inside an unprivileged pull_request workflow with contents: read and zero secrets, upload a strictly validated data-only artifact (such as a JSON number or label name), and trigger a separate workflow_run workflow that reads the artifact as data without ever checking out or executing fork code."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does this pull_request_target checker upload my private workflow YAML to a server?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. The entire 32-rule deterministic YAML AST scanner (runnerproof-bundle.js) executes locally in browser memory with 0 bytes uploaded, 0 outbound requests during scanning, and 0 GitHub App OAuth tokens required."
+      }
+    }
+  ]
+}
+</script>
     <meta property="og:image" content="https://runnerproof.oriancy.com/og.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="RunnerProof: Audit GitHub Actions workflows for supply-chain exploits, 100% in your browser." />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:image" content="https://runnerproof.oriancy.com/og.png" />
-  </head>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://runnerproof.oriancy.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Free pull_request_target & Script Injection RCE Checker for GitHub Actions (0 Upload)",
+      "item": "https://runnerproof.oriancy.com/pull-request-target-rce-checker.html"
+    }
+  ]
+}
+  </script>
+</head>
   <body data-default-example="pwnRequest">
     <header class="site-header">
       <div class="wrap header-inner">
