@@ -416,6 +416,45 @@
         </table>
       </div>
 
+      <section id="waitlist-capture" class="capture-band" aria-label="Pro release notes and free CI/CD security rules">
+        <div class="capture-copy">
+          <p class="capture-kicker">RELEASE NOTES &amp; FREE RULES · 0 SPAM</p>
+          <h2>Not ready for Pro today? Get new GitHub Actions &amp; IOC rules first.</h2>
+          <p>Receive quiet changelog alerts when we add new supply-chain IOCs, SHA-pinning rules, and RunnerProof Pro updates.</p>
+        </div>
+        <form
+          class="capture-form"
+          action="https://waitlist.oriancy.com/api/waitlist"
+          method="post"
+          data-waitlist-form
+          data-product="runnerproof"
+          data-source="runnerproof-home"
+          data-success-msg="Confirmed. RunnerProof release notes &amp; new free rules are queued."
+          data-already-msg="You are already subscribed to RunnerProof release notes."
+          novalidate
+        >
+          <input type="hidden" name="product" value="runnerproof">
+          <input type="hidden" name="source" value="runnerproof-home">
+          <label class="sr-only" for="rp-waitlist-email">Work or personal email</label>
+          <input
+            id="rp-waitlist-email"
+            name="email"
+            type="email"
+            inputmode="email"
+            autocomplete="email"
+            placeholder="you@company.com"
+            required
+          >
+          <div class="hp-field" aria-hidden="true">
+            <label for="rp-website-hp">Website</label>
+            <input id="rp-website-hp" name="website_hp" type="text" tabindex="-1" autocomplete="off">
+          </div>
+          <button type="submit" class="capture-submit">Get Pro release notes &amp; free rules</button>
+          <p class="capture-meta">Zero spam. Unsubscribe anytime. Stored privately on Cloudflare KV — never sold or shared.</p>
+          <p class="capture-status" data-waitlist-status role="status" aria-live="polite"></p>
+        </form>
+      </section>
+
       <section class="quartet-band" aria-label="Oriancy Local Security Quartet">
         <div class="quartet-head">
           <h2>Oriancy Local Security Quartet</h2>
@@ -472,5 +511,6 @@
 
     <script src="/runnerproof-bundle.js"></script>
     <script src="/scanner-ui.js"></script>
+    <script defer src="/waitlist.js"></script>
   </body>
 </html>
