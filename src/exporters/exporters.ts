@@ -178,7 +178,7 @@ export function exportAuditorMarkdown(audit: MultiAuditResult, sealSha256?: stri
   lines.push("");
   lines.push("---");
   lines.push(
-    "_Produced locally by RunnerProof (Sébastien Borne — EI d/b/a Oriancy · https://runnerproof.oriancy.com/). Zero workflow YAML left your machine._",
+    "_Produced locally by RunnerProof (an Oriancy product · https://runnerproof.oriancy.com/). Zero workflow YAML left your machine._",
   );
   lines.push("");
   return lines.join("\n");
