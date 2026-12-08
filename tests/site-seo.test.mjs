@@ -4,7 +4,7 @@ import fs from "node:fs";
 import path from "node:path";
 import core from "../dist/core.cjs";
 
-const { RULE_CATALOG } = core;
+const { RULE_CATALOG, auditWorkflowYaml } = core;
 const SITE_DIR = path.resolve(process.cwd(), "site");
 
 const SOLO_CTA = "https://buy.polar.sh/polar_cl_R1Dv8vy1a8cYwpaF0p3oyocRHiqEk0jpfm6Cu1Jpv4n";
@@ -140,5 +140,86 @@ describe("Site SEO Pages, Compliance Matrix & Internal Linking", () => {
       assert.ok(sitemap.includes(`https://runnerproof.oriancy.com/${file}`), `sitemap.xml missing ${file}`);
       assert.ok(llms.includes(`https://runnerproof.oriancy.com/${file}`), `llms.txt missing ${file}`);
     }
+  });
+
+  it("checker.html interactive link-magnet meets CSP, SEO JSON-LD, CTA, and 10-flaw detection specs", () => {
+    const checkerPath = path.join(SITE_DIR, "checker.html");
+    const checkerJsPath = path.join(SITE_DIR, "checker-ui.js");
+    assert.ok(fs.existsSync(checkerPath), "Missing site/checker.html");
+    assert.ok(fs.existsSync(checkerJsPath), "Missing site/checker-ui.js");
+
+    const html = fs.readFileSync(checkerPath, "utf8");
+    const js = fs.readFileSync(checkerJsPath, "utf8");
+    const indexHtml = fs.readFileSync(path.join(SITE_DIR, "index.html"), "utf8");
+    const sitemap = fs.readFileSync(path.join(SITE_DIR, "sitemap.xml"), "utf8");
+    const llms = fs.readFileSync(path.join(SITE_DIR, "llms.txt"), "utf8");
+
+    assert.ok(html.includes('<link rel="canonical" href="https://runnerproof.oriancy.com/checker.html" />'));
+    assert.ok(html.includes('<link rel="icon" href="/favicon.ico"'));
+    assert.ok(html.includes('content="https://runnerproof.oriancy.com/og.png"'));
+    assert.ok(html.includes('<script src="/runnerproof-bundle.js"></script>'));
+    assert.ok(html.includes('<script src="/checker-ui.js"></script>'));
+    assert.ok(html.includes("Load vulnerable example"));
+    assert.ok(html.includes("Load hardened example"));
+    assert.ok(html.includes("npx runnerproof@1.1.0"));
+    assert.ok(html.includes("uses: oriancy/runnerproof@v1"));
+    assert.ok(html.includes('href="/go/pro"'));
+    assert.ok(html.includes('href="/go/team"'));
+
+    // Strict CSP compliance: no executable inline <script> blocks (only JSON-LD or external src)
+    const scriptTags = [...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)];
+    for (const [, attrs, body] of scriptTags) {
+      const isJsonLd = /type=["']application\/ld\+json["']/i.test(attrs);
+      const hasSrc = /\bsrc=["'][^"']+["']/i.test(attrs);
+      assert.ok(isJsonLd || (hasSrc && body.trim() === ""), `Inline executable script violates CSP: ${attrs}`);
+    }
+
+    const ld = extractJsonLd(html);
+    assert.ok(ld.some((b) => b["@type"] === "WebApplication" && b.url === "https://runnerproof.oriancy.com/checker.html"));
+    assert.ok(ld.some((b) => b["@type"] === "FAQPage" && Array.isArray(b.mainEntity) && b.mainEntity.length >= 4));
+
+    assert.ok(indexHtml.includes("/checker.html"), "index.html missing link to /checker.html");
+    assert.ok(sitemap.includes("https://runnerproof.oriancy.com/checker.html"), "sitemap.xml missing checker.html");
+    assert.ok(llms.includes("https://runnerproof.oriancy.com/checker.html"), "llms.txt missing checker.html");
+
+    // Extract presets from checker-ui.js and run real RunnerProof AST auditor
+    const extractTemplate = (constName) => {
+      const re = new RegExp(`const ${constName} = \\{[\\s\\S]*?content: \`([\\s\\S]*?)\`,`);
+      const m = js.match(re);
+      assert.ok(m, `Could not extract ${constName} from checker-ui.js`);
+      return m[1].replace(/\\\$\{/g, "${").replace(/\\\\n/g, "\\n");
+    };
+
+    const vulnYaml = extractTemplate("VULNERABLE_EXAMPLE");
+    const hardenedYaml = extractTemplate("HARDENED_EXAMPLE");
+
+    const vulnAudit = auditWorkflowYaml(vulnYaml, ".github/workflows/pr-triage.yml");
+    assert.equal(vulnAudit.parseError, undefined, `Vulnerable preset YAML parse error: ${vulnAudit.parseError}`);
+    const vulnRuleIds = new Set(vulnAudit.findings.map((f) => f.ruleId));
+    const expectedRules = [
+      "GHA011", // pull_request_target + checkout PR head
+      "GHA001", // unpinned third-party actions (40-char SHA)
+      "GHA018", // permissions: write-all
+      "GHA013", // script injection github.event.*
+      "GHA027", // self-hosted runner on untrusted PR
+      "GHA020", // actions/checkout missing persist-credentials: false
+      "GHA025", // curl | bash
+      "GHA024", // secrets echoed in run:
+      "GHA014", // unfiltered GITHUB_ENV
+      "GHA015", // unfiltered GITHUB_PATH
+      "GHA022", // global id-token: write
+    ];
+    for (const r of expectedRules) {
+      assert.ok(vulnRuleIds.has(r), `Vulnerable example failed to trigger ${r}; got: ${[...vulnRuleIds].join(", ")}`);
+    }
+    for (const f of vulnAudit.findings) {
+      assert.ok(Number.isInteger(f.line) && f.line >= 1, `Finding ${f.ruleId} missing valid line number`);
+    }
+    assert.ok(vulnAudit.score < 50, `Expected vulnerable example score < 50, got ${vulnAudit.score}`);
+
+    const hardenedAudit = auditWorkflowYaml(hardenedYaml, ".github/workflows/ci-hardened.yml");
+    assert.equal(hardenedAudit.parseError, undefined, `Hardened preset YAML parse error: ${hardenedAudit.parseError}`);
+    assert.equal(hardenedAudit.findings.length, 0, `Expected 0 findings on hardened example, got: ${hardenedAudit.findings.map((f) => f.ruleId).join(", ")}`);
+    assert.equal(hardenedAudit.score, 100, "Expected hardened example score 100/100");
   });
 });

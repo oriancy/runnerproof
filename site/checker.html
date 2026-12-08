@@ -1,0 +1,455 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>GitHub Actions Workflow Security Checker (100% Local, 0 Upload) | RunnerProof</title>
+    <meta
+      name="description"
+      content="Free 100% client-side GitHub Actions workflow security checker. Paste or drop .github/workflows/*.yml to score /100 across the 10 major CI/CD risks and all 32 RunnerProof rules—0 bytes uploaded, 0 login."
+    />
+    <link rel="canonical" href="https://runnerproof.oriancy.com/checker.html" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://runnerproof.oriancy.com/checker.html" />
+    <meta
+      property="og:title"
+      content="GitHub Actions Workflow Security Checker — 100% Client-Side (0 Upload)"
+    />
+    <meta
+      property="og:description"
+      content="Audit .github/workflows/*.yml directly in your browser for pull_request_target RCE, unpinned SHAs, permissions: write-all, script injection, self-hosted PR runners, curl|bash, secret leaks, and id-token: write."
+    />
+    <meta property="og:image" content="https://runnerproof.oriancy.com/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="RunnerProof GitHub Actions Workflow Security Checker — 100% local in-browser audit."
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="https://runnerproof.oriancy.com/og.png" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="alternate" type="application/rss+xml" title="RunnerProof RSS Feed" href="https://runnerproof.oriancy.com/rss.xml" />
+    <link rel="stylesheet" href="/styles.css" />
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "RunnerProof GitHub Actions Workflow Security Checker",
+      "url": "https://runnerproof.oriancy.com/checker.html",
+      "applicationCategory": "SecurityApplication",
+      "applicationSubCategory": "CI/CD Workflow Static Security Analyzer",
+      "operatingSystem": "Any (Browser / Node.js 20+ CLI)",
+      "softwareVersion": "1.1.0",
+      "isAccessibleForFree": true,
+      "description": "100% client-side, zero-upload, zero-login GitHub Actions YAML security checker scoring workflows out of 100 across the 10 major CI/CD attack vectors and all 32 RunnerProof rules (GHA001-GHA032) with exact line numbers and concrete fixes.",
+      "featureList": [
+        "100% local in-browser YAML AST audit with 0 network uploads and 0 GitHub OAuth",
+        "pull_request_target + PR head checkout RCE detection (GHA011)",
+        "40-char commit SHA pinning check for third-party actions (GHA001-GHA004)",
+        "permissions: write-all and missing permissions detection (GHA017-GHA019)",
+        "Script injection detection for github.event.issue.title, pull_request.title, and comment.body (GHA013)",
+        "self-hosted runner on pull_request exposure check (GHA027)",
+        "actions/checkout persist-credentials: false check (GHA020)",
+        "curl | bash remote script pipe detection (GHA025)",
+        "Direct secret interpolation / echo detection (GHA024)",
+        "Unfiltered GITHUB_ENV and GITHUB_PATH write detection (GHA014-GHA015)",
+        "Global id-token: write scope check (GHA022)"
+      ],
+      "offers": [
+        {
+          "@type": "Offer",
+          "name": "Free Browser Workflow Security Checker",
+          "price": "0",
+          "priceCurrency": "USD",
+          "availability": "https://schema.org/InStock",
+          "url": "https://runnerproof.oriancy.com/checker.html"
+        },
+        {
+          "@type": "Offer",
+          "name": "RunnerProof Pro — Solo CLI & Auto-Pinner (3 seats)",
+          "price": "49",
+          "priceCurrency": "USD",
+          "availability": "https://schema.org/InStock",
+          "url": "https://runnerproof.oriancy.com/go/pro"
+        },
+        {
+          "@type": "Offer",
+          "name": "RunnerProof Team — Org Auditor & SOC 2 / EU CRA Pack (15 seats)",
+          "price": "99",
+          "priceCurrency": "USD",
+          "availability": "https://schema.org/InStock",
+          "url": "https://runnerproof.oriancy.com/go/team"
+        }
+      ],
+      "publisher": {
+        "@type": "Organization",
+        "@id": "https://oriancy.com/#organization",
+        "name": "Oriancy",
+        "url": "https://oriancy.com/",
+        "logo": "https://oriancy.com/og.png"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Does the RunnerProof Workflow Checker upload my GitHub Actions YAML to any server?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. The checker runs 100% locally inside your browser using runnerproof-bundle.js. Zero bytes of your workflow YAML leave your machine, zero login or GitHub OAuth is requested, and you can verify 0 outbound audit requests in your browser DevTools Network tab."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which GitHub Actions vulnerabilities does the online checker detect?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It evaluates all 32 RunnerProof rules (GHA001-GHA032) and highlights the 10 highest-impact CI/CD failures: pull_request_target PR head checkout RCE (GHA011), unpinned third-party actions missing a 40-char commit SHA (GHA001), permissions: write-all or missing permissions (GHA017-GHA018), github.event script injection (GHA013), self-hosted runners on pull_request (GHA027), actions/checkout without persist-credentials: false (GHA020), curl | bash pipes (GHA025), secrets echoed in run steps (GHA024), unfiltered GITHUB_ENV/GITHUB_PATH writes (GHA014-GHA015), and global id-token: write (GHA022)."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How can I run the same checks automatically in my repository or terminal?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Run npx runnerproof@1.1.0 . in any local repository for an instant zero-telemetry audit, or add uses: oriancy/runnerproof@v1 in a GitHub Actions workflow to fail pull requests on critical CI/CD findings."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the difference between the free checker and RunnerProof Pro / Team?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The browser checker and MIT CLI run all 32 deterministic rules for free. RunnerProof Pro ($49 one-time) and Team ($99 one-time, 15 seats) add local git ls-remote 40-char SHA auto-pinning (--fix --resolve-remote), SARIF 2.1.0 GitHub Code Scanning uploads, multi-repo org scans, and tamper-evident SOC 2 CC8.1 / EU CRA Art. 14 auditor evidence packs."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why is pinning GitHub Actions to a 40-character commit SHA required instead of @v4?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Git tags such as @v4 are mutable pointers that a compromised maintainer or stolen token can force-push to malicious commits—as seen in CVE-2025-30066 (tj-actions/changed-files). Pinning to a full 40-character hexadecimal commit SHA ensures immutable execution of the exact audited commit."
+          }
+        }
+      ]
+    }
+  ]
+}
+    </script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="/">
+          <img src="/favicon.svg" alt="RunnerProof logo" width="28" height="28" />
+          <span>RunnerProof</span>
+        </a>
+        <nav class="top-nav" aria-label="Primary">
+          <a href="/">Home</a>
+          <a href="/checker.html" aria-current="page"><strong>Workflow Checker</strong></a>
+          <a href="/rules.html">32 Rules</a>
+          <a href="/github-actions-sha-pinning-checker.html">SHA &amp; IOCs</a>
+          <a href="/pull-request-target-rce-checker.html">PR Target RCE</a>
+          <a href="/eu-cra-cicd-compliance-2026.html">EU CRA / SOC 2</a>
+          <a href="https://github.com/oriancy/runnerproof" rel="noopener">GitHub (MIT)</a>
+          <a href="/support.html">Support</a>
+        </nav>
+        <a class="header-pro-cta" href="/go/pro" rel="noopener">Pro $49</a>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <span class="kicker">100% Client-Side Tool · 0 Bytes Uploaded · 0 Login</span>
+      <h1>GitHub Actions Workflow Security Checker</h1>
+      <p class="lead">
+        Paste any <code>.github/workflows/*.yml</code> file below to get an instant <strong>/100 security score</strong>,
+        exact YAML line numbers, and concrete fixes across the 10 major CI/CD attack vectors and all 32 RunnerProof
+        rules (<code>GHA001–GHA032</code>). Everything runs locally in your browser—zero uploads, zero GitHub OAuth.
+      </p>
+
+      <div class="trust-bar" aria-label="Privacy and architecture guarantees">
+        <span class="trust-pill">100% local browser AST parser</span>
+        <span class="trust-pill">0 network upload (verifiable in DevTools)</span>
+        <span class="trust-pill">0 login · 0 GitHub OAuth</span>
+        <span class="trust-pill">10 Core CI/CD Checks + 32 Rules</span>
+      </div>
+
+      <section id="checker" class="scanner-shell" aria-label="Interactive GitHub Actions Security Checker">
+        <div class="checker-toolbar">
+          <div class="checker-preset-group">
+            <button type="button" class="btn btn-primary btn-sm" id="load-vulnerable-btn">
+              Load vulnerable example
+            </button>
+            <button type="button" class="btn btn-secondary btn-sm" id="load-hardened-btn">
+              Load hardened example
+            </button>
+            <button type="button" class="btn btn-secondary btn-sm" id="clear-yaml-btn">
+              Clear
+            </button>
+          </div>
+          <span id="checker-status" class="finding-meta" aria-live="polite">
+            Ready · 100% local browser scan
+          </span>
+        </div>
+
+        <div id="checker-drop-zone" class="drop-zone">
+          <span>Drop a local <code>.yml</code> / <code>.yaml</code> workflow file here (read in browser memory only), or pick a file:</span>
+          <input
+            type="file"
+            id="checker-file-input"
+            accept=".yml,.yaml,text/yaml,text/plain"
+            aria-label="Choose a local GitHub Actions YAML workflow file"
+          />
+        </div>
+
+        <div class="checker-file-bar">
+          <label for="checker-filename" class="finding-meta">Workflow path:</label>
+          <input
+            type="text"
+            id="checker-filename"
+            class="checker-file-input"
+            value=".github/workflows/pr-triage.yml"
+            aria-label="Workflow filename"
+          />
+        </div>
+
+        <label for="checker-yaml-input" class="sr-only">GitHub Actions workflow YAML</label>
+        <textarea
+          id="checker-yaml-input"
+          class="yaml-input"
+          spellcheck="false"
+          autocomplete="off"
+          rows="16"
+          aria-label="Paste GitHub Actions workflow YAML here"
+        ></textarea>
+
+        <div class="scanner-actions">
+          <div class="checker-preset-group">
+            <button type="button" class="btn btn-primary" id="checker-scan-btn">
+              Scan Workflow Locally
+            </button>
+            <button type="button" class="btn btn-secondary" id="checker-download-json">
+              Download Sealed JSON Report
+            </button>
+          </div>
+          <span class="finding-meta">Auto-updates as you edit · Powered by RunnerProof v1.1.0</span>
+        </div>
+
+        <div id="checker-results" aria-live="polite"></div>
+      </section>
+
+      <h2>Run RunnerProof Locally or Enforce It on Every Pull Request</h2>
+      <p>
+        Use this browser checker for instant one-file triage, then automate the exact same 32-rule engine in your
+        terminal or CI pipeline—zero cloud account, zero telemetry.
+      </p>
+
+      <div class="checker-snippets-grid">
+        <div class="checker-snippet-card">
+          <div class="checker-snippet-head">
+            <h3>1. Zero-Install CLI (Node.js 20+)</h3>
+            <button type="button" class="btn btn-secondary btn-sm" id="copy-cli-cmd-btn">Copy CLI</button>
+          </div>
+          <pre class="code-block"><code>npx runnerproof@1.1.0 .
+# Preview offline hardening diff without editing files:
+npx runnerproof@1.1.0 . --dry-run</code></pre>
+          <span id="copy-cli-status" class="finding-meta" aria-live="polite"></span>
+        </div>
+
+        <div class="checker-snippet-card">
+          <div class="checker-snippet-head">
+            <h3>2. GitHub Action PR Gate</h3>
+            <button type="button" class="btn btn-secondary btn-sm" id="copy-action-yml-btn">Copy Workflow</button>
+          </div>
+          <pre class="code-block"><code>- uses: oriancy/runnerproof@v1
+  with:
+    path: .github/workflows
+    fail-on: error</code></pre>
+          <span id="copy-action-status" class="finding-meta" aria-live="polite"></span>
+        </div>
+      </div>
+
+      <h2>Auto-Pin 40-Char SHAs &amp; Export SOC 2 / EU CRA Evidence (One-Time License)</h2>
+      <p>
+        Need local <code>--fix --resolve-remote</code> SHA auto-pinning, SARIF 2.1.0 GitHub Code Scanning uploads,
+        multi-repo org audits, or tamper-evident SOC 2 CC8.1 / EU CRA Art. 14 dossiers? Pay once—no subscription,
+        no seat lock-in.
+      </p>
+
+      <div class="checker-cta-grid">
+        <div class="price-card">
+          <div>
+            <span class="kicker" style="margin-bottom:8px;">SOLO DEVELOPER · 3 SEATS</span>
+            <h3>RunnerProof Pro — $49 one-time</h3>
+            <p class="finding-msg">
+              Offline CLI binary, automated 40-char SHA pinning (<code>--fix --resolve-remote</code>), SARIF 2.1.0
+              export, Auditor Markdown &amp; anti-injection CSV dossiers, and <code>MANIFEST.sha256</code> seals.
+            </p>
+          </div>
+          <a class="btn btn-primary" href="/go/pro" rel="noopener">Get RunnerProof Pro ($49 One-Time)</a>
+        </div>
+
+        <div class="price-card">
+          <div>
+            <span class="kicker" style="margin-bottom:8px;">ENGINEERING TEAM · 15 SEATS</span>
+            <h3>RunnerProof Team — $99 one-time</h3>
+            <p class="finding-msg">
+              Everything in Pro across 15 workstations &amp; CI runners, multi-repo <code>--repos-dir</code> org
+              audits, GitHub Org SHA policy checklist, Renovate/Dependabot cooldown templates, and RFP answers.
+            </p>
+          </div>
+          <a class="btn btn-green" href="/go/team" rel="noopener">Get RunnerProof Team ($99 One-Time)</a>
+        </div>
+      </div>
+      <p class="hero-polar-note">
+        Instant Polar.sh Merchant-of-Record VAT invoice · 14-day money-back guarantee · 0 subscription · Need all 4
+        Oriancy DevSecOps scanners? <a href="/go/quartet" rel="noopener">Quartet Solo Founding $111.20 (-20%)</a>.
+      </p>
+
+      <h2>The 10 Major GitHub Actions Security Checks Explained</h2>
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Rule ID</th>
+              <th>Vulnerability Pattern</th>
+              <th>Concrete Remediation</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>1</td>
+              <td><a href="/rules/gha011.html"><code>GHA011</code></a></td>
+              <td><code>pull_request_target</code> + checkout of untrusted PR head (<code>head.sha</code> / <code>head.ref</code>)</td>
+              <td>Use unprivileged <code>pull_request</code>, or split into two workflows so fork code never runs with secrets.</td>
+            </tr>
+            <tr>
+              <td>2</td>
+              <td><a href="/rules/gha001.html"><code>GHA001</code></a></td>
+              <td>Third-party actions using mutable tags (<code>@v4</code>, <code>@main</code>) instead of 40-hex commit SHAs</td>
+              <td>Pin every <code>uses:</code> to a full 40-char commit SHA with a version comment (e.g. <code># v4.2.2</code>).</td>
+            </tr>
+            <tr>
+              <td>3</td>
+              <td><a href="/rules/gha018.html"><code>GHA018</code></a> / <a href="/rules/gha017.html"><code>GHA017</code></a></td>
+              <td><code>permissions: write-all</code> or omitted top-level <code>permissions:</code> block</td>
+              <td>Declare top-level <code>permissions: { contents: read }</code> and scope write tokens to a single minimal job.</td>
+            </tr>
+            <tr>
+              <td>4</td>
+              <td><a href="/rules/gha013.html"><code>GHA013</code></a></td>
+              <td>Script injection via <code>${{ github.event.issue.title }}</code>, <code>pull_request.title</code>, or <code>comment.body</code></td>
+              <td>Pass untrusted context through step-level <code>env:</code> and quote <code>"$VAR"</code> in shell commands.</td>
+            </tr>
+            <tr>
+              <td>5</td>
+              <td><a href="/rules/gha027.html"><code>GHA027</code></a></td>
+              <td><code>runs-on: self-hosted</code> exposed to untrusted <code>pull_request</code> triggers</td>
+              <td>Run untrusted PR workflows on ephemeral GitHub-hosted runners (<code>ubuntu-latest</code>).</td>
+            </tr>
+            <tr>
+              <td>6</td>
+              <td><a href="/rules/gha020.html"><code>GHA020</code></a></td>
+              <td><code>actions/checkout</code> missing <code>persist-credentials: false</code></td>
+              <td>Set <code>persist-credentials: false</code> so subsequent build tools cannot reuse the token in <code>.git/config</code>.</td>
+            </tr>
+            <tr>
+              <td>7</td>
+              <td><a href="/rules/gha025.html"><code>GHA025</code></a></td>
+              <td>Unverified remote script piped directly to shell (<code>curl ... | bash</code> / <code>wget | sh</code>)</td>
+              <td>Download to a file, verify its pinned SHA-256 digest, then execute locally.</td>
+            </tr>
+            <tr>
+              <td>8</td>
+              <td><a href="/rules/gha024.html"><code>GHA024</code></a></td>
+              <td>Secrets directly interpolated or echoed inside <code>run:</code> commands</td>
+              <td>Bind secrets via step-level <code>env:</code> and never print or interpolate <code>${{ secrets.* }}</code> directly in shell code.</td>
+            </tr>
+            <tr>
+              <td>9</td>
+              <td><a href="/rules/gha014.html"><code>GHA014</code></a> / <a href="/rules/gha015.html"><code>GHA015</code></a></td>
+              <td>Unfiltered writes to <code>$GITHUB_ENV</code> or <code>$GITHUB_PATH</code></td>
+              <td>Use a randomized heredoc delimiter and validate input before modifying runner environment or <code>PATH</code>.</td>
+            </tr>
+            <tr>
+              <td>10</td>
+              <td><a href="/rules/gha022.html"><code>GHA022</code></a></td>
+              <td>Global top-level <code>id-token: write</code> granted unnecessarily across all jobs</td>
+              <td>Move <code>id-token: write</code> exclusively onto the single OIDC cloud deploy or SLSA attestation job.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Frequently Asked Questions</h2>
+      <div class="card">
+        <h3>Does this checker send my workflow YAML to any backend server?</h3>
+        <p>
+          No. The YAML parser and all 32 rules run strictly inside your browser tab via <code>/runnerproof-bundle.js</code>.
+          Zero bytes are transmitted, no account or GitHub OAuth is required, and you can confirm zero audit network
+          traffic in your browser DevTools Network tab.
+        </p>
+        <h3>Does it check only the 10 major flaws or all 32 RunnerProof rules?</h3>
+        <p>
+          It runs the complete 32-rule RunnerProof engine (<code>GHA001–GHA032</code>)—including 2025–2026 supply-chain
+          IOCs such as <code>tj-actions/changed-files</code> (CVE-2025-30066) and <code>reviewdog/action-setup</code>
+          (CVE-2025-30154)—while highlighting the 10 highest-severity CI/CD checks in an instant pass/fail checklist.
+        </p>
+        <h3>Can I run the exact same checks offline in CI or pre-commit?</h3>
+        <p>
+          Yes. Run <code>npx runnerproof@1.1.0 .</code> locally or add <code>uses: oriancy/runnerproof@v1</code> to
+          your repository workflow to enforce security gates on every pull request.
+        </p>
+        <h3>How do I fix unpinned actions across dozens of workflows?</h3>
+        <p style="margin-bottom:0;">
+          <a href="/go/pro" rel="noopener">RunnerProof Pro ($49)</a> and
+          <a href="/go/team" rel="noopener">RunnerProof Team ($99)</a> include <code>--fix --resolve-remote</code>,
+          which resolves exact 40-char commit SHAs locally via <code>git ls-remote</code> and writes clean unified diffs
+          with version comments intact.
+        </p>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap footer-row">
+        <div>
+          © 2026 <a href="https://oriancy.com/"><svg class="oriancy-mark" aria-hidden="true" focusable="false" width="14" height="14" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><rect width="24" height="24" rx="5.5" fill="#141413"/><path d="M 17.61 11.42 A 6.2 6.2 0 1 1 12.58 6.39" fill="none" stroke="#F7F5F0" stroke-width="2.3" stroke-linecap="butt"/><line x1="14.47" y1="9.53" x2="16.80" y2="7.20" stroke="#F7F5F0" stroke-width="2.15" stroke-linecap="butt"/><circle cx="11.5" cy="12.5" r="2.55" fill="#2F6CA3"/></svg>Oriancy</a> · <a href="https://oriancy.com/legal.html">Legal notice</a> ·
+          <a href="mailto:support@oriancy.com">support@oriancy.com</a>
+        </div>
+        <div class="footer-links">
+          <a href="/">Home</a>
+          <a href="/checker.html">Workflow Checker</a>
+          <a href="/rules.html">32 Rules Hub</a>
+          <a href="/runnerproof-vs-zizmor-actionlint.html">vs zizmor &amp; actionlint</a>
+          <a href="/github-actions-sha-pinning-checker.html">SHA Pinning</a>
+          <a href="/pull-request-target-rce-checker.html">PR Target RCE</a>
+          <a href="/eu-cra-cicd-compliance-2026.html">EU CRA / SOC 2</a>
+          <a href="/privacy.html">Privacy</a>
+          <a href="/support.html">Support</a>
+          <a href="/llms.txt">llms.txt</a>
+        </div>
+      </div>
+      <div class="wrap">
+        <div class="oriancy-suite-bridge" style="width:100%;margin-top:14px;padding-top:12px;border-top:1px solid var(--border,#e5e7eb);font-size:0.84rem;color:var(--ink-muted,#4b5563);display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;">
+          <strong>Oriancy Suite:</strong>
+          <a href="https://oriancy.com/">Oriancy Hub</a>
+          <a href="https://freshguard.oriancy.com/" rel="noopener">FreshGuard (Confluence)</a>
+          <a href="https://dutyproof.oriancy.com/" rel="noopener">DutyProof (Jira SoD)</a>
+          <a href="https://incidentproof.oriancy.com/" rel="noopener">IncidentProof (JSM DORA)</a>
+          <a href="https://stackblueprint.oriancy.com/" rel="noopener">StackBlueprint (n8n)</a>
+          <a href="https://ledgerandlaw.oriancy.com/" rel="noopener">Ledger &amp; Law</a>
+        </div>
+      </div>
+    </footer>
+
+    <script src="/runnerproof-bundle.js"></script>
+    <script src="/checker-ui.js"></script>
+  </body>
+</html>

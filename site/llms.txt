@@ -27,6 +27,7 @@ Repository: https://github.com/oriancy/runnerproof
 
 ## Key Pages
 
+- [GitHub Actions Workflow Security Checker (100% Local, 0 Upload)](https://runnerproof.oriancy.com/checker.html): Free zero-login browser tool with 1-click vulnerable/hardened examples scoring workflows `/100` across the 10 major CI/CD flaws and all 32 RunnerProof rules with exact line numbers and concrete fixes.
 - [RunnerProof Interactive 0-Upload Auditor](https://runnerproof.oriancy.com/): Paste or drop `.github/workflows/*.yml` files for instant 32-rule audit, blast-radius summary, and offline hardened YAML diff.
 - [GitHub Actions Security Scanner — 32-Rule Catalog (GHA001–GHA032)](https://runnerproof.oriancy.com/github-actions-security-scanner.html): Complete reference of all 32 deterministic rules with CWE and EU CRA / SOC 2 / SLSA / ISO 27001 mappings.
 - [GitHub Actions SHA Pinning & Supply-Chain IOC Checker](https://runnerproof.oriancy.com/github-actions-sha-pinning-checker.html): Dedicated guide and retro-scanner for CVE-2025-30066 (`tj-actions/changed-files`), CVE-2025-30154 (`reviewdog/action-setup`), GhostAction, Shai-Hulud, and 40-char SHA pinning.

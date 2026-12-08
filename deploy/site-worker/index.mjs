@@ -22,6 +22,7 @@ const GO_REDIRECTS = {
 };
 
 const PERM_REDIRECTS = {
+  "/checker": "/checker.html",
   "/rules": "/rules.html",
   "/vs": "/runnerproof-vs-zizmor-actionlint.html"
 };
