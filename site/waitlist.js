@@ -3,7 +3,7 @@
   "use strict";
 
   const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
-  const QUARTET_SOLO_URL = "https://buy.polar.sh/polar_cl_xiP6MgTNEa7FvtiUf53Vh8FB3UvMM1QYjR0mH0VbT6Y";
+  const QUARTET_SOLO_URL = "https://buy.polar.sh/polar_cl_xiP6MgTNEa7FvtiUf53Vh8FB3UvMM1QYjR0mH0VbT6Y?discount_code=FOUNDING";
   const QUARTET_TEAM_URL = "https://buy.polar.sh/polar_cl_hnJpkutnVnBghDVEi8mMHl9kWItLkTCf6kN440UiWh1";
 
   const PACKS = {
@@ -13,7 +13,7 @@
       polarUrl: "https://buy.polar.sh/polar_cl_J6TytmtWdq3JO9G8bSFp3F1WDjXFwAsrcxGHB3FglYe",
       polarLabel: "Unlock StackGuard Pro Solo — $29",
       secondaryUrl: QUARTET_SOLO_URL,
-      secondaryLabel: "All 4 DevSecOps Tools (Quartet Solo) — $139",
+      secondaryLabel: "All 4 DevSecOps Tools (Quartet Solo) — $111.20 Founding",
       buildMarkdown: () => [
         "# StackGuard 2026 — MCP, n8n, Docker & Reverse-Proxy Hardening Checklist",
         "",
@@ -57,7 +57,7 @@
       polarUrl: "https://buy.polar.sh/polar_cl_R1Dv8vy1a8cYwpaF0p3oyocRHiqEk0jpfm6Cu1Jpv4n",
       polarLabel: "Unlock RunnerProof Pro Solo — $49",
       secondaryUrl: QUARTET_SOLO_URL,
-      secondaryLabel: "All 4 DevSecOps Tools (Quartet Solo) — $139",
+      secondaryLabel: "All 4 DevSecOps Tools (Quartet Solo) — $111.20 Founding",
       buildMarkdown: () => [
         "# RunnerProof 2026 — GitHub Actions Supply-Chain & EU CRA Hardening Checklist",
         "",
@@ -95,7 +95,7 @@
       polarUrl: "https://buy.polar.sh/polar_cl_aVvSk09UTJUH7xuHK78XNv6En7Li6XFvjGvg92V2XPQ",
       polarLabel: "Unlock LeastProof Pro Solo — $49",
       secondaryUrl: QUARTET_SOLO_URL,
-      secondaryLabel: "All 4 DevSecOps Tools (Quartet Solo) — $139",
+      secondaryLabel: "All 4 DevSecOps Tools (Quartet Solo) — $111.20 Founding",
       buildMarkdown: () => [
         "# LeastProof 2026 — AWS IAM & Terraform Zero-Trust Hardening Checklist",
         "",
@@ -131,7 +131,7 @@
       polarUrl: "https://buy.polar.sh/polar_cl_kaCzarfNUC0jcV74WCv0HUxutN3KXU90pgFLd2Qun1S",
       polarLabel: "Unlock ComplyProof Pro Solo — $59",
       secondaryUrl: QUARTET_SOLO_URL,
-      secondaryLabel: "All 4 DevSecOps Tools (Quartet Solo) — $139",
+      secondaryLabel: "All 4 DevSecOps Tools (Quartet Solo) — $111.20 Founding",
       buildMarkdown: () => [
         "# ComplyProof 2026 — EU AI Act (Omnibus 2026/1744), DORA & NIS2 Readiness Checklist",
         "",
@@ -165,7 +165,7 @@
       title: "Oriancy DevSecOps & Local Compliance Starter Checklist (.md)",
       filename: "oriancy-devsecops-starter-checklist-2026.md",
       polarUrl: QUARTET_SOLO_URL,
-      polarLabel: "Unlock DevSecOps Quartet Solo — $139",
+      polarLabel: "Unlock Quartet Solo — $111.20 Founding (reg. $139)",
       secondaryUrl: QUARTET_TEAM_URL,
       secondaryLabel: "Quartet Team (10 seats) — $249",
       buildMarkdown: () => [
@@ -194,7 +194,7 @@
         "- [ ] Run `https://stackguard.oriancy.com/` or install the VS Code / Open VSX extension.",
         "",
         "## All-in-One Offline Licensing (0 Subscription, 0 Egress)",
-        "- **DevSecOps Quartet Solo ($139 one-time)**: RunnerProof + LeastProof + ComplyProof + StackGuard (save $47).",
+        "- **DevSecOps Quartet Solo ($111.20 Founding -20%, reg. $139 one-time)**: RunnerProof + LeastProof + ComplyProof + StackGuard (save $47).",
         "- **DevSecOps Quartet Team ($249 one-time)**: Up to 10 seats, expense-ready MoR VAT invoice, 14-day refund via Polar.sh.",
         "- Trust Center: https://oriancy.com/security.html",
       ].join("\n"),

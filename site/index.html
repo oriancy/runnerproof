@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>RunnerProof — 0-Upload GitHub Actions Supply-Chain Auditor &amp; SHA Auto-Pinner</title>
+    <title>RunnerProof — GitHub Actions Security &amp; SHA Auto-Pinner</title>
     <meta name="description" content="100% local, 0-upload GitHub Actions security auditor, CVE-2025-30066 IOC scanner & 40-char SHA auto-pinner. 32 rules, SARIF & SOC 2 CC8.1 packs from $49." />
     <link rel="canonical" href="https://runnerproof.oriancy.com/" />
     <meta property="og:type" content="website" />
@@ -19,41 +19,151 @@
     <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "WebApplication",
-  "name": "RunnerProof",
-  "url": "https://runnerproof.oriancy.com/",
-  "applicationCategory": "DeveloperApplication",
-  "operatingSystem": "Any (Browser / Node.js 20+ CLI)",
-  "description": "100% client-side, zero-upload GitHub Actions security scanner, 40-char SHA auto-pinner, and 2025-2026 supply-chain IOC auditor (GHA001-GHA032).",
-  "offers": [
+  "@graph": [
     {
-      "@type": "Offer",
-      "name": "Free Browser Auditor",
-      "price": "0",
-      "priceCurrency": "USD"
+      "@type": "SoftwareApplication",
+      "name": "RunnerProof",
+      "applicationCategory": "DeveloperApplication",
+      "applicationSubCategory": "CI/CD Supply-Chain Security Auditor",
+      "operatingSystem": "Windows, macOS, Linux, Web",
+      "softwareVersion": "1.0.1",
+      "url": "https://runnerproof.oriancy.com/",
+      "downloadUrl": "https://github.com/oriancy/runnerproof/releases/latest",
+      "description": "100% local, zero-upload GitHub Actions security scanner and SHA auto-pinner with 32 static rules (GHA001-GHA032), CVE-2025-30066 IOC checks, SARIF 2.1.0, and SOC 2 CC8.1 / EU CRA Art. 14 auditor reports.",
+      "publisher": {
+        "@type": "Organization",
+        "@id": "https://oriancy.com/#organization",
+        "name": "Oriancy",
+        "url": "https://oriancy.com/",
+        "logo": "https://oriancy.com/og.png"
+      },
+      "offers": [
+        {
+          "@type": "Offer",
+          "name": "RunnerProof Free (MIT CLI & Action)",
+          "price": "0",
+          "priceCurrency": "USD",
+          "availability": "https://schema.org/InStock",
+          "url": "https://github.com/oriancy/runnerproof"
+        },
+        {
+          "@type": "Offer",
+          "name": "RunnerProof Pro — Solo License (3 seats)",
+          "price": "49",
+          "priceCurrency": "USD",
+          "availability": "https://schema.org/InStock",
+          "url": "https://runnerproof.oriancy.com/go/pro"
+        },
+        {
+          "@type": "Offer",
+          "name": "RunnerProof Team — Org Pack (15 seats)",
+          "price": "99",
+          "priceCurrency": "USD",
+          "availability": "https://schema.org/InStock",
+          "url": "https://runnerproof.oriancy.com/go/team"
+        },
+        {
+          "@type": "Offer",
+          "name": "Oriancy DevSecOps Quartet Solo — Founding (-20%, reg. $139)",
+          "price": "111.20",
+          "priceCurrency": "USD",
+          "availability": "https://schema.org/InStock",
+          "url": "https://runnerproof.oriancy.com/go/quartet"
+        },
+        {
+          "@type": "Offer",
+          "name": "Oriancy DevSecOps Quartet Team (15 seats)",
+          "price": "249",
+          "priceCurrency": "USD",
+          "availability": "https://schema.org/InStock",
+          "url": "https://runnerproof.oriancy.com/go/quartet-team"
+        }
+      ]
     },
     {
-      "@type": "Offer",
-      "name": "RunnerProof Pro — Solo CI/CD Auditor & CLI",
-      "price": "49",
-      "priceCurrency": "USD"
+      "@type": "Product",
+      "name": "RunnerProof Pro & Oriancy DevSecOps Quartet",
+      "description": "100% local, zero-upload GitHub Actions security scanner and SHA auto-pinner with 32 static rules (GHA001-GHA032), CVE-2025-30066 IOC checks, SARIF 2.1.0, and SOC 2 CC8.1 / EU CRA Art. 14 auditor reports.",
+      "brand": {
+        "@type": "Brand",
+        "name": "Oriancy"
+      },
+      "url": "https://runnerproof.oriancy.com/",
+      "offers": [
+        {
+          "@type": "Offer",
+          "name": "RunnerProof Pro — Solo License (3 seats)",
+          "price": "49",
+          "priceCurrency": "USD",
+          "availability": "https://schema.org/InStock",
+          "url": "https://runnerproof.oriancy.com/go/pro"
+        },
+        {
+          "@type": "Offer",
+          "name": "RunnerProof Team — Org Pack (15 seats)",
+          "price": "99",
+          "priceCurrency": "USD",
+          "availability": "https://schema.org/InStock",
+          "url": "https://runnerproof.oriancy.com/go/team"
+        },
+        {
+          "@type": "Offer",
+          "name": "Oriancy DevSecOps Quartet Solo — Founding (-20%, reg. $139)",
+          "price": "111.20",
+          "priceCurrency": "USD",
+          "availability": "https://schema.org/InStock",
+          "url": "https://runnerproof.oriancy.com/go/quartet"
+        },
+        {
+          "@type": "Offer",
+          "name": "Oriancy DevSecOps Quartet Team (15 seats)",
+          "price": "249",
+          "priceCurrency": "USD",
+          "availability": "https://schema.org/InStock",
+          "url": "https://runnerproof.oriancy.com/go/quartet-team"
+        }
+      ]
     },
     {
-      "@type": "Offer",
-      "name": "RunnerProof Team — Org CI/CD Auditor & CRA/SOC 2 Pack",
-      "price": "99",
-      "priceCurrency": "USD"
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Does RunnerProof upload our GitHub Actions workflows or need GitHub OAuth?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. RunnerProof runs 100% locally in your browser, CLI, or GitHub Action with zero OAuth scopes and zero telemetry."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which GitHub Actions vulnerabilities does RunnerProof detect?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "RunnerProof runs 32 static rules (GHA001-GHA032) covering mutable action tags, CVE-2025-30066 (tj-actions/changed-files) and CVE-2025-30154 (reviewdog) IOCs, pull_request_target RCE, script injection, permissions: write-all, and secret leakage."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What does the Oriancy DevSecOps Quartet Founding offer ($111.20) include?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Quartet Solo ($111.20 with code FOUNDING, 20% off reg. $139, one-time) unlocks RunnerProof (32 rules), LeastProof (36 rules), ComplyProof (84 AI detectors), and StackGuard v0.3.1 (74 rules) with a unified ORIQ-* key."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is there a 14-day refund guarantee?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. All one-time Pro ($49), Team ($99), and Quartet licenses on Polar.sh include an instant MoR VAT invoice and a 14-day money-back guarantee."
+          }
+        }
+      ]
     }
-  ],
-  "publisher": {
-    "@type": "Organization",
-    "@id": "https://oriancy.com/#organization",
-    "name": "Oriancy",
-    "url": "https://oriancy.com/",
-    "logo": "https://oriancy.com/og.png"
-  }
+  ]
 }
-</script>
+  </script>
     <meta property="og:image" content="https://runnerproof.oriancy.com/og.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
@@ -76,7 +186,7 @@
           <a href="/pull-request-target-rce-checker.html">PR Target RCE</a>
           <a href="/eu-cra-cicd-compliance-2026.html">EU CRA / SOC 2</a>
           <a href="#pricing">Pricing / Pro</a>
-          <a href="https://github.com/sebastienborne42/runnerproof" rel="noopener">GitHub (MIT Core)</a>
+          <a href="https://github.com/oriancy/runnerproof" rel="noopener">GitHub (MIT Core)</a>
           <a href="/support.html">Support</a>
         </nav>
         <a class="header-pro-cta" href="#pricing">Pro $49</a>
@@ -104,7 +214,7 @@
         </a>
       </div>
       <p class="hero-polar-note">
-        0 bytes uploaded · 0 GitHub OAuth · <a href="https://github.com/sebastienborne42/runnerproof" rel="noopener">GitHub (MIT Core)</a> · One-time CLI &amp; SARIF Pack via Polar.sh (instant MoR VAT invoice · <strong>14-day money-back guarantee</strong>).
+        0 bytes uploaded · 0 GitHub OAuth · <a href="https://github.com/oriancy/runnerproof" rel="noopener">GitHub (MIT Core)</a> · One-time CLI &amp; SARIF Pack via Polar.sh (instant MoR VAT invoice · <strong>14-day money-back guarantee</strong>).
       </p>
 
       <div class="trust-bar" aria-label="Security guarantees">
@@ -483,7 +593,7 @@
         <div class="quartet-grid">
           <a class="quartet-item" href="https://stackguard.oriancy.com/" rel="noopener">
             <strong>StackGuard</strong>
-            <span>MCP, n8n, Docker Compose, Caddy &amp; Traefik local security scanner (72 rules).</span>
+            <span>MCP, n8n, Docker Compose, Caddy &amp; Traefik local security scanner (74 rules, v0.3.1).</span>
           </a>
           <a class="quartet-item" href="https://complyproof.oriancy.com/" rel="noopener">
             <strong>ComplyProof</strong>
@@ -497,7 +607,7 @@
         <div class="quartet-bundle">
           <span><strong>DevSecOps Quartet Bundle</strong> — All 4 local CLIs &amp; auditor packs on one-time Polar.sh licenses · Instant MoR VAT invoice · <strong>14-day money-back guarantee</strong> · <a href="https://oriancy.com/" rel="noopener">oriancy.com</a></span>
           <div class="quartet-actions">
-            <a class="quartet-cta quartet-cta-primary" href="https://buy.polar.sh/polar_cl_xiP6MgTNEa7FvtiUf53Vh8FB3UvMM1QYjR0mH0VbT6Y" rel="noopener">Solo $139 · Save $47</a>
+            <a class="quartet-cta quartet-cta-primary" href="https://buy.polar.sh/polar_cl_xiP6MgTNEa7FvtiUf53Vh8FB3UvMM1QYjR0mH0VbT6Y?discount_code=FOUNDING" rel="noopener">Solo $111.20 Founding (-20% · reg. $139)</a>
             <a class="quartet-cta quartet-cta-green" href="https://buy.polar.sh/polar_cl_hnJpkutnVnBghDVEi8mMHl9kWItLkTCf6kN440UiWh1" rel="noopener">Team $249 · Save $147</a>
             <a
               class="quartet-cta quartet-cta-outline"
@@ -527,7 +637,7 @@
           <a href="/eu-cra-cicd-compliance-2026.html">EU CRA / SOC 2</a>
           <a href="/privacy.html">Privacy</a>
           <a href="/support.html">Support</a>
-          <a href="https://github.com/sebastienborne42/runnerproof" rel="noopener">GitHub</a>
+          <a href="https://github.com/oriancy/runnerproof" rel="noopener">GitHub</a>
           <a href="/llms.txt">llms.txt</a>
         </div>
       </div>

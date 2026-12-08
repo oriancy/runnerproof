@@ -28,7 +28,7 @@ inputs:
     required: false
     default: ""
   license-key:
-    description: "Optional Polar.sh RunnerProof Pro license key (RNPR-...) for SARIF, Markdown, CSV & Evidence Pack exports"
+    description: "Optional Polar.sh RunnerProof Pro (RNPR-...) or DevSecOps Quartet (ORIQ-...) license key for SARIF, Markdown, CSV & Evidence Pack exports"
     required: false
     default: ""
 

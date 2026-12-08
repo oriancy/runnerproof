@@ -15,7 +15,7 @@ function extractJsonLd(html) {
   const re = /<script type="application\/ld\+json">([\s\S]*?)<\/script>/g;
   let m;
   while ((m = re.exec(html)) !== null) {
-    blocks.push(JSON.parse(m[1]));
+    const parsed = JSON.parse(m[1]); if (Array.isArray(parsed["@graph"])) { blocks.push(parsed, ...parsed["@graph"]); } else { blocks.push(parsed); }
   }
   return blocks;
 }

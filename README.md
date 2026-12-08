@@ -1,8 +1,8 @@
 # RunnerProof
 
-[![CI](https://github.com/sebastienborne42/runnerproof/actions/workflows/ci.yml/badge.svg)](https://github.com/sebastienborne42/runnerproof/actions/workflows/ci.yml)
+[![CI](https://github.com/oriancy/runnerproof/actions/workflows/ci.yml/badge.svg)](https://github.com/oriancy/runnerproof/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-1e3a5f.svg)](LICENSE)
-[![Release: v1.0.0](https://img.shields.io/badge/Release-v1.0.0-1e3a5f.svg)](https://github.com/sebastienborne42/runnerproof/releases/tag/v1.0.0)
+[![Release: v1.1.0](https://img.shields.io/badge/Release-v1.1.0-1e3a5f.svg)](https://github.com/oriancy/runnerproof/releases/tag/v1.1.0)
 [![Rules: 32 GHA](https://img.shields.io/badge/Rules-32%20GHA%20%2B%20IOCs-0f172a.svg)](https://runnerproof.oriancy.com/rules.html)
 [![Zero Telemetry](https://img.shields.io/badge/Egress-0%20bytes-brightgreen.svg)](https://runnerproof.oriancy.com/#scanner)
 [![Node.js >= 20](https://img.shields.io/badge/node-%3E%3D20-1f6f50.svg)](package.json)
@@ -29,7 +29,7 @@
 | Org SHA policy checklist, Renovate/Dependabot 7-day cooldown configs, 15 RFP answers & PR SARIF gate | — | — | Yes |
 | **Checkout (Polar.sh, one-time)** | [Launch Web Scanner](https://runnerproof.oriancy.com/) | [Buy Solo — $49](https://buy.polar.sh/polar_cl_R1Dv8vy1a8cYwpaF0p3oyocRHiqEk0jpfm6Cu1Jpv4n) | [Buy Team — $99](https://buy.polar.sh/polar_cl_0hOgebsvGIL4pPcvVWDS0m5LC7EIFxrVRcalc416Y0j) |
 
-- **Oriancy DevSecOps Quartet Bundle** ([StackGuard](https://github.com/sebastienborne42/stackguard) + [ComplyProof](https://github.com/sebastienborne42/complyproof) + RunnerProof + [LeastProof](https://github.com/sebastienborne42/leastproof)): [Solo `$139` (save `$47`)](https://buy.polar.sh/polar_cl_xiP6MgTNEa7FvtiUf53Vh8FB3UvMM1QYjR0mH0VbT6Y) · [Team `$249` (save `$147`)](https://buy.polar.sh/polar_cl_hnJpkutnVnBghDVEi8mMHl9kWItLkTCf6kN440UiWh1) · Instant Polar.sh MoR VAT invoice · **14-day money-back guarantee**.
+- **Oriancy DevSecOps Quartet Bundle** ([StackGuard](https://github.com/oriancy/stackguard) + [ComplyProof](https://github.com/oriancy/complyproof) + RunnerProof + [LeastProof](https://github.com/oriancy/leastproof)): [Solo `$139` (save `$47`)](https://buy.polar.sh/polar_cl_xiP6MgTNEa7FvtiUf53Vh8FB3UvMM1QYjR0mH0VbT6Y) · [Team `$249` (save `$147`)](https://buy.polar.sh/polar_cl_hnJpkutnVnBghDVEi8mMHl9kWItLkTCf6kN440UiWh1) · Instant Polar.sh MoR VAT invoice · **14-day money-back guarantee**.
 
 ---
 
@@ -44,7 +44,7 @@
 ## 10-Second CLI Quickstart (Node.js >= 20 · Zero Runtime Deps)
 
 ```bash
-git clone https://github.com/sebastienborne42/runnerproof.git
+git clone https://github.com/oriancy/runnerproof.git
 cd runnerproof
 npm ci && npm run build
 
@@ -66,7 +66,7 @@ Use the built-in `action.yml` in any workflow (Node 20 native, 0 external action
 
 ```yaml
 - name: RunnerProof GitHub Actions Security Audit
-  uses: sebastienborne42/runnerproof@v1 # pin to full 40-char commit SHA in production
+  uses: oriancy/runnerproof@v1 # pin to full 40-char commit SHA in production
   with:
     path: "."
     fail-on: "error"
@@ -79,7 +79,7 @@ Or enable shift-left scanning via `.pre-commit-config.yaml`:
 
 ```yaml
 repos:
-  - repo: https://github.com/sebastienborne42/runnerproof
+  - repo: https://github.com/oriancy/runnerproof
     rev: v1.0.0
     hooks:
       - id: runnerproof

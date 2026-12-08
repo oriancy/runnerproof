@@ -78,3 +78,13 @@ Website: https://runnerproof.oriancy.com/
 - [RunnerProof Complete Rules & Controls Hub](https://runnerproof.oriancy.com/rules.html): Searchable catalog with exact IDs, remediation, and compliance mappings
 - [RunnerProof vs zizmor & actionlint](https://runnerproof.oriancy.com/runnerproof-vs-zizmor-actionlint.html): Honest side-by-side technical & pricing comparison
 - [RSS 2.0 Feed](https://runnerproof.oriancy.com/rss.xml): Official updates and guides feed
+
+## Oriancy DevSecOps Quartet Bundle (v1.1.0)
+- **All 4 Zero-Upload Local Tools + Unified `ORIQ-*` License Key**:
+  - **ComplyProof** (`v1.0.1`, 84 AI detectors: 61 packages + 15 Docker images + 8 AI env vars) — `https://complyproof.oriancy.com/`
+  - **RunnerProof** (`v1.0.1`, 32 GitHub Actions rules `GHA001–GHA032`) — `https://runnerproof.oriancy.com/`
+  - **LeastProof** (`v1.0.1`, 36 AWS IAM & Terraform rules `IAM001–IAM018`, `TF001–TF018`) — `https://leastproof.oriancy.com/`
+  - **StackGuard** (`v0.3.1`, 74 static rules for MCP, n8n, Docker Compose, Caddy & Traefik) — `https://stackguard.oriancy.com/`
+- **Quartet Solo (Founding -20%)**: `$111.20` one-time with code `FOUNDING` (regular `$139`, 3 seats, 14-day money-back guarantee)
+- **Quartet Team**: `$249` one-time (15 seats, instant Polar.sh Merchant-of-Record VAT invoice)
+- **Direct `/go/*` Checkout Routes**: `/go/pro`, `/go/team` (or `/go/agency`), `/go/quartet` (applies `discount_code=FOUNDING`), `/go/quartet-team`, `/go/github`

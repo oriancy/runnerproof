@@ -195,3 +195,13 @@ Website: https://runnerproof.oriancy.com/
 - `GHA030` [governance-compliance/warning] **Deployment or release job missing GitHub environment protection gate** (CWE-269; SOC 2 CC8.1, ISO 27001 A.8.32) — Production/deploy/release jobs without an `environment:` declaration bypass GitHub required reviewers, wait timers, and environment-scoped secrets required for SOC 2 CC8.1 change-control evidence. Remediation: Attach `environment: production` (configured with required reviewers and protected branch deployment rules) to deployment and release jobs. Ref: https://runnerproof.oriancy.com/rules.html#GHA030
 - `GHA031` [governance-compliance/warning] **Release/publish workflow missing SLSA build provenance attestation** (CWE-345; SLSA v1.0, EU CRA Art. 14, SOC 2 CC8.1) — Workflows publishing releases, npm packages, or container images without `actions/attest-build-provenance` or Cosign/SLSA attestation lack verifiable supply-chain provenance for EU CRA & SLSA v1.0. Remediation: Add `actions/attest-build-provenance` (pinned to a 40-char SHA) with `attestations: write` and `id-token: write` scoped to the release job. Ref: https://runnerproof.oriancy.com/rules.html#GHA031
 - `GHA032` [governance-compliance/info] **Workflow missing concurrency group guard** (CWE-693; SOC 2 CC8.1, ISO 27001 A.8.32) — Without a `concurrency:` block, rapid commits or concurrent deployments can race against each other, corrupting deployment state and wasting runner minutes. Remediation: Add a `concurrency:` group (e.g., `group: ${{ github.workflow }}-${{ github.ref }}` with `cancel-in-progress: true` for PR/CI jobs and `false` for production deploys). Ref: https://runnerproof.oriancy.com/rules.html#GHA032
+
+## Oriancy DevSecOps Quartet Bundle (v1.1.0)
+- **All 4 Zero-Upload Local Tools + Unified `ORIQ-*` License Key**:
+  - **ComplyProof** (`v1.0.1`, 84 AI detectors: 61 packages + 15 Docker images + 8 AI env vars) — `https://complyproof.oriancy.com/`
+  - **RunnerProof** (`v1.0.1`, 32 GitHub Actions rules `GHA001–GHA032`) — `https://runnerproof.oriancy.com/`
+  - **LeastProof** (`v1.0.1`, 36 AWS IAM & Terraform rules `IAM001–IAM018`, `TF001–TF018`) — `https://leastproof.oriancy.com/`
+  - **StackGuard** (`v0.3.1`, 74 static rules for MCP, n8n, Docker Compose, Caddy & Traefik) — `https://stackguard.oriancy.com/`
+- **Quartet Solo (Founding -20%)**: `$111.20` one-time with code `FOUNDING` (regular `$139`, 3 seats, 14-day money-back guarantee)
+- **Quartet Team**: `$249` one-time (15 seats, instant Polar.sh Merchant-of-Record VAT invoice)
+- **Direct `/go/*` Checkout Routes**: `/go/pro`, `/go/team` (or `/go/agency`), `/go/quartet` (applies `discount_code=FOUNDING`), `/go/quartet-team`, `/go/github`

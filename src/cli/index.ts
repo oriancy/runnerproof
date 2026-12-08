@@ -163,7 +163,7 @@ function printHelp(): void {
 
 Usage:
   runnerproof-cli [target] [options]
-  runnerproof-cli activate <RNPR-LICENSE-KEY>
+  runnerproof-cli activate <RNPR-...|ORIQ-...>
 
 Options:
   --format <text|json|sarif|markdown|csv|pack>  Output format (sarif/markdown/csv/pack require Pro license)
@@ -173,7 +173,7 @@ Options:
   --resolve-remote                              Resolve unknown third-party action SHAs locally via git ls-remote
   --repos-dir                                   Audit multiple repositories under <target> (Team Pro)
   --fail-on <error|warning>                     Exit code 1 if findings match severity threshold
-  --license-key <RNPR-...>                      Polar.sh Pro license key (or set RUNNERPROOF_LICENSE_KEY)
+  --license-key <RNPR-...|ORIQ-...>             Polar.sh Pro or Quartet license key (or set RUNNERPROOF_LICENSE_KEY)
   --version                                     Print version
   --help                                        Show this help message
 `);
@@ -193,7 +193,7 @@ async function main(): Promise<void> {
   if (args[0] === "activate") {
     const key = args[1];
     if (!key) {
-      console.error("Usage: runnerproof-cli activate <RNPR-LICENSE-KEY>");
+      console.error("Usage: runnerproof-cli activate <RNPR-...|ORIQ-...>");
       process.exit(1);
     }
     const label = `${os.hostname()}-${os.platform()}`;
@@ -247,7 +247,7 @@ async function main(): Promise<void> {
     if (!ok) {
       console.error(
         "Pro license required for SARIF/Markdown/CSV/Pack exports, --fix auto-pinning, or --repos-dir org audits.\n" +
-          "Activate with: runnerproof-cli activate RNPR-... (or set RUNNERPROOF_LICENSE_KEY).\n" +
+          "Activate with: runnerproof-cli activate RNPR-... / ORIQ-... (or set RUNNERPROOF_LICENSE_KEY).\n" +
           "Get a one-time license at https://runnerproof.oriancy.com/",
       );
       process.exit(2);

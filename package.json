@@ -1,6 +1,6 @@
 {
   "name": "@oriancy/runnerproof",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "100% local, zero-telemetry GitHub Actions supply-chain security auditor, SHA auto-pinner, IOC retro-scanner (CVE-2025-30066 / GhostAction / Shai-Hulud), SARIF 2.1.0 & SOC 2 CC8.1 / SLSA / EU CRA Art. 14 evidence kit.",
   "license": "MIT",
   "homepage": "https://runnerproof.oriancy.com/",
@@ -28,12 +28,17 @@
     "build:action": "esbuild src/action/index.ts --bundle --minify --main-fields=module,main --outfile=dist/action.js --format=cjs --platform=node --target=node20",
     "build:web": "esbuild src/web/browserScanner.ts --bundle --minify --main-fields=browser,module,main --outfile=site/runnerproof-bundle.js --format=iife --global-name=RunnerProofScanner --platform=browser --target=es2020",
     "build": "npm run build:core && npm run build:cli && npm run build:action && npm run build:web",
-    "test": "npm run build && node --test tests/*.test.mjs"
+    "test": "npm run build && node --test tests/*.test.mjs",
+    "build:pack": "node scripts/build-pro-pack.mjs"
   },
   "devDependencies": {
     "@types/node": "^22.10.0",
     "esbuild": "^0.25.0",
     "typescript": "^5.7.3",
     "yaml": "^2.7.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/oriancy/runnerproof"
   }
 }

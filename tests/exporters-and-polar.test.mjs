@@ -126,8 +126,9 @@ describe("Exporters — SARIF 2.1.0, Markdown Dossier, CSV Anti-Injection & SHA-
 });
 
 describe("Polar.sh License Validation (Mocked, Zero Backend)", () => {
-  it("validates RNPR-* key format and rejects invalid prefix", async () => {
+  it("validates RNPR-* and ORIQ-* key format and rejects invalid prefix", async () => {
     assert.equal(isValidKeyFormat("RNPR-ABCD-1234-EFGH"), true);
+    assert.equal(isValidKeyFormat("ORIQ-ABCD-1234-EFGH"), true);
     assert.equal(isValidKeyFormat("STKG-ABCD-1234-EFGH"), false);
 
     const res = await validatePolarLicense("BAD-KEY", undefined, async () => {
@@ -135,6 +136,28 @@ describe("Polar.sh License Validation (Mocked, Zero Backend)", () => {
     });
     assert.equal(res.valid, false);
     assert.equal(res.statusCode, 400);
+
+    const quartetRes = await validatePolarLicense("ORIQ-QUARTET-9999-XXXX", undefined, async (_url, init) => {
+      const parsed = JSON.parse(init.body);
+      assert.equal(parsed.key, "ORIQ-QUARTET-9999-XXXX");
+      assert.equal(parsed.organization_id, POLAR_ORGANIZATION_ID);
+      return {
+        ok: true,
+        status: 200,
+        async json() {
+          return { status: "granted", expires_at: null };
+        },
+      };
+    });
+    assert.equal(quartetRes.valid, true);
+    const quartetAct = await activatePolarLicense("ORIQ-QUARTET-9999-XXXX", "ci-runner", async () => ({
+      ok: true,
+      status: 200,
+      async json() {
+        return { id: "act_oriq_rp", license_key: { status: "granted", expires_at: null } };
+      },
+    }));
+    assert.equal(quartetAct.activationId, "act_oriq_rp");
   });
 
   it("validates active RNPR-* license against Polar Customer Portal endpoint", async () => {

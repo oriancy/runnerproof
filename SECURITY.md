@@ -20,7 +20,7 @@ RunnerProof is engineered as a **100% local, zero-telemetry static analyzer** (3
 
 Please **do not** open a public GitHub issue for security vulnerabilities.
 
-1. Use **GitHub Private Vulnerability Reporting** (*Security → Advisories → Report a vulnerability*) on `sebastienborne42/runnerproof`, **or**
+1. Use **GitHub Private Vulnerability Reporting** (*Security → Advisories → Report a vulnerability*) on `oriancy/runnerproof`, **or**
 2. Email **support@oriancy.com** with subject `[SECURITY] RunnerProof: <short summary>`.
 
 Include:
