@@ -1,0 +1,370 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>GitHub Actions OIDC Hardening Guide: Stop Token &amp; Cloud Key Leaks (2026) | RunnerProof</title>
+    <meta name="description" content="Eliminate static AWS/GCP/Azure keys and top-level id-token: write risks in GitHub Actions. Enforce GHA017, GHA022, GHA023, and 40-char SHA pinning locally with RunnerProof v1.1.0." />
+    <link rel="canonical" href="https://runnerproof.oriancy.com/guides/github-actions-oidc-hardening.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="RunnerProof" />
+    <meta property="og:url" content="https://runnerproof.oriancy.com/guides/github-actions-oidc-hardening.html" />
+    <meta property="og:title" content="GitHub Actions OIDC Hardening Guide (2026) | RunnerProof" />
+    <meta property="og:description" content="Audit and harden GitHub Actions OIDC permissions (GHA017, GHA022, GHA023) and 40-char SHA pinning locally with RunnerProof v1.1.0." />
+    <meta property="og:image" content="https://runnerproof.oriancy.com/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="GitHub Actions OIDC Hardening Guide (2026) | RunnerProof" />
+    <meta name="twitter:description" content="Eliminate static cloud secrets and over-scoped id-token: write grants in GitHub Actions with RunnerProof v1.1.0." />
+    <meta name="twitter:image" content="https://runnerproof.oriancy.com/og.png" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="stylesheet" href="/styles.css" />
+    <style>
+      .answer-capsule { border-left:4px solid #141413; padding:14px 18px; background:var(--surface,#fff); border-radius:0 8px 8px 0; margin:16px 0 22px; font-size:0.98rem; line-height:1.58; }
+      .meta-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:10px; margin:16px 0 24px; }
+      .meta-box { border:1px solid var(--border,#e5e7eb); border-radius:8px; padding:11px 13px; background:var(--surface,#fff); }
+      .meta-label { font-size:0.74rem; text-transform:uppercase; letter-spacing:0.04em; color:var(--ink-muted,#4b5563); display:block; margin-bottom:4px; }
+      .meta-val { font-weight:600; font-size:0.92rem; color:var(--ink,#111827); word-break:break-word; }
+      .diff-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:16px; margin:18px 0 26px; }
+      .code-card { border:1px solid var(--border,#e5e7eb); border-radius:10px; overflow:hidden; background:var(--surface,#fff); }
+      .code-card-head { padding:9px 14px; font-size:0.82rem; font-weight:700; border-bottom:1px solid var(--border,#e5e7eb); display:flex; justify-content:space-between; align-items:center; gap:8px; }
+      .code-card-bad .code-card-head { background:#fef2f2; color:#991b1b; }
+      .code-card-good .code-card-head { background:#ecfdf5; color:#065f46; }
+      .code-card pre { margin:0; padding:14px; overflow-x:auto; font-size:0.83rem; line-height:1.5; background:#141413; color:#f7f5f0; }
+      .cli-box { background:#141413; color:#f7f5f0; padding:14px 16px; border-radius:10px; overflow-x:auto; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:0.84rem; line-height:1.55; margin:12px 0 20px; }
+      .table-wrap { overflow-x:auto; margin:16px 0 24px; }
+      .vs-table { width:100%; border-collapse:collapse; background:var(--surface,#fff); border:1px solid var(--border,#e5e7eb); border-radius:10px; overflow:hidden; font-size:0.9rem; }
+      .vs-table th, .vs-table td { padding:10px 12px; border-bottom:1px solid var(--border,#e5e7eb); text-align:left; vertical-align:top; }
+      .vs-table th { background:var(--bg,#f3f4f6); font-weight:700; }
+      .pro-strip { border:1px solid var(--border,#d1d5db); border-radius:12px; padding:18px 20px; background:var(--surface,#fff); margin:28px 0; display:flex; flex-wrap:wrap; gap:14px; align-items:center; justify-content:space-between; }
+      .cta-row { display:flex; flex-wrap:wrap; gap:10px; margin:16px 0 24px; }
+      .faq-list { display:grid; gap:12px; margin:16px 0 26px; }
+      .faq-item { border:1px solid var(--border,#e5e7eb); border-radius:10px; padding:14px 16px; background:var(--surface,#fff); }
+      .faq-item h3 { margin:0 0 6px; font-size:1rem; }
+      .faq-item p { margin:0; font-size:0.93rem; line-height:1.55; color:var(--ink-muted,#374151); }
+    </style>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "GitHub Actions OIDC Hardening Guide: Stop Token & Cloud Key Leaks (2026)",
+      "description": "How to replace long-lived AWS/GCP/Azure keys with tightly scoped GitHub Actions OIDC tokens, restrict id-token: write to deploy jobs, and enforce GHA001/GHA017/GHA022/GHA023 locally using RunnerProof v1.1.0.",
+      "url": "https://runnerproof.oriancy.com/guides/github-actions-oidc-hardening.html",
+      "datePublished": "2026-12-08",
+      "dateModified": "2026-12-08",
+      "author": {
+        "@type": "Organization",
+        "@id": "https://oriancy.com/#organization",
+        "name": "Oriancy",
+        "url": "https://oriancy.com/",
+        "logo": "https://oriancy.com/og.png"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "@id": "https://oriancy.com/#organization",
+        "name": "Oriancy",
+        "url": "https://oriancy.com/",
+        "logo": "https://oriancy.com/og.png"
+      }
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "RunnerProof",
+      "applicationCategory": "DeveloperApplication",
+      "operatingSystem": "Linux, macOS, Windows, Web",
+      "softwareVersion": "1.1.0",
+      "url": "https://runnerproof.oriancy.com/",
+      "offers": {
+        "@type": "Offer",
+        "price": "49",
+        "priceCurrency": "USD",
+        "url": "https://runnerproof.oriancy.com/go/pro"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://runnerproof.oriancy.com/" },
+        { "@type": "ListItem", "position": 2, "name": "GitHub Actions OIDC Hardening", "item": "https://runnerproof.oriancy.com/guides/github-actions-oidc-hardening.html" }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Why is granting id-token: write at the workflow top-level dangerous?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Top-level id-token: write gives every job in the workflow — including untrusted lint, build, and test jobs running third-party npm or PyPI scripts — permission to request an OIDC JWT and assume your cloud deploy role. RunnerProof flags this with GHA022."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does RunnerProof detect long-lived AWS_SECRET_ACCESS_KEY usage in workflows?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Rule GHA023 flags static long-lived cloud credentials (AWS_ACCESS_KEY_ID, AWS_SECRET_ACCESS_KEY, GOOGLE_APPLICATION_CREDENTIALS, AZURE_CREDENTIALS) in GitHub Actions workflows so teams can migrate cleanly to short-lived OIDC federation."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I also verify the AWS IAM trust policy side of GitHub Actions OIDC?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Hardening workflow YAML is half the defense. Pair RunnerProof (GHA022/GHA023) with LeastProof rule IAM006 to guarantee your AWS IAM trust policy constrains the sub claim to an exact repo and protected branch/environment."
+          }
+        }
+      ]
+    }
+  ]
+}
+    </script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="/">
+          <img src="/favicon.svg" alt="RunnerProof logo" width="28" height="28" />
+          <span>RunnerProof</span>
+        </a>
+        <nav class="top-nav" aria-label="Primary">
+          <a href="/#scanner">Scanner</a>
+          <a href="/rules.html">32 Rules</a>
+          <a href="/runnerproof-vs-zizmor-actionlint.html">vs zizmor &amp; actionlint</a>
+          <a href="/github-actions-sha-pinning-checker.html">SHA &amp; IOCs</a>
+          <a href="/pull-request-target-rce-checker.html">PR Target RCE</a>
+          <a href="/eu-cra-cicd-compliance-2026.html">EU CRA / SOC 2</a>
+          <a href="/#pricing">Pricing</a>
+          <a href="https://github.com/oriancy/runnerproof" target="_blank" rel="noopener">GitHub (MIT)</a>
+        </nav>
+        <a class="header-pro-cta" href="/go/pro" rel="noopener">Pro $49</a>
+      </div>
+    </header>
+
+    <main class="wrap" style="padding-top:28px;padding-bottom:48px;">
+      <nav aria-label="Breadcrumb" style="font-size:0.85rem;color:var(--ink-muted,#4b5563);margin-bottom:12px;">
+        <a href="/">Home</a> &rsaquo; <a href="/rules.html">32 Rules &amp; Guides</a> &rsaquo; <span>GitHub Actions OIDC Hardening</span>
+      </nav>
+
+      <p style="font-size:0.82rem;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:var(--ink-muted,#4b5563);margin:0 0 8px;">BOFU Hardening Guide · GitHub Actions OIDC · RunnerProof v1.1.0</p>
+      <h1>GitHub Actions OIDC Hardening: Eliminate Static Cloud Keys &amp; Over-Scoped Tokens</h1>
+
+      <div class="answer-capsule">
+        <strong>Direct answer:</strong> Migrating from static <code>AWS_SECRET_ACCESS_KEY</code> secrets to GitHub Actions OIDC still leaves production exposed if you put <code>id-token: write</code> at workflow top-level or leave third-party actions unpinned. Run <code>npx runnerproof@1.1.0 . --fail-on error</code> offline to catch <code>GHA022</code> (global OIDC), <code>GHA023</code> (static cloud keys), <code>GHA017</code> (missing top-level <code>permissions: {}</code>), and <code>GHA001</code> (unpinned actions) before merge.
+      </div>
+
+      <div class="meta-grid">
+        <div class="meta-box"><span class="meta-label">Core Rules</span><span class="meta-val">GHA001 · GHA017 · GHA022 · GHA023</span></div>
+        <div class="meta-box"><span class="meta-label">CLI Command</span><span class="meta-val">npx runnerproof@1.1.0</span></div>
+        <div class="meta-box"><span class="meta-label">GitHub Action</span><span class="meta-val">oriancy/runnerproof@v1</span></div>
+        <div class="meta-box"><span class="meta-label">SOC 2 / CRA</span><span class="meta-val">CC6.1 · CC8.1 · SLSA L2</span></div>
+      </div>
+
+      <div class="cta-row">
+        <a class="btn btn-primary" href="/go/pro" rel="noopener">Unlock RunnerProof Pro — $49 One-Time</a>
+        <a class="btn btn-secondary" href="/go/team" rel="noopener">Team Multi-Repo Pack — $99</a>
+        <a class="btn btn-secondary" href="/#scanner">Paste Workflow in Browser (0 Upload)</a>
+      </div>
+
+      <h2>1. Vulnerable vs. Hardened OIDC Workflow YAML</h2>
+      <div class="diff-grid">
+        <div class="code-card code-card-bad">
+          <div class="code-card-head"><span>Vulnerable (Fails GHA001, GHA022, GHA023)</span><span>Blast Radius: All Jobs</span></div>
+          <pre><code>permissions:
+  contents: write
+  id-token: write          # GHA022: exposed to build/test jobs!
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4   # GHA001: floating tag
+      - run: npm test               # untrusted dep can mint OIDC JWT
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}     # GHA023
+          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}</code></pre>
+        </div>
+        <div class="code-card code-card-good">
+          <div class="code-card-head"><span>Hardened Least-Privilege OIDC</span><span>0 Findings</span></div>
+          <pre><code>permissions: {}            # Top-level deny-all (satisfies GHA017)
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - run: npm test
+  deploy:
+    needs: test
+    environment: production
+    runs-on: ubuntu-latest
+    permissions:
+      id-token: write      # Scoped ONLY to protected deploy job
+      contents: read
+    steps:
+      - uses: aws-actions/configure-aws-credentials@e3dd6a429d7300a6a4c196c26e071d4db1c3be66 # v4.0.2
+        with:
+          role-to-assume: arn:aws:iam::123456789012:role/gha-prod-deploy
+          aws-region: eu-west-1</code></pre>
+        </div>
+      </div>
+
+      <h2>2. Audit &amp; Auto-Pin Locally With <code>npx runnerproof@1.1.0</code></h2>
+      <pre class="cli-box"><code># 1. Audit all .github/workflows/*.yml offline (MIT free tier, 32 rules)
+npx runnerproof@1.1.0 . --fail-on error
+
+# 2. Preview exact 40-char SHA pinning &amp; permission hardening diffs (Pro)
+npx runnerproof@1.1.0 . --fix --dry-run --license-key "$RUNNERPROOF_LICENSE_KEY"
+
+# 3. Export GitHub Code Scanning SARIF 2.1.0 + SOC 2 CC8.1 Evidence Pack (Pro)
+npx runnerproof@1.1.0 . --format pack --out ./runnerproof-pack \
+  --license-key "$RUNNERPROOF_LICENSE_KEY"</code></pre>
+
+      <h2>3. Enforce OIDC &amp; SHA Pinning in CI With <code>oriancy/runnerproof@v1</code></h2>
+      <pre class="cli-box"><code>name: RunnerProof Workflow Supply-Chain Gate
+on:
+  pull_request:
+    paths: [".github/workflows/**"]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+  security-events: write
+
+jobs:
+  audit-workflows:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+
+      - name: Audit GitHub Actions OIDC, Permissions &amp; SHA Pins
+        uses: oriancy/runnerproof@v1 # pin to full 40-char commit SHA in production
+        with:
+          path: ".github/workflows"
+          fail-on: "error"
+          format: "sarif"
+          sarif-file: "runnerproof.sarif"
+          license-key: ${{ secrets.RUNNERPROOF_LICENSE_KEY }}
+
+      - name: Upload SARIF to GitHub Security Tab
+        if: always()
+        uses: github/codeql-action/upload-sarif@ff0a06e83cb2de871e5a09832bc6a81e7276941f # v3.28.11
+        with:
+          sarif_file: runnerproof.sarif</code></pre>
+
+      <h2>4. Key RunnerProof Rules Protecting Your OIDC Surface</h2>
+      <div class="table-wrap">
+        <table class="vs-table">
+          <thead>
+            <tr>
+              <th>Rule</th>
+              <th>What It Catches</th>
+              <th>Why It Matters for OIDC</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><a href="/rules/gha022.html"><code>GHA022</code></a></td>
+              <td><code>id-token: write</code> declared at workflow top level</td>
+              <td>Prevents test/lint jobs or compromised npm scripts from minting cloud OIDC JWTs</td>
+            </tr>
+            <tr>
+              <td><a href="/rules/gha023.html"><code>GHA023</code></a></td>
+              <td>Static <code>AWS_SECRET_ACCESS_KEY</code> / GCP / Azure keys in CI</td>
+              <td>Eliminates non-expiring credentials targeted in CVE-2025-30066 runner memory dumps</td>
+            </tr>
+            <tr>
+              <td><a href="/rules/gha017.html"><code>GHA017</code></a></td>
+              <td>Missing explicit top-level <code>permissions</code> block</td>
+              <td>Stops legacy org defaults from granting <code>write-all</code> to <code>GITHUB_TOKEN</code></td>
+            </tr>
+            <tr>
+              <td><a href="/rules/gha001.html"><code>GHA001</code></a></td>
+              <td>Third-party action pinned to mutable tag (<code>@v4</code>) instead of 40-char SHA</td>
+              <td>Stops tag-hijack supply-chain attacks inside OIDC-privileged deploy jobs</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="pro-strip">
+        <div>
+          <strong>Auto-Fix Workflow Pins &amp; Export SARIF + SOC 2 Packs — One-Time License</strong>
+          <p style="margin:4px 0 0;font-size:0.9rem;color:var(--ink-muted,#4b5563);">Zero GitHub App OAuth · Zero per-seat subscription · Instant Polar.sh VAT invoice · 14-day refund guarantee.</p>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;">
+          <a class="btn btn-primary" href="/go/pro" rel="noopener">Solo Pro — $49</a>
+          <a class="btn btn-secondary" href="/go/team" rel="noopener">Team Multi-Repo — $99</a>
+          <a class="btn btn-secondary" href="/go/quartet" rel="noopener">All 4 CLIs Quartet — $111.20 (-20%)</a>
+        </div>
+      </div>
+
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq-list">
+        <div class="faq-item">
+          <h3>Why is top-level <code>id-token: write</code> dangerous?</h3>
+          <p>Every job in that workflow inherits the ability to call the GitHub OIDC endpoint and request a signed JWT. Restrict <code>id-token: write</code> to the single deploy job gated by a protected GitHub Environment.</p>
+        </div>
+        <div class="faq-item">
+          <h3>How do we lock down the AWS IAM role trust policy on the cloud side?</h3>
+          <p>Never allow wildcard <code>repo:org/*</code> in the OIDC <code>sub</code> condition. Scan your Terraform and IAM JSON locally with <a href="https://leastproof.oriancy.com/guides/aws-iam-least-privilege-ci-gate.html">LeastProof (rule IAM006)</a> to enforce strict repository and environment claims.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Can RunnerProof auto-pin third-party actions to 40-char SHAs offline?</h3>
+          <p>Yes. RunnerProof Pro includes <code>--fix</code> (and <code>--resolve-remote</code> using local <code>git ls-remote</code>) to rewrite mutable tags into immutable 40-char commit SHAs with readable version comments.</p>
+        </div>
+      </div>
+
+      <p style="font-size:0.92rem;color:var(--ink-muted,#4b5563);">
+        Related guide: <a href="/guides/prevent-pull-request-target-pwn-requests.html">Preventing pull_request_target &amp; workflow_run Pwn Requests in GitHub Actions &rarr;</a>
+      </p>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <div class="footer-row" style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;align-items:center;">
+          <div>
+            © 2026 <a href="https://oriancy.com/">Oriancy</a> · <a href="https://oriancy.com/legal.html">Legal notice</a> · <a href="mailto:support@oriancy.com">support@oriancy.com</a>
+          </div>
+          <div class="footer-links">
+            <a href="/rules.html">32 Rules Hub</a>
+            <a href="/guides/github-actions-oidc-hardening.html">OIDC Hardening Guide</a>
+            <a href="/guides/prevent-pull-request-target-pwn-requests.html">Pwn Request Guide</a>
+            <a href="/runnerproof-vs-zizmor-actionlint.html">vs zizmor &amp; actionlint</a>
+            <a href="/github-actions-sha-pinning-checker.html">SHA Pinner</a>
+            <a href="/privacy.html">Privacy</a>
+            <a href="/support.html">Support</a>
+            <a href="/rss.xml">RSS</a>
+            <a href="/llms.txt">llms.txt</a>
+          </div>
+        </div>
+        <div class="oriancy-suite-bridge" style="margin-top:18px;padding-top:14px;border-top:1px solid var(--border,#e5e7eb);font-size:0.86rem;color:var(--ink-muted,#4b5563);display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;">
+          <strong>Oriancy Suite:</strong>
+          <a href="https://oriancy.com/">Oriancy Hub</a>
+          <a href="https://stackguard.oriancy.com/">StackGuard</a>
+          <a href="https://complyproof.oriancy.com/">ComplyProof</a>
+          <a href="https://runnerproof.oriancy.com/">RunnerProof</a>
+          <a href="https://leastproof.oriancy.com/">LeastProof</a>
+          <a href="https://freshguard.oriancy.com/">FreshGuard (Confluence)</a>
+          <a href="https://dutyproof.oriancy.com/">DutyProof (Jira SoD)</a>
+          <a href="https://incidentproof.oriancy.com/">IncidentProof (JSM DORA)</a>
+          <a href="https://stackblueprint.oriancy.com/">StackBlueprint (n8n)</a>
+          <a href="https://ledgerandlaw.oriancy.com/">Ledger &amp; Law</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
