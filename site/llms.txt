@@ -5,12 +5,25 @@
 Publisher: Oriancy, independent software studio based in France (statutory identity: https://oriancy.com/legal.html).
 Contact: support@oriancy.com
 Website: https://runnerproof.oriancy.com/
+Repository: https://github.com/oriancy/runnerproof
+
+## Installation & Quickstart (Zero-Egress)
+
+- **npx (Node.js >= 20, zero runtime deps):** `npx runnerproof@1.1.0 .` (or `npx runnerproof@1.1.0 . --dry-run`)
+- **Homebrew (macOS / Linux):** `brew install oriancy/tap/runnerproof`
+- **GitHub Action (Node 20 native):** `uses: oriancy/runnerproof@v1` (pin to full 40-char commit SHA in production)
+- **Browser Scanner (0 bytes uploaded, 0 OAuth):** https://runnerproof.oriancy.com/
 
 ## Zero-Upload Architecture & Privacy Guarantee
 
 - Browser audits execute 100% client-side in `runnerproof-bundle.js`: **0 bytes uploaded**, **0 outbound network requests during scanning**, **0 GitHub App OAuth tokens required**.
 - Local CLI (`runnerproof-cli`) runs on Node.js >= 20 with zero runtime npm dependencies (`npm audit --omit=dev` = 0 vulnerabilities).
 - Optional Pro license keys (`RNPR-*`) validate directly against Polar.sh's public Customer Portal API (`POST https://api.polar.sh/v1/customer-portal/license-keys/validate`) with a 14-day offline grace cache. Workflow YAML never leaves your machine.
+
+## Engineering Guides (BOFU Playbooks)
+
+- [GitHub Actions OIDC Hardening Guide: Stop Token & Cloud Key Leaks (2026)](https://runnerproof.oriancy.com/guides/github-actions-oidc-hardening.html): Eliminate static cloud keys (`GHA023`), restrict `id-token: write` (`GHA022`), and lock down OIDC trust policies.
+- [Prevent `pull_request_target` Pwn Requests & Script Injection (2026)](https://runnerproof.oriancy.com/guides/prevent-pull-request-target-pwn-requests.html): Stop untrusted PR checkout RCE (`GHA011`) and `${{ github.event.* }}` shell injection (`GHA013`) locally in CI.
 
 ## Key Pages
 
@@ -28,9 +41,9 @@ Website: https://runnerproof.oriancy.com/
 
 ## Transparent Pricing (One-Time via Polar.sh — No Subscription)
 
-- **Free Browser Auditor ($0)**: All 32 deterministic rules (`GHA001–GHA032`), 2025–2026 IOC scanner, blast-radius matrix, offline YAML hardening diff, and SHA-256 JSON summary export. Zero login, zero email gate.
-- **RunnerProof Pro — Solo CI/CD Auditor & CLI ($49 one-time)**: https://buy.polar.sh/polar_cl_R1Dv8vy1a8cYwpaF0p3oyocRHiqEk0jpfm6Cu1Jpv4n — 3 machine activations (`RNPR-*`), downloadable zero-dep `runnerproof-cli`, local exact SHA auto-pinner (`--fix --resolve-remote` via `git ls-remote`), SARIF 2.1.0 export, Auditor Markdown & anti-injection CSV dossiers, and `MANIFEST.sha256` seals.
-- **RunnerProof Team — Org CI/CD Auditor & CRA/SOC 2 Pack ($99 one-time)**: https://buy.polar.sh/polar_cl_0hOgebsvGIL4pPcvVWDS0m5LC7EIFxrVRcalc416Y0j — 15 machine activations across workstations & CI runners, multi-repo `--repos-dir` org audits, GitHub Org SHA policy checklist, Renovate/Dependabot 7-day anti-worm cooldown configs, SOC 2 CC8.1 / EU CRA Art. 14 crosswalk, RFP security answers, and SARIF PR Gate workflow.
+- **Free Browser Auditor & MIT CLI ($0)**: https://runnerproof.oriancy.com/ — All 32 deterministic rules (`GHA001–GHA032`), `npx runnerproof@1.1.0 .`, 2025–2026 IOC scanner, blast-radius matrix, offline YAML hardening diff, and SHA-256 JSON summary export. Zero login, zero email gate.
+- **RunnerProof Pro — Solo CI/CD Auditor & CLI ($49 one-time)**: https://runnerproof.oriancy.com/go/pro (Polar checkout: https://buy.polar.sh/polar_cl_R1Dv8vy1a8cYwpaF0p3oyocRHiqEk0jpfm6Cu1Jpv4n) — 3 machine activations (`RNPR-*`), downloadable zero-dep `runnerproof-cli`, local exact SHA auto-pinner (`--fix --resolve-remote` via `git ls-remote`), SARIF 2.1.0 export, Auditor Markdown & anti-injection CSV dossiers, and `MANIFEST.sha256` seals.
+- **RunnerProof Team — Org CI/CD Auditor & CRA/SOC 2 Pack ($99 one-time)**: https://runnerproof.oriancy.com/go/team (Polar checkout: https://buy.polar.sh/polar_cl_0hOgebsvGIL4pPcvVWDS0m5LC7EIFxrVRcalc416Y0j) — 15 machine activations across workstations & CI runners, multi-repo `--repos-dir` org audits, GitHub Org SHA policy checklist, Renovate/Dependabot 7-day anti-worm cooldown configs, SOC 2 CC8.1 / EU CRA Art. 14 crosswalk, RFP security answers, and SARIF PR Gate workflow.
 
 ## Honest Comparison vs FOSS & Enterprise Tools
 
@@ -75,16 +88,16 @@ Website: https://runnerproof.oriancy.com/
 ## Full Reference, Rule Hub & Comparisons
 
 - [Complete Full-Text Reference (llms-full.txt)](https://runnerproof.oriancy.com/llms-full.txt): Full compiled documentation, rules, and structured summaries for AI coding agents
-- [RunnerProof Complete Rules & Controls Hub](https://runnerproof.oriancy.com/rules.html): Searchable catalog with exact IDs, remediation, and compliance mappings
+- [RunnerProof Complete Rules & Controls Hub](https://runnerproof.oriancy.com/rules.html): Searchable catalog of all 32 rules (`GHA001–GHA032`) with remediation and compliance mappings — individual rule pages at `https://runnerproof.oriancy.com/rules/gha001.html` through `gha032.html` (e.g. [GHA001](https://runnerproof.oriancy.com/rules/gha001.html), [GHA007](https://runnerproof.oriancy.com/rules/gha007.html), [GHA011](https://runnerproof.oriancy.com/rules/gha011.html), [GHA013](https://runnerproof.oriancy.com/rules/gha013.html), [GHA017](https://runnerproof.oriancy.com/rules/gha017.html))
 - [RunnerProof vs zizmor & actionlint](https://runnerproof.oriancy.com/runnerproof-vs-zizmor-actionlint.html): Honest side-by-side technical & pricing comparison
 - [RSS 2.0 Feed](https://runnerproof.oriancy.com/rss.xml): Official updates and guides feed
 
 ## Oriancy DevSecOps Quartet Bundle (v1.1.0)
 - **All 4 Zero-Upload Local Tools + Unified `ORIQ-*` License Key**:
-  - **ComplyProof** (`v1.0.1`, 84 AI detectors: 61 packages + 15 Docker images + 8 AI env vars) — `https://complyproof.oriancy.com/`
-  - **RunnerProof** (`v1.0.1`, 32 GitHub Actions rules `GHA001–GHA032`) — `https://runnerproof.oriancy.com/`
-  - **LeastProof** (`v1.0.1`, 36 AWS IAM & Terraform rules `IAM001–IAM018`, `TF001–TF018`) — `https://leastproof.oriancy.com/`
-  - **StackGuard** (`v0.3.1`, 74 static rules for MCP, n8n, Docker Compose, Caddy & Traefik) — `https://stackguard.oriancy.com/`
-- **Quartet Solo (Founding -20%)**: `$111.20` one-time with code `FOUNDING` (regular `$139`, 3 seats, 14-day money-back guarantee)
-- **Quartet Team**: `$249` one-time (15 seats, instant Polar.sh Merchant-of-Record VAT invoice)
-- **Direct `/go/*` Checkout Routes**: `/go/pro`, `/go/team` (or `/go/agency`), `/go/quartet` (applies `discount_code=FOUNDING`), `/go/quartet-team`, `/go/github`
+  - **ComplyProof** (`v1.1.0`, 84 AI detectors: 61 packages + 15 Docker images + 8 AI env vars) — https://complyproof.oriancy.com/
+  - **RunnerProof** (`v1.1.0`, 32 GitHub Actions rules `GHA001–GHA032`) — https://runnerproof.oriancy.com/
+  - **LeastProof** (`v1.1.0`, 36 AWS IAM & Terraform rules `IAM001–IAM018`, `TF001–TF018`) — https://leastproof.oriancy.com/
+  - **StackGuard** (`v0.3.1`, 74 static rules for MCP, n8n, Docker Compose, Caddy & Traefik) — https://stackguard.oriancy.com/
+- **Quartet Solo (Founding -20%)**: `$111.20` one-time with code `FOUNDING` (regular `$139`, 3 seats, 14-day money-back guarantee) — https://runnerproof.oriancy.com/go/quartet
+- **Quartet Team**: `$249` one-time (15 seats, instant Polar.sh Merchant-of-Record VAT invoice) — https://runnerproof.oriancy.com/go/quartet-team
+- **Direct `/go/*` Checkout Routes**: https://runnerproof.oriancy.com/go/pro · https://runnerproof.oriancy.com/go/team · https://runnerproof.oriancy.com/go/quartet · https://runnerproof.oriancy.com/go/quartet-team · https://runnerproof.oriancy.com/go/github

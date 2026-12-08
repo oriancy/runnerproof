@@ -37,3 +37,4 @@ User-agent: Bingbot
 Allow: /
 
 Sitemap: https://runnerproof.oriancy.com/sitemap.xml
+# AI Search & LLM Discovery: https://runnerproof.oriancy.com/llms.txt

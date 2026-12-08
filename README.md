@@ -1,6 +1,7 @@
 # RunnerProof
 
 [![CI](https://github.com/oriancy/runnerproof/actions/workflows/ci.yml/badge.svg)](https://github.com/oriancy/runnerproof/actions/workflows/ci.yml)
+[![npm](https://img.shields.io/npm/v/runnerproof.svg)](https://www.npmjs.com/package/runnerproof)
 [![License: MIT](https://img.shields.io/badge/License-MIT-1e3a5f.svg)](LICENSE)
 [![Release: v1.1.0](https://img.shields.io/badge/Release-v1.1.0-1e3a5f.svg)](https://github.com/oriancy/runnerproof/releases/tag/v1.1.0)
 [![Rules: 32 GHA](https://img.shields.io/badge/Rules-32%20GHA%20%2B%20IOCs-0f172a.svg)](https://runnerproof.oriancy.com/rules.html)
@@ -44,21 +45,15 @@
 ## 10-Second CLI Quickstart (Node.js >= 20 · Zero Runtime Deps)
 
 ```bash
-git clone https://github.com/oriancy/runnerproof.git
-cd runnerproof
-npm ci && npm run build
-
-# Audit all .github/workflows/*.yml locally
-node dist/cli.js .
+# Audit all .github/workflows/*.yml locally (0 bytes uploaded)
+npx runnerproof@1.1.0 .
 
 # Preview offline hardened YAML diff (SHA pins + least-privilege permissions)
-node dist/cli.js . --dry-run
+npx runnerproof@1.1.0 . --dry-run
 
-# Verify typecheck, full test suite, and zero prod vulnerabilities
-npm run typecheck && npm test && npm audit --omit=dev
+# Or install globally via Homebrew (macOS / Linux)
+brew install oriancy/tap/runnerproof
 ```
-
-With an optional Pro / Team license (`RNPR-*`):
 
 ### GitHub Action & `pre-commit`
 
@@ -80,24 +75,35 @@ Or enable shift-left scanning via `.pre-commit-config.yaml`:
 ```yaml
 repos:
   - repo: https://github.com/oriancy/runnerproof
-    rev: v1.0.0
+    rev: v1.1.0
     hooks:
       - id: runnerproof
 ```
 
+### Pro / Team License Commands (`RNPR-*` / `ORIQ-*`)
+
 ```bash
 # Activate license key locally (14-day offline grace cache)
-node dist/cli.js activate RNPR-XXXX-XXXX-XXXX
+npx runnerproof@1.1.0 activate RNPR-XXXX-XXXX-XXXX
 
 # Auto-pin public & private third-party actions via local git ls-remote
-node dist/cli.js . --fix --resolve-remote
+npx runnerproof@1.1.0 . --fix --resolve-remote
 
 # Export SARIF 2.1.0 for GitHub Code Scanning
-node dist/cli.js . --format sarif --out runnerproof.sarif --fail-on error
+npx runnerproof@1.1.0 . --format sarif --out runnerproof.sarif --fail-on error
 
 # Export tamper-evident Auditor Evidence Pack (Markdown + CSV + SARIF + JSON + MANIFEST.sha256)
-node dist/cli.js . --format pack --out ./auditor-evidence
+npx runnerproof@1.1.0 . --format pack --out ./auditor-evidence
 ```
+
+---
+
+## Engineering Guides & Live Documentation
+
+- [RunnerProof Live 0-Upload Auditor & Docs](https://runnerproof.oriancy.com/)
+- [GitHub Actions OIDC Hardening Guide: Stop Token & Cloud Key Leaks (2026)](https://runnerproof.oriancy.com/guides/github-actions-oidc-hardening.html)
+- [Prevent `pull_request_target` Pwn Requests & Script Injection (2026)](https://runnerproof.oriancy.com/guides/prevent-pull-request-target-pwn-requests.html)
+- [Complete 32-Rule Catalog (`GHA001–GHA032`)](https://runnerproof.oriancy.com/rules.html)
 
 ---
 
