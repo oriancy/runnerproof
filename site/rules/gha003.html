@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>GHA003: Reusable workflow not pinned to a | RunnerProof</title>
+    <meta name="description" content="GHA003 (ERROR, CWE-829): Calling an external reusable workflow via a mutable ref (@main or @v1) delegates execution control and potentially secrets to mutable" />
+    <link rel="canonical" href="https://runnerproof.oriancy.com/rules/gha003.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="RunnerProof" />
+    <meta property="og:url" content="https://runnerproof.oriancy.com/rules/gha003.html" />
+    <meta property="og:title" content="GHA003 — Reusable workflow not pinned to a full 40-char commit SHA" />
+    <meta property="og:description" content="GHA003 (ERROR, CWE-829): Calling an external reusable workflow via a mutable ref (@main or @v1) delegates execution control and potentially secrets to mutable" />
+    <meta property="og:image" content="https://runnerproof.oriancy.com/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="GHA003 — Reusable workflow not pinned to a full 40-char commit SHA" />
+    <meta name="twitter:description" content="GHA003 (ERROR, CWE-829): Calling an external reusable workflow via a mutable ref (@main or @v1) delegates execution control and potentially secrets to mutable" />
+    <meta name="twitter:image" content="https://runnerproof.oriancy.com/og.png" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="stylesheet" href="/styles.css" />
+    <style>
+      .answer-capsule { border-left:4px solid #141413; padding:14px 18px; background:var(--surface,#fff); border-radius:0 8px 8px 0; margin:16px 0 22px; font-size:0.98rem; line-height:1.58; }
+      .meta-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:10px; margin:16px 0 24px; }
+      .meta-box { border:1px solid var(--border,#e5e7eb); border-radius:8px; padding:11px 13px; background:var(--surface,#fff); }
+      .meta-label { font-size:0.74rem; text-transform:uppercase; letter-spacing:0.04em; color:var(--ink-muted,#4b5563); display:block; margin-bottom:4px; }
+      .meta-val { font-weight:600; font-size:0.92rem; color:var(--ink,#111827); word-break:break-word; }
+      .diff-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:16px; margin:18px 0 26px; }
+      .code-card { border:1px solid var(--border,#e5e7eb); border-radius:10px; overflow:hidden; background:var(--surface,#fff); }
+      .code-card-head { padding:9px 14px; font-size:0.82rem; font-weight:700; border-bottom:1px solid var(--border,#e5e7eb); display:flex; justify-content:space-between; align-items:center; gap:8px; }
+      .code-card-bad .code-card-head { background:#fef2f2; color:#991b1b; }
+      .code-card-good .code-card-head { background:#ecfdf5; color:#065f46; }
+      .code-card pre { margin:0; padding:14px; overflow-x:auto; font-size:0.84rem; line-height:1.5; background:#141413; color:#f7f5f0; }
+      .cli-box { background:#141413; color:#f7f5f0; padding:14px 16px; border-radius:10px; overflow-x:auto; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:0.86rem; margin:12px 0 20px; }
+      .rule-pill { display:inline-block; font-size:0.75rem; font-weight:700; padding:2px 9px; border-radius:999px; border:1px solid var(--border,#d1d5db); text-transform:uppercase; }
+      .rule-pill-err { background:#fef2f2; color:#991b1b; border-color:#fecaca; }
+      .rule-pill-warn { background:#fffbeb; color:#92400e; border-color:#fde68a; }
+      .rule-pill-info { background:#f0f9ff; color:#075985; border-color:#bae6fd; }
+      .rule-tags { display:flex; flex-wrap:wrap; gap:6px; margin:10px 0 18px; }
+      .rule-tag { font-size:0.78rem; padding:3px 9px; border-radius:6px; background:var(--bg,#f3f4f6); border:1px solid var(--border,#e5e7eb); color:var(--ink-muted,#374151); }
+      .pro-strip { border:1px solid var(--border,#d1d5db); border-radius:12px; padding:18px 20px; background:var(--surface,#fff); margin:24px 0; display:flex; flex-wrap:wrap; gap:14px; align-items:center; justify-content:space-between; }
+      .vs-table-wrap { overflow-x:auto; margin:18px 0 26px; }
+      .vs-table { width:100%; border-collapse:collapse; background:var(--surface,#fff); border:1px solid var(--border,#e5e7eb); font-size:0.9rem; }
+      .vs-table th, .vs-table td { text-align:left; padding:10px 12px; border-bottom:1px solid var(--border,#e5e7eb); vertical-align:top; }
+      .vs-table th { background:var(--bg,#f3f4f6); font-weight:700; }
+      .neighbor-nav { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:12px; margin:24px 0; }
+      .neighbor-card { display:block; border:1px solid var(--border,#e5e7eb); border-radius:10px; padding:12px 14px; background:var(--surface,#fff); text-decoration:none; color:inherit; }
+      .neighbor-card:hover { border-color:#141413; }
+      .faq-list { display:grid; gap:12px; margin:14px 0 26px; }
+      .faq-item { border:1px solid var(--border,#e5e7eb); border-radius:10px; padding:14px 16px; background:var(--surface,#fff); }
+      .faq-item h3 { margin:0 0 6px; font-size:1rem; }
+      .faq-item p { margin:0; font-size:0.93rem; color:var(--ink-muted,#374151); line-height:1.55; }
+    </style>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "GHA003 — Reusable workflow not pinned to a full 40-char commit SHA",
+      "description": "GHA003 (ERROR, CWE-829): Calling an external reusable workflow via a mutable ref (@main or @v1) delegates execution control and potentially secrets to mutable",
+      "url": "https://runnerproof.oriancy.com/rules/gha003.html",
+      "datePublished": "2026-12-08",
+      "dateModified": "2026-12-08",
+      "author": {
+        "@type": "Organization",
+        "@id": "https://oriancy.com/#organization",
+        "name": "Oriancy",
+        "url": "https://oriancy.com/",
+        "logo": "https://oriancy.com/og.png"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "@id": "https://oriancy.com/#organization",
+        "name": "Oriancy",
+        "url": "https://oriancy.com/",
+        "logo": "https://oriancy.com/og.png"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://runnerproof.oriancy.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "32 Rules",
+          "item": "https://runnerproof.oriancy.com/rules.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "GHA003",
+          "item": "https://runnerproof.oriancy.com/rules/gha003.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What security risk does GHA003 detect in GitHub Actions?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Calling an external reusable workflow via a mutable ref (@main or @v1) delegates execution control and potentially secrets to mutable upstream YAML. Mapped to CWE-829 and EU CRA Art. 14, SOC 2 CC8.1, SLSA v1.0, ISO 27001 A.8.32."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I remediate GHA003 in .github/workflows/*.yml?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Pin external reusable workflows (`owner/repo/.github/workflows/file.yml@<40-hex-sha>`) to a full 40-character commit SHA."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does RunnerProof require a GitHub App or OAuth token to check GHA003?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Never. RunnerProof runs 100% locally in your browser, CLI, or GitHub Actions runner with 0 bytes uploaded and zero OAuth permissions."
+          }
+        }
+      ]
+    }
+  ]
+}
+    </script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="/">
+          <img src="/favicon.svg" alt="RunnerProof logo" width="28" height="28" />
+          <span>RunnerProof</span>
+        </a>
+        <nav class="top-nav" aria-label="Primary">
+          <a href="/#scanner">Scanner</a>
+          <a href="/rules.html">32 Rules</a>
+          <a href="/runnerproof-vs-zizmor-actionlint.html">vs zizmor &amp; actionlint</a>
+          <a href="/github-actions-sha-pinning-checker.html">SHA &amp; IOCs</a>
+          <a href="/pull-request-target-rce-checker.html">PR Target RCE</a>
+          <a href="/eu-cra-cicd-compliance-2026.html">EU CRA / SOC 2</a>
+          <a href="/#pricing">Pricing</a>
+          <a href="https://github.com/oriancy/runnerproof" target="_blank" rel="noopener">GitHub (MIT)</a>
+        </nav>
+        <a class="header-pro-cta" href="https://buy.polar.sh/polar_cl_R1Dv8vy1a8cYwpaF0p3oyocRHiqEk0jpfm6Cu1Jpv4n" rel="noopener">Pro $49</a>
+      </div>
+    </header>
+    <main class="wrap" style="padding-top:28px;padding-bottom:48px;">
+      <nav aria-label="Breadcrumb" style="font-size:0.85rem;color:var(--ink-muted,#4b5563);margin-bottom:12px;">
+        <a href="/">Home</a> &rsaquo; <a href="/rules.html">32 Rules</a> &rsaquo; <span>GHA003</span>
+      </nav>
+      
+      <p class="kicker">RunnerProof GitHub Actions AST Rule · supply-chain-pinning · CWE-829</p>
+      <h1>GHA003: Reusable workflow not pinned to a full 40-char commit SHA</h1>
+      <div class="rule-tags">
+        <span class="rule-pill rule-pill-err">error</span>
+        <span class="rule-tag">Pillar: supply-chain-pinning</span>
+        <span class="rule-tag">CWE-829</span>
+        <span class="rule-tag">EU CRA Art. 14</span><span class="rule-tag">SOC 2 CC8.1</span><span class="rule-tag">SLSA v1.0</span><span class="rule-tag">ISO 27001 A.8.32</span>
+      </div>
+
+      <div class="answer-capsule">
+        <strong>Direct Answer:</strong> Calling an external reusable workflow via a mutable ref (@main or @v1) delegates execution control and potentially secrets to mutable upstream YAML. <strong>Fix:</strong> Pin external reusable workflows (`owner/repo/.github/workflows/file.yml@&lt;40-hex-sha&gt;`) to a full 40-character commit SHA.
+      </div>
+
+      <div class="meta-grid">
+        <div class="meta-box"><span class="meta-label">Rule ID</span><span class="meta-val"><code>GHA003</code></span></div>
+        <div class="meta-box"><span class="meta-label">Severity</span><span class="meta-val">ERROR</span></div>
+        <div class="meta-box"><span class="meta-label">CWE</span><span class="meta-val">CWE-829</span></div>
+        <div class="meta-box"><span class="meta-label">Pillar</span><span class="meta-val">supply-chain-pinning</span></div>
+        <div class="meta-box"><span class="meta-label">Compliance</span><span class="meta-val">EU CRA Art. 14, SOC 2 CC8.1, SLSA v1.0, ISO 27001 A.8.32</span></div>
+      </div>
+
+      <h2>Vulnerable vs. Hardened Workflow YAML</h2>
+      <div class="diff-grid">
+        <div class="code-card code-card-bad">
+          <div class="code-card-head"><span>Vulnerable — Triggers GHA003</span><span>.github/workflows/ci.yml</span></div>
+          <pre><code>jobs:
+  release:
+    uses: org/shared-workflows/.github/workflows/release.yml@main</code></pre>
+        </div>
+        <div class="code-card code-card-good">
+          <div class="code-card-head"><span>Hardened — Passes GHA003</span><span>.github/workflows/ci.yml</span></div>
+          <pre><code>jobs:
+  release:
+    uses: org/shared-workflows/.github/workflows/release.yml@9c2d8f4a7b1e3c5d6f8a0b2c4d6e8f0a1b2c3d4e # v2.1.0</code></pre>
+        </div>
+      </div>
+
+      <h2>Scan Locally in Milliseconds (0-Upload CLI &amp; Browser)</h2>
+      <pre class="cli-box"><code>brew install oriancy/tap/runnerproof
+runnerproof . --dry-run</code></pre>
+      <div class="cta-row" style="display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 22px;">
+        <a class="btn btn-primary" href="/#scanner">Test Workflow in Browser (0 Upload)</a>
+        <a class="btn btn-secondary" href="/rules.html">All 32 GHA Rules</a>
+        <a class="btn btn-secondary" href="/runnerproof-vs-actionlint-zizmor.html">vs actionlint &amp; zizmor</a>
+      </div>
+
+      <div class="pro-strip">
+        <div>
+          <strong>Need SHA-256 sealed SOC 2 CC8.1 / EU CRA Art. 14 auditor packs &amp; SARIF 2.1.0 CI gating?</strong>
+          <p style="margin:4px 0 0;font-size:0.9rem;color:var(--ink-muted,#4b5563);">One-time payment via Polar.sh (no subscription, 0-upload local engine) or get all 4 scanners in the DevSecOps Quartet.</p>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;">
+          <a class="btn btn-primary" href="/go/pro" rel="noopener">Pro Solo $49</a>
+          <a class="btn btn-secondary" href="/go/team" rel="noopener">Team $99</a>
+          <a class="btn btn-secondary" href="/go/quartet" rel="noopener">Quartet $111.20</a>
+        </div>
+      </div>
+
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq-list">
+        <div class="faq-item"><h3>What security risk does GHA003 detect in GitHub Actions?</h3><p>Calling an external reusable workflow via a mutable ref (@main or @v1) delegates execution control and potentially secrets to mutable upstream YAML. Mapped to CWE-829 and EU CRA Art. 14, SOC 2 CC8.1, SLSA v1.0, ISO 27001 A.8.32.</p></div>
+        <div class="faq-item"><h3>How do I remediate GHA003 in .github/workflows/*.yml?</h3><p>Pin external reusable workflows (`owner/repo/.github/workflows/file.yml@&lt;40-hex-sha&gt;`) to a full 40-character commit SHA.</p></div>
+        <div class="faq-item"><h3>Does RunnerProof require a GitHub App or OAuth token to check GHA003?</h3><p>Never. RunnerProof runs 100% locally in your browser, CLI, or GitHub Actions runner with 0 bytes uploaded and zero OAuth permissions.</p></div>
+      </div>
+
+      <h2>Related GitHub Actions Rules</h2>
+      <div class="neighbor-nav">
+        <a class="neighbor-card" href="/rules/gha002.html"><span class="meta-label">Previous Rule</span><strong>GHA002</strong> — Action pinned to a truncated commit SHA (&lt; 40 hex chars)</a>
+        <a class="neighbor-card" href="/rules/gha004.html"><span class="meta-label">Next Rule</span><strong>GHA004</strong> — Docker action or job container uses mutable image tag</a>
+        <a class="neighbor-card" href="/runnerproof-vs-actionlint-zizmor.html"><span class="meta-label">Comparison</span><strong>RunnerProof vs actionlint &amp; zizmor</strong></a>
+      </div>
+      <ul>
+        <li><a href="/rules/gha001.html"><strong>GHA001</strong></a> — Third-party action not pinned to a full 40-char commit SHA (error)</li>
+        <li><a href="/rules/gha002.html"><strong>GHA002</strong></a> — Action pinned to a truncated commit SHA (&lt; 40 hex chars) (error)</li>
+        <li><a href="/rules/gha004.html"><strong>GHA004</strong></a> — Docker action or job container uses mutable image tag (error)</li>
+        <li><a href="/rules/gha005.html"><strong>GHA005</strong></a> — Pinned commit SHA missing human-readable version tag comment (warning)</li>
+      </ul>
+    
+    </main>
+    <footer class="site-footer">
+      <div class="wrap">
+        <div class="footer-row" style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;align-items:center;">
+          <div>
+            © 2026 <a href="https://oriancy.com/">Oriancy</a> · <a href="https://oriancy.com/legal.html">Legal notice</a> · <a href="mailto:support@oriancy.com">support@oriancy.com</a>
+          </div>
+          <div class="footer-links">
+            <a href="/rules.html">32 Rules Hub</a>
+            <a href="/runnerproof-vs-zizmor-actionlint.html">vs zizmor &amp; actionlint</a>
+            <a href="/github-actions-security-scanner.html">GHA Scanner</a>
+            <a href="/github-actions-sha-pinning-checker.html">SHA Pinner</a>
+            <a href="/pull-request-target-rce-checker.html">PR Target RCE</a>
+            <a href="/privacy.html">Privacy</a>
+            <a href="/support.html">Support</a>
+            <a href="/rss.xml">RSS</a>
+            <a href="/llms.txt">llms.txt</a>
+          </div>
+        </div>
+
+      <div class="oriancy-suite-bridge" style="margin-top:18px;padding-top:14px;border-top:1px solid var(--border,#e5e7eb);font-size:0.86rem;color:var(--ink-muted,#4b5563);display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;">
+        <strong>Oriancy Suite:</strong>
+        <a href="https://oriancy.com/">Oriancy Hub</a>
+        <a href="https://stackguard.oriancy.com/">StackGuard</a>
+        <a href="https://complyproof.oriancy.com/">ComplyProof</a>
+        <a href="https://runnerproof.oriancy.com/">RunnerProof</a>
+        <a href="https://leastproof.oriancy.com/">LeastProof</a>
+        <a href="https://freshguard.oriancy.com/">FreshGuard (Confluence)</a>
+        <a href="https://dutyproof.oriancy.com/">DutyProof (Jira SoD)</a>
+        <a href="https://incidentproof.oriancy.com/">IncidentProof (JSM DORA)</a>
+        <a href="https://stackblueprint.oriancy.com/">StackBlueprint (n8n)</a>
+        <a href="https://ledgerandlaw.oriancy.com/">Ledger &amp; Law</a>
+      </div>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>RunnerProof vs actionlint &amp; zizmor (2026) | RunnerProof</title>
+    <meta name="description" content="Factual 2026 comparison of RunnerProof vs actionlint and zizmor for GitHub Actions SHA pinning, supply-chain IOCs &amp; SOC 2 / EU CRA evidence." />
+    <link rel="canonical" href="https://runnerproof.oriancy.com/runnerproof-vs-actionlint-zizmor.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="RunnerProof" />
+    <meta property="og:url" content="https://runnerproof.oriancy.com/runnerproof-vs-actionlint-zizmor.html" />
+    <meta property="og:title" content="RunnerProof vs. actionlint &amp; zizmor (2026): Honest GitHub Actions Security Comparison" />
+    <meta property="og:description" content="Factual 2026 comparison of RunnerProof vs actionlint and zizmor for GitHub Actions SHA pinning, supply-chain IOCs &amp; SOC 2 / EU CRA evidence." />
+    <meta property="og:image" content="https://runnerproof.oriancy.com/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="RunnerProof vs. actionlint &amp; zizmor (2026): Honest GitHub Actions Security Comparison" />
+    <meta name="twitter:description" content="Factual 2026 comparison of RunnerProof vs actionlint and zizmor for GitHub Actions SHA pinning, supply-chain IOCs &amp; SOC 2 / EU CRA evidence." />
+    <meta name="twitter:image" content="https://runnerproof.oriancy.com/og.png" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="stylesheet" href="/styles.css" />
+    <style>
+      .answer-capsule { border-left:4px solid #141413; padding:14px 18px; background:var(--surface,#fff); border-radius:0 8px 8px 0; margin:16px 0 22px; font-size:0.98rem; line-height:1.58; }
+      .meta-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:10px; margin:16px 0 24px; }
+      .meta-box { border:1px solid var(--border,#e5e7eb); border-radius:8px; padding:11px 13px; background:var(--surface,#fff); }
+      .meta-label { font-size:0.74rem; text-transform:uppercase; letter-spacing:0.04em; color:var(--ink-muted,#4b5563); display:block; margin-bottom:4px; }
+      .meta-val { font-weight:600; font-size:0.92rem; color:var(--ink,#111827); word-break:break-word; }
+      .diff-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:16px; margin:18px 0 26px; }
+      .code-card { border:1px solid var(--border,#e5e7eb); border-radius:10px; overflow:hidden; background:var(--surface,#fff); }
+      .code-card-head { padding:9px 14px; font-size:0.82rem; font-weight:700; border-bottom:1px solid var(--border,#e5e7eb); display:flex; justify-content:space-between; align-items:center; gap:8px; }
+      .code-card-bad .code-card-head { background:#fef2f2; color:#991b1b; }
+      .code-card-good .code-card-head { background:#ecfdf5; color:#065f46; }
+      .code-card pre { margin:0; padding:14px; overflow-x:auto; font-size:0.84rem; line-height:1.5; background:#141413; color:#f7f5f0; }
+      .cli-box { background:#141413; color:#f7f5f0; padding:14px 16px; border-radius:10px; overflow-x:auto; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:0.86rem; margin:12px 0 20px; }
+      .rule-pill { display:inline-block; font-size:0.75rem; font-weight:700; padding:2px 9px; border-radius:999px; border:1px solid var(--border,#d1d5db); text-transform:uppercase; }
+      .rule-pill-err { background:#fef2f2; color:#991b1b; border-color:#fecaca; }
+      .rule-pill-warn { background:#fffbeb; color:#92400e; border-color:#fde68a; }
+      .rule-pill-info { background:#f0f9ff; color:#075985; border-color:#bae6fd; }
+      .rule-tags { display:flex; flex-wrap:wrap; gap:6px; margin:10px 0 18px; }
+      .rule-tag { font-size:0.78rem; padding:3px 9px; border-radius:6px; background:var(--bg,#f3f4f6); border:1px solid var(--border,#e5e7eb); color:var(--ink-muted,#374151); }
+      .pro-strip { border:1px solid var(--border,#d1d5db); border-radius:12px; padding:18px 20px; background:var(--surface,#fff); margin:24px 0; display:flex; flex-wrap:wrap; gap:14px; align-items:center; justify-content:space-between; }
+      .vs-table-wrap { overflow-x:auto; margin:18px 0 26px; }
+      .vs-table { width:100%; border-collapse:collapse; background:var(--surface,#fff); border:1px solid var(--border,#e5e7eb); font-size:0.9rem; }
+      .vs-table th, .vs-table td { text-align:left; padding:10px 12px; border-bottom:1px solid var(--border,#e5e7eb); vertical-align:top; }
+      .vs-table th { background:var(--bg,#f3f4f6); font-weight:700; }
+      .neighbor-nav { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:12px; margin:24px 0; }
+      .neighbor-card { display:block; border:1px solid var(--border,#e5e7eb); border-radius:10px; padding:12px 14px; background:var(--surface,#fff); text-decoration:none; color:inherit; }
+      .neighbor-card:hover { border-color:#141413; }
+      .faq-list { display:grid; gap:12px; margin:14px 0 26px; }
+      .faq-item { border:1px solid var(--border,#e5e7eb); border-radius:10px; padding:14px 16px; background:var(--surface,#fff); }
+      .faq-item h3 { margin:0 0 6px; font-size:1rem; }
+      .faq-item p { margin:0; font-size:0.93rem; color:var(--ink-muted,#374151); line-height:1.55; }
+    </style>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "RunnerProof vs. actionlint & zizmor (2026): Honest GitHub Actions Security Comparison",
+      "description": "Factual 2026 comparison of RunnerProof vs actionlint and zizmor for GitHub Actions SHA pinning, supply-chain IOCs & SOC 2 / EU CRA evidence.",
+      "url": "https://runnerproof.oriancy.com/runnerproof-vs-actionlint-zizmor.html",
+      "datePublished": "2026-12-08",
+      "dateModified": "2026-12-08",
+      "author": {
+        "@type": "Organization",
+        "@id": "https://oriancy.com/#organization",
+        "name": "Oriancy",
+        "url": "https://oriancy.com/",
+        "logo": "https://oriancy.com/og.png"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "@id": "https://oriancy.com/#organization",
+        "name": "Oriancy",
+        "url": "https://oriancy.com/",
+        "logo": "https://oriancy.com/og.png"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://runnerproof.oriancy.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "RunnerProof vs actionlint & zizmor",
+          "item": "https://runnerproof.oriancy.com/runnerproof-vs-actionlint-zizmor.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Should I replace actionlint or zizmor with RunnerProof?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No — they complement each other cleanly. Keep actionlint for YAML schema/expression syntax and ShellCheck validation, use zizmor for deep Rust static taint checks, and add RunnerProof for offline 40-char SHA auto-pinning, 2025-2026 supply-chain IOC retro-scanning (CVE-2025-30066/30154), browser 0-upload scanning, and SHA-256 sealed SOC 2 CC8.1 / EU CRA Art. 14 auditor evidence packs."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How does RunnerProof handle 40-character SHA pinning compared to actionlint?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "actionlint checks workflow syntax and does not pin third-party actions to commit SHAs. RunnerProof detects unpinned tags (GHA001) and truncated SHAs (GHA002) and generates hardened unified diffs with 40-char SHAs and readable version comments."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does RunnerProof require any GitHub App installation or API write token?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. RunnerProof runs completely offline with zero network egress and zero GitHub OAuth credentials."
+          }
+        }
+      ]
+    }
+  ]
+}
+    </script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="/">
+          <img src="/favicon.svg" alt="RunnerProof logo" width="28" height="28" />
+          <span>RunnerProof</span>
+        </a>
+        <nav class="top-nav" aria-label="Primary">
+          <a href="/#scanner">Scanner</a>
+          <a href="/rules.html">32 Rules</a>
+          <a href="/runnerproof-vs-zizmor-actionlint.html">vs zizmor &amp; actionlint</a>
+          <a href="/github-actions-sha-pinning-checker.html">SHA &amp; IOCs</a>
+          <a href="/pull-request-target-rce-checker.html">PR Target RCE</a>
+          <a href="/eu-cra-cicd-compliance-2026.html">EU CRA / SOC 2</a>
+          <a href="/#pricing">Pricing</a>
+          <a href="https://github.com/oriancy/runnerproof" target="_blank" rel="noopener">GitHub (MIT)</a>
+        </nav>
+        <a class="header-pro-cta" href="https://buy.polar.sh/polar_cl_R1Dv8vy1a8cYwpaF0p3oyocRHiqEk0jpfm6Cu1Jpv4n" rel="noopener">Pro $49</a>
+      </div>
+    </header>
+    <main class="wrap" style="padding-top:28px;padding-bottom:48px;">
+      <nav aria-label="Breadcrumb" style="font-size:0.85rem;color:var(--ink-muted,#4b5563);margin-bottom:12px;">
+        <a href="/">Home</a> &rsaquo; <span>RunnerProof vs actionlint &amp; zizmor</span>
+      </nav>
+      
+    <p class="kicker">Factual Engineering Comparison · Updated December 2026</p>
+    <h1>RunnerProof vs. actionlint &amp; zizmor: GitHub Actions Security Compared</h1>
+    <div class="answer-capsule">
+      <strong>Executive Verdict:</strong> <strong>actionlint</strong> is the gold standard for GitHub Actions YAML syntax, expression typing, and embedded ShellCheck. <strong>zizmor</strong> is a fast Rust static security analyzer focused on deep workflow vulnerability classes. <strong>RunnerProof</strong> pairs cleanly with both by adding automated 40-char commit SHA pinning patches, 2025–2026 supply-chain IOC detection (<code>tj-actions</code> CVE-2025-30066, <code>reviewdog</code> CVE-2025-30154, GhostAction, Shai-Hulud), a 0-upload browser scanner, and SHA-256 sealed EU CRA Art. 14 / SOC 2 CC8.1 evidence packs.
+    </div>
+
+    <div class="cta-row" style="display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 24px;">
+      <a class="btn btn-primary" href="/#scanner">Scan Workflow in Browser (0 Upload)</a>
+      <a class="btn btn-secondary" href="/rules.html">Explore 32 GHA Rules</a>
+      <a class="btn btn-secondary" href="/go/pro" rel="noopener">Pro Solo $49 (One-Time)</a>
+      <a class="btn btn-secondary" href="/go/quartet" rel="noopener">DevSecOps Quartet $111.20</a>
+    </div>
+
+    <h2>Side-by-Side Technical Comparison</h2>
+    <div class="vs-table-wrap">
+      <table class="vs-table">
+        <thead>
+          <tr>
+            <th>Capability</th>
+            <th>RunnerProof (Oriancy)</th>
+            <th>actionlint (Go)</th>
+            <th>zizmor (Rust)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Core Focus</strong></td><td>Supply-chain SHA pinning, 2025–2026 IOCs, Pwn Request RCE &amp; compliance evidence</td><td>Workflow YAML syntax, expression type checking, ShellCheck &amp; pyflakes</td><td>Deep Rust static security analysis &amp; taint auditing for GitHub Actions</td></tr>
+          <tr><td><strong>40-Char SHA Auto-Pinning Diff</strong></td><td><strong>Built-in offline patcher</strong> (46 known actions + version comments)</td><td>No</td><td>Detects unpinned refs; online/audit modes</td></tr>
+          <tr><td><strong>2025–2026 Supply-Chain IOCs</strong></td><td><strong>Dedicated rules</strong> (<a href="/rules/gha007.html">GHA007</a>–<a href="/rules/gha010.html">GHA010</a>)</td><td>No</td><td>General pinning &amp; impostor-commit checks</td></tr>
+          <tr><td><strong>YAML Syntax &amp; ShellCheck</strong></td><td>Security-focused (pair with actionlint)</td><td><strong>Best-in-class</strong></td><td>Security-focused</td></tr>
+          <tr><td><strong>0-Upload Browser Scanner</strong></td><td><strong>Yes</strong> (client-side JS bundle, 0 egress)</td><td>Community WASM playground</td><td>CLI / CI only</td></tr>
+          <tr><td><strong>EU CRA Art. 14 / SOC 2 CC8.1 Pack</strong></td><td><strong>SHA-256 sealed Markdown, CSV &amp; SARIF 2.1.0</strong></td><td>No</td><td>SARIF / plain / JSON</td></tr>
+          <tr><td><strong>Runtime &amp; License</strong></td><td>0-dep Node/TS MIT core; Pro $49 / Team $99 one-time</td><td>MIT (100% free Go binary)</td><td>MIT (100% free Rust binary)</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>When to Pair All Three in CI</h2>
+    <pre class="cli-box"><code># 1. Catch syntax, expression types &amp; shell bugs (actionlint)
+actionlint
+
+# 2. Run deep static taint analysis (zizmor)
+zizmor .github/workflows/
+
+# 3. Verify 40-char SHA pins, 2025-2026 IOCs &amp; export EU CRA / SOC 2 evidence (RunnerProof)
+runnerproof . --sarif-out runnerproof.sarif</code></pre>
+
+    <h2>Frequently Asked Questions</h2>
+    <div class="faq-list">
+      <div class="faq-item"><h3>Should I replace actionlint or zizmor with RunnerProof?</h3><p>No — they complement each other cleanly. Keep actionlint for YAML schema/expression syntax and ShellCheck validation, use zizmor for deep Rust static taint checks, and add RunnerProof for offline 40-char SHA auto-pinning, 2025-2026 supply-chain IOC retro-scanning (CVE-2025-30066/30154), browser 0-upload scanning, and SHA-256 sealed SOC 2 CC8.1 / EU CRA Art. 14 auditor evidence packs.</p></div>
+      <div class="faq-item"><h3>How does RunnerProof handle 40-character SHA pinning compared to actionlint?</h3><p>actionlint checks workflow syntax and does not pin third-party actions to commit SHAs. RunnerProof detects unpinned tags (GHA001) and truncated SHAs (GHA002) and generates hardened unified diffs with 40-char SHAs and readable version comments.</p></div>
+      <div class="faq-item"><h3>Does RunnerProof require any GitHub App installation or API write token?</h3><p>No. RunnerProof runs completely offline with zero network egress and zero GitHub OAuth credentials.</p></div>
+    </div>
+
+    <div class="pro-strip">
+      <div>
+        <strong>Inspect the highest-impact GitHub Actions rules</strong>
+        <p style="margin:4px 0 0;font-size:0.9rem;color:var(--ink-muted,#4b5563);">Every rule page includes real vulnerable vs. hardened workflow YAML and exact CWE/compliance mappings.</p>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;">
+        <a class="btn btn-primary" href="/rules/gha001.html">GHA001: SHA Pinning</a>
+        <a class="btn btn-secondary" href="/rules/gha007.html">GHA007: tj-actions IOC</a>
+        <a class="btn btn-secondary" href="/rules/gha011.html">GHA011: Pwn Request RCE</a>
+        <a class="btn btn-secondary" href="/rules/gha013.html">GHA013: Script Injection</a>
+      </div>
+    </div>
+  
+    </main>
+    <footer class="site-footer">
+      <div class="wrap">
+        <div class="footer-row" style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;align-items:center;">
+          <div>
+            © 2026 <a href="https://oriancy.com/">Oriancy</a> · <a href="https://oriancy.com/legal.html">Legal notice</a> · <a href="mailto:support@oriancy.com">support@oriancy.com</a>
+          </div>
+          <div class="footer-links">
+            <a href="/rules.html">32 Rules Hub</a>
+            <a href="/runnerproof-vs-zizmor-actionlint.html">vs zizmor &amp; actionlint</a>
+            <a href="/github-actions-security-scanner.html">GHA Scanner</a>
+            <a href="/github-actions-sha-pinning-checker.html">SHA Pinner</a>
+            <a href="/pull-request-target-rce-checker.html">PR Target RCE</a>
+            <a href="/privacy.html">Privacy</a>
+            <a href="/support.html">Support</a>
+            <a href="/rss.xml">RSS</a>
+            <a href="/llms.txt">llms.txt</a>
+          </div>
+        </div>
+
+      <div class="oriancy-suite-bridge" style="margin-top:18px;padding-top:14px;border-top:1px solid var(--border,#e5e7eb);font-size:0.86rem;color:var(--ink-muted,#4b5563);display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;">
+        <strong>Oriancy Suite:</strong>
+        <a href="https://oriancy.com/">Oriancy Hub</a>
+        <a href="https://stackguard.oriancy.com/">StackGuard</a>
+        <a href="https://complyproof.oriancy.com/">ComplyProof</a>
+        <a href="https://runnerproof.oriancy.com/">RunnerProof</a>
+        <a href="https://leastproof.oriancy.com/">LeastProof</a>
+        <a href="https://freshguard.oriancy.com/">FreshGuard (Confluence)</a>
+        <a href="https://dutyproof.oriancy.com/">DutyProof (Jira SoD)</a>
+        <a href="https://incidentproof.oriancy.com/">IncidentProof (JSM DORA)</a>
+        <a href="https://stackblueprint.oriancy.com/">StackBlueprint (n8n)</a>
+        <a href="https://ledgerandlaw.oriancy.com/">Ledger &amp; Law</a>
+      </div>
+      </div>
+    </footer>
+  </body>
+</html>
