@@ -10,27 +10,31 @@
 
 **0-upload local GitHub Actions supply-chain security auditor, 2025–2026 IOC retro-scanner & 40-char SHA auto-pinner (`32` deterministic rules · EU CRA Art. 14 / SOC 2 CC8.1 / SLSA v1.0).**
 
-> **[Try Free 0-Upload Browser Scanner (All 32 Rules, 0 OAuth)](https://runnerproof.oriancy.com/)** · **[Browse All 32 Rules (`/rules.html`)](https://runnerproof.oriancy.com/rules.html)** · **[RunnerProof vs zizmor & actionlint](https://runnerproof.oriancy.com/runnerproof-vs-zizmor-actionlint.html)** · **[Unlock Pro Pack ($49 Solo / $99 Team · Polar.sh)](https://buy.polar.sh/polar_cl_R1Dv8vy1a8cYwpaF0p3oyocRHiqEk0jpfm6Cu1Jpv4n)**
+> **[Try Free 0-Upload Browser Scanner (All 32 Rules, 0 OAuth)](https://runnerproof.oriancy.com/#scanner)** · **[Browse All 32 Rules (`/rules.html`)](https://runnerproof.oriancy.com/rules.html)** · **[RunnerProof vs zizmor & actionlint](https://runnerproof.oriancy.com/runnerproof-vs-zizmor-actionlint.html)** · **[Compare Free vs. Pro Pack](https://runnerproof.oriancy.com/#pricing)**
 
 *(0 bytes uploaded · 0 GitHub App OAuth · verifiable `0` network requests during scan in DevTools)*
 
 ---
 
-## Free Core (MIT) vs. Pro Auditor Pack ($49 Solo / $99 Team)
+## Free (MIT Open Source) vs. Pro / Team Pack (One-Time License, Zero Subscription)
 
-| Capability | Free MIT Core & Browser (`$0`) | Pro Solo (`$49` one-time) | Team & CRA/SOC 2 (`$99` one-time) |
+All 32 deterministic workflow rules, 2025–2026 IOC checks, the browser auditor, and the core CLI are MIT-licensed and free to run locally. Optional Pro and Team packs add live remote SHA pinning, SARIF 2.1.0, and SOC 2 / SLSA / EU CRA auditor evidence under a one-time license.
+
+| Capability | Free (MIT Open Source · `$0`) | Pro Solo (`$49` one-time) | Team & CRA/SOC 2 (`$99` one-time) |
 |---|:---:|:---:|:---:|
-| All `32` rules (`GHA001–GHA032`) & 2025–2026 IOC scanner | Yes | Yes | Yes |
-| 0-upload browser scanner + offline hardened YAML diff + JSON summary | Yes | Yes | Yes |
-| Local MIT CLI (`node dist/cli.js .`, `--dry-run`) & GitHub Action | Yes | Yes | Yes |
-| Live `git ls-remote` SHA auto-pinner (`--fix --resolve-remote`, public & private repos) | — | Yes | Yes |
-| SARIF 2.1.0 for GitHub Code Scanning | — | Yes | Yes |
-| SOC 2 CC8.1 / SLSA / EU CRA Art. 14 Markdown Dossier + Safe CSV + `MANIFEST.sha256` | — | Yes | Yes |
-| Activations (workstations + CI runners, 14-day offline grace) | Unlimited | 3 | 15 + Multi-Repo `--repos-dir` |
-| Org SHA policy checklist, Renovate/Dependabot 7-day cooldown configs, 15 RFP answers & PR SARIF gate | — | — | Yes |
-| **Checkout (Polar.sh, one-time)** | [Launch Web Scanner](https://runnerproof.oriancy.com/) | [Buy Solo — $49](https://buy.polar.sh/polar_cl_R1Dv8vy1a8cYwpaF0p3oyocRHiqEk0jpfm6Cu1Jpv4n) | [Buy Team — $99](https://buy.polar.sh/polar_cl_0hOgebsvGIL4pPcvVWDS0m5LC7EIFxrVRcalc416Y0j) |
+| All `32` rules (`GHA001–GHA032`) & 2025–2026 IOC scanner | Included | Included | Included |
+| 0-upload browser scanner + offline hardened YAML diff + JSON summary | Included | Included | Included |
+| Local MIT CLI (`runnerproof .`, `--dry-run`) & GitHub Action | Included | Included | Included |
+| Live `git ls-remote` SHA auto-pinner (`--fix --resolve-remote`) | — | Included | Included |
+| SARIF 2.1.0 export for GitHub Code Scanning | — | Included | Included |
+| SOC 2 CC8.1 / SLSA / EU CRA Art. 14 Dossier + Safe CSV + `MANIFEST.sha256` | — | Included | Included |
+| Multi-repo `--repos-dir`, org SHA policy, Renovate/Dependabot cooldowns & 15 RFP answers | — | — | Included |
+| Activations (workstations + CI runners, 14-day offline grace) | Unlimited (MIT) | 3 seats | 15 seats |
 
-- **Oriancy DevSecOps Quartet Bundle** ([StackGuard](https://github.com/oriancy/stackguard) + [ComplyProof](https://github.com/oriancy/complyproof) + RunnerProof + [LeastProof](https://github.com/oriancy/leastproof)): [Solo `$139` (save `$47`)](https://buy.polar.sh/polar_cl_xiP6MgTNEa7FvtiUf53Vh8FB3UvMM1QYjR0mH0VbT6Y) · [Team `$249` (save `$147`)](https://buy.polar.sh/polar_cl_hnJpkutnVnBghDVEi8mMHl9kWItLkTCf6kN440UiWh1) · Instant Polar.sh MoR VAT invoice · **14-day money-back guarantee**.
+- **Free browser scanner:** [runnerproof.oriancy.com/#scanner](https://runnerproof.oriancy.com/#scanner)
+- **Full tier details & Pro / Team licensing (`$49` Solo / `$99` Team):** [runnerproof.oriancy.com/#pricing](https://runnerproof.oriancy.com/#pricing)
+- **Oriancy DevSecOps Quartet Bundle** ([StackGuard](https://github.com/oriancy/stackguard) + [ComplyProof](https://github.com/oriancy/complyproof) + RunnerProof + [LeastProof](https://github.com/oriancy/leastproof) — all 4 CLIs & auditor packs, one-time): `$139` Solo (3 seats) / `$249` Team (15 seats) — details at [runnerproof.oriancy.com/#pricing](https://runnerproof.oriancy.com/#pricing).
+- **Billing terms:** One-time license via Polar.sh (Merchant of Record, VAT/Sales Tax invoice, 14-day refund policy, zero recurring fees).
 
 ---
 
