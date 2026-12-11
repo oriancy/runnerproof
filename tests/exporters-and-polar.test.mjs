@@ -40,7 +40,7 @@ describe("Auto-Pinner & Hardened YAML Diff", () => {
     const patch = generateHardenedPatch(SAMPLE_VULNERABLE, ".github/workflows/ci.yml");
     assert.equal(patch.changed, true);
     assert.ok(patch.patched.includes("actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2"));
-    assert.ok(patch.patched.includes("actions/setup-node@39370e3970a6d050c480ffad7ff0ed4d3fdee5af # v4.1.0"));
+    assert.ok(patch.patched.includes("actions/setup-node@39370e3970a6d050c480ffad4ff0ed4d3fdee5af # v4.1.0"));
     assert.ok(patch.patched.includes("persist-credentials: false"));
     assert.ok(!patch.patched.includes("permissions: write-all"));
     assert.ok(patch.patched.includes("contents: read"));
