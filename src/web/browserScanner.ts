@@ -1,6 +1,6 @@
 import { auditWorkflowYaml } from "../rules/ghaRules";
 import { auditWorkflows, auditWorkflowsSealed } from "../engine/auditor";
-import { generateHardenedPatch } from "../engine/patcher";
+import { autoFixWorkflow, generateHardenedPatch } from "../engine/patcher";
 import {
   buildManifestSha256,
   escapeCsvCell,
@@ -121,6 +121,7 @@ export {
   auditWorkflowYaml,
   auditWorkflows,
   auditWorkflowsSealed,
+  autoFixWorkflow,
   generateHardenedPatch,
   exportSarif210,
   exportAuditorMarkdown,
