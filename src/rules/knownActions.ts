@@ -60,7 +60,7 @@ export const KNOWN_ACTION_PINS: Readonly<Record<string, KnownActionPin>> = {
   "oven-sh/setup-bun@v2": { sha: "735343b667d3e6f658f44d0eca948eb6282f2b76", tag: "v2.0.2" },
   "astral-sh/setup-uv@v4": { sha: "d8db0a86d3d88f3017a4e6b8a1e2b234e7a0a1b5", tag: "v4.0.0" },
   "hashicorp/setup-terraform@v3": { sha: "b9cd54a3c349d3f38e8881555d616ced269862dd", tag: "v3.1.2" },
-  "aquasecurity/trivy-action@master": { sha: "915b19bbe73b92a6cf82a1bc12b087c9a19a5fe2", tag: "0.28.0" },
+  "aquasecurity/trivy-action@master": { sha: "ed142fd0673e97e23eac54620cfb913e5ce36c25", tag: "v0.36.0" },
   "sigstore/cosign-installer@v3": { sha: "dc72c7d5c4d10cd6bcb8cf6e3fd625a9e5e537da", tag: "v3.7.0" },
   "softprops/action-gh-release@v2": { sha: "c062e08bd532815e2082a85e87e3ef29c3e6d191", tag: "v2.0.8" },
   "cloudflare/wrangler-action@v3": { sha: "b2a0191ce60d21388e1a8dcc968b4e9966f938e1", tag: "v3.11.0" },

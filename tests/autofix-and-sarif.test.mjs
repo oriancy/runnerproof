@@ -97,5 +97,11 @@ describe("RunnerProof Auto-Fix Diff & SARIF 2.1.0 Checker Parity", () => {
     ]) {
       assert.ok(html.includes(token), `RunnerProof checker.html missing ${token}`);
     }
+
+    const uiJs = fs.readFileSync(path.join(SITE_DIR, "checker-ui.js"), "utf8");
+    assert.equal(uiJs.includes("innerHTML"), false, "RunnerProof checker-ui.js must never use innerHTML");
+
+    const trivyPin = core.lookupKnownPin("aquasecurity/trivy-action@master");
+    assert.deepEqual(trivyPin, { sha: "ed142fd0673e97e23eac54620cfb913e5ce36c25", tag: "v0.36.0" });
   });
 });

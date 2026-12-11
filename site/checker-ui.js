@@ -346,6 +346,13 @@ jobs:
     return "bar-fail";
   }
 
+  function makeEl(tag, className, text) {
+    const node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text !== undefined && text !== null) node.textContent = String(text);
+    return node;
+  }
+
   async function runCheck() {
     const raw = yamlEl.value;
     const fileLabel = (filenameEl && filenameEl.value.trim()) || ".github/workflows/ci.yml";
@@ -353,8 +360,20 @@ jobs:
     if (!raw.trim()) {
       lastAudit = null;
       updateAutofixControls(null, "", fileLabel);
-      resultsEl.innerHTML =
-        '<div class="card"><p class="finding-msg" style="margin:0;">Paste a GitHub Actions workflow YAML above, drop a <code>.yml</code> file, or click <strong>Load vulnerable example</strong> / <strong>Load hardened example</strong> to run an instant 100% local audit.</p></div>';
+      const card = makeEl("div", "card");
+      const p = makeEl("p", "finding-msg");
+      p.style.margin = "0";
+      p.append(
+        "Paste a GitHub Actions workflow YAML above, drop a ",
+        makeEl("code", "", ".yml"),
+        " file, or click ",
+        makeEl("strong", "", "Load vulnerable example"),
+        " / ",
+        makeEl("strong", "", "Load hardened example"),
+        " to run an instant 100% local audit.",
+      );
+      card.append(p);
+      resultsEl.replaceChildren(card);
       if (statusEl) statusEl.textContent = "Waiting for workflow YAML · 0 bytes uploaded.";
       return;
     }
@@ -398,78 +417,148 @@ jobs:
       return { chk, passed, matched, lines, triggeredRules };
     });
 
-    let html = "";
+    const frag = document.createDocumentFragment();
 
-    html += `<div class="checker-score-panel">`;
-    html += `<div class="checker-score-top">`;
-    html += `<div>`;
-    html += `<div class="metric-label">Workflow Security Score (32 Rules · Local Browser Engine)</div>`;
-    html += `<div class="checker-score-big ${gradeClass}">${score}<span>/100</span> <em class="checker-grade-pill ${gradeClass}">Grade ${escapeHtml(grade)}</em></div>`;
-    html += `</div>`;
-    html += `<div class="checker-score-stats">`;
-    html += `<div class="metric-box"><div class="metric-label">Top-10 Core Checks</div><div class="metric-val">${corePassed}/10</div></div>`;
-    html += `<div class="metric-box"><div class="metric-label">Errors</div><div class="metric-val">${audit.totals.error}</div></div>`;
-    html += `<div class="metric-box"><div class="metric-label">Warnings / Info</div><div class="metric-val">${audit.totals.warning} / ${audit.totals.info}</div></div>`;
-    html += `<div class="metric-box"><div class="metric-label">Runtime / Network</div><div class="metric-val">${elapsedMs} ms · 0 B</div></div>`;
-    html += `</div>`;
-    html += `</div>`;
-    html += `<div class="checker-bar-track" role="progressbar" aria-valuenow="${score}" aria-valuemin="0" aria-valuemax="100" aria-label="Security score ${score} out of 100"><div class="checker-bar-fill ${barCls}" style="width:${score}%"></div></div>`;
-    html += `</div>`;
+    const scorePanel = makeEl("div", "checker-score-panel");
+    const scoreTop = makeEl("div", "checker-score-top");
+    const scoreLeft = makeEl("div");
+    scoreLeft.append(makeEl("div", "metric-label", "Workflow Security Score (32 Rules · Local Browser Engine)"));
+    const scoreBig = makeEl("div", `checker-score-big ${gradeClass}`);
+    scoreBig.append(
+      String(score),
+      makeEl("span", "", "/100"),
+      " ",
+      makeEl("em", `checker-grade-pill ${gradeClass}`, `Grade ${grade}`),
+    );
+    scoreLeft.append(scoreBig);
+
+    const scoreStats = makeEl("div", "checker-score-stats");
+    const statDefs = [
+      ["Top-10 Core Checks", `${corePassed}/10`],
+      ["Errors", String(audit.totals.error)],
+      ["Warnings / Info", `${audit.totals.warning} / ${audit.totals.info}`],
+      ["Runtime / Network", `${elapsedMs} ms · 0 B`],
+    ];
+    for (const [label, val] of statDefs) {
+      const box = makeEl("div", "metric-box");
+      box.append(makeEl("div", "metric-label", label), makeEl("div", "metric-val", val));
+      scoreStats.append(box);
+    }
+    scoreTop.append(scoreLeft, scoreStats);
+
+    const barTrack = makeEl("div", "checker-bar-track");
+    barTrack.setAttribute("role", "progressbar");
+    barTrack.setAttribute("aria-valuenow", String(score));
+    barTrack.setAttribute("aria-valuemin", "0");
+    barTrack.setAttribute("aria-valuemax", "100");
+    barTrack.setAttribute("aria-label", `Security score ${score} out of 100`);
+    const barFill = makeEl("div", `checker-bar-fill ${barCls}`);
+    barFill.style.width = `${score}%`;
+    barTrack.append(barFill);
+
+    scorePanel.append(scoreTop, barTrack);
+    frag.append(scorePanel);
 
     if (wf && wf.parseError) {
-      html += `<div class="finding-card sev-error" style="margin-bottom:16px;"><strong>YAML Parse Error:</strong> ${escapeHtml(wf.parseError)}</div>`;
+      const parseCard = makeEl("div", "finding-card sev-error");
+      parseCard.style.marginBottom = "16px";
+      parseCard.append(makeEl("strong", "", "YAML Parse Error:"), ` ${wf.parseError}`);
+      frag.append(parseCard);
     }
 
-    html += `<div class="checker-section-head"><h3>10 Major CI/CD Vulnerability Checks</h3><span class="finding-meta">Exact AST line numbers · 100% client-side</span></div>`;
-    html += `<div class="checker-matrix">`;
+    const coreHead = makeEl("div", "checker-section-head");
+    coreHead.append(
+      makeEl("h3", "", "10 Major CI/CD Vulnerability Checks"),
+      makeEl("span", "finding-meta", "Exact AST line numbers · 100% client-side"),
+    );
+    frag.append(coreHead);
+
+    const matrix = makeEl("div", "checker-matrix");
     for (const row of coreRows) {
       const statusCls = row.passed ? "badge-pass" : "badge-error";
       const statusTxt = row.passed ? "PASS" : `FAIL (${row.lines.map((l) => "L" + l).join(", ")})`;
       const cardCls = row.passed ? "checker-check-item is-pass" : "checker-check-item is-fail";
-      const ruleCodes = (row.passed ? row.chk.rules : row.triggeredRules)
-        .map((id) => `<a href="/rules/${id.toLowerCase()}.html"><code>${escapeHtml(id)}</code></a>`)
-        .join(" ");
-      html += `<div class="${cardCls}">`;
-      html += `<div class="checker-check-top"><span class="badge ${statusCls}">${escapeHtml(statusTxt)}</span><span class="checker-rule-links">${ruleCodes}</span></div>`;
-      html += `<div class="checker-check-title">${escapeHtml(row.chk.label)}</div>`;
-      if (!row.passed) {
-        html += `<div class="checker-check-fix">Fix: ${escapeHtml(row.chk.fix)}</div>`;
-      }
-      html += `</div>`;
-    }
-    html += `</div>`;
+      const item = makeEl("div", cardCls);
+      const top = makeEl("div", "checker-check-top");
+      top.append(makeEl("span", `badge ${statusCls}`, statusTxt));
 
-    html += `<div class="checker-section-head" style="margin-top:24px;"><h3>Line-by-Line Findings &amp; Concrete Fixes (${audit.findings.length})</h3><span class="finding-meta">SHA-256 seal: <code>${escapeHtml((audit.sha256 || "").slice(0, 16))}…</code></span></div>`;
+      const linksSpan = makeEl("span", "checker-rule-links");
+      const ids = row.passed ? row.chk.rules : row.triggeredRules;
+      ids.forEach((id, idx) => {
+        if (idx > 0) linksSpan.append(" ");
+        const a = makeEl("a");
+        a.href = `/rules/${id.toLowerCase()}.html`;
+        a.append(makeEl("code", "", id));
+        linksSpan.append(a);
+      });
+      top.append(linksSpan);
+      item.append(top, makeEl("div", "checker-check-title", row.chk.label));
+      if (!row.passed) {
+        item.append(makeEl("div", "checker-check-fix", `Fix: ${row.chk.fix}`));
+      }
+      matrix.append(item);
+    }
+    frag.append(matrix);
+
+    const findingsHead = makeEl("div", "checker-section-head");
+    findingsHead.style.marginTop = "24px";
+    const sealMeta = makeEl("span", "finding-meta");
+    sealMeta.append("SHA-256 seal: ", makeEl("code", "", `${(audit.sha256 || "").slice(0, 16)}…`));
+    findingsHead.append(
+      makeEl("h3", "", `Line-by-Line Findings & Concrete Fixes (${audit.findings.length})`),
+      sealMeta,
+    );
+    frag.append(findingsHead);
 
     if (audit.findings.length === 0 && !(wf && wf.parseError)) {
-      html += `<div class="finding-card" style="border-left-color: var(--green);">`;
-      html += `<div class="finding-head"><span class="badge badge-pass">PASS · 0 ALERTS</span><strong>Hardened workflow verified across all 10 major checks and 32 RunnerProof rules</strong></div>`;
-      html += `<p class="finding-msg">Zero unpinned actions, zero pull_request_target RCE, zero script injection, zero secret leaks, and strict least-privilege permissions verified locally in your browser.</p>`;
-      html += `</div>`;
+      const passCard = makeEl("div", "finding-card");
+      passCard.style.borderLeftColor = "var(--green)";
+      const head = makeEl("div", "finding-head");
+      head.append(
+        makeEl("span", "badge badge-pass", "PASS · 0 ALERTS"),
+        makeEl("strong", "", "Hardened workflow verified across all 10 major checks and 32 RunnerProof rules"),
+      );
+      passCard.append(
+        head,
+        makeEl(
+          "p",
+          "finding-msg",
+          "Zero unpinned actions, zero pull_request_target RCE, zero script injection, zero secret leaks, and strict least-privilege permissions verified locally in your browser.",
+        ),
+      );
+      frag.append(passCard);
     } else {
-      html += `<div class="finding-list">`;
+      const list = makeEl("div", "finding-list");
       for (const f of audit.findings) {
         const badgeCls = f.severity === "error" ? "badge-error" : f.severity === "warning" ? "badge-warning" : "badge-info";
         const snippet = getLineSnippet(rawYaml, f.line);
-        const ruleSlug = f.ruleId.toLowerCase();
-        html += `<article class="finding-card sev-${escapeHtml(f.severity)}">`;
-        html += `<div class="finding-head">`;
-        html += `<span class="badge ${badgeCls}">${escapeHtml(f.severity)}</span>`;
-        html += `<a href="/rules/${ruleSlug}.html"><code>${escapeHtml(f.ruleId)}</code></a>`;
-        html += `<strong>${escapeHtml(f.title)}</strong>`;
-        html += `<span class="finding-meta">Line ${f.line} · ${escapeHtml(f.cwe)}</span>`;
-        html += `</div>`;
-        html += `<p class="finding-msg">${escapeHtml(f.message)}</p>`;
+        const ruleSlug = String(f.ruleId || "").toLowerCase();
+        const card = makeEl("article", `finding-card sev-${f.severity}`);
+        const head = makeEl("div", "finding-head");
+        const ruleLink = makeEl("a");
+        ruleLink.href = `/rules/${ruleSlug}.html`;
+        ruleLink.append(makeEl("code", "", f.ruleId));
+        head.append(
+          makeEl("span", `badge ${badgeCls}`, f.severity),
+          ruleLink,
+          makeEl("strong", "", f.title),
+          makeEl("span", "finding-meta", `Line ${f.line} · ${f.cwe}`),
+        );
+        card.append(head, makeEl("p", "finding-msg", f.message));
         if (snippet) {
-          html += `<pre class="checker-line-snippet"><code>L${f.line}: ${escapeHtml(snippet)}</code></pre>`;
+          const pre = makeEl("pre", "checker-line-snippet");
+          pre.append(makeEl("code", "", `L${f.line}: ${snippet}`));
+          card.append(pre);
         }
-        html += `<p class="finding-fix"><strong>Concrete fix:</strong> ${escapeHtml(f.remediation)}</p>`;
-        html += `</article>`;
+        const fixP = makeEl("p", "finding-fix");
+        fixP.append(makeEl("strong", "", "Concrete fix:"), ` ${f.remediation}`);
+        card.append(fixP);
+        list.append(card);
       }
-      html += `</div>`;
+      frag.append(list);
     }
 
-    resultsEl.innerHTML = html;
+    resultsEl.replaceChildren(frag);
   }
 
   function loadPreset(preset) {
