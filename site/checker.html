@@ -232,7 +232,7 @@
           "name": "How can I run the same checks automatically in my repository or terminal?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Run npx runnerproof@1.1.0 . in any local repository for an instant zero-telemetry audit, or add uses: oriancy/runnerproof@v1 in a GitHub Actions workflow to fail pull requests on critical CI/CD findings."
+            "text": "Run npx runnerproof@1.1.1 . in any local repository for an instant zero-telemetry audit, or add uses: oriancy/runnerproof@v1 in a GitHub Actions workflow to fail pull requests on critical CI/CD findings."
           }
         },
         {
@@ -397,9 +397,9 @@
             <h3>1. Zero-Install CLI (Node.js 20+)</h3>
             <button type="button" class="btn btn-secondary btn-sm" id="copy-cli-cmd-btn">Copy CLI</button>
           </div>
-          <pre class="code-block"><code>npx runnerproof@1.1.0 .
+          <pre class="code-block"><code>npx runnerproof@1.1.1 .
 # Preview offline hardening diff without editing files:
-npx runnerproof@1.1.0 . --dry-run</code></pre>
+npx runnerproof@1.1.1 . --dry-run</code></pre>
           <span id="copy-cli-status" class="finding-meta" aria-live="polite"></span>
         </div>
 
@@ -544,7 +544,7 @@ npx runnerproof@1.1.0 . --dry-run</code></pre>
         </p>
         <h3>Can I run the exact same checks offline in CI or pre-commit?</h3>
         <p>
-          Yes. Run <code>npx runnerproof@1.1.0 .</code> locally or add <code>uses: oriancy/runnerproof@v1</code> to
+          Yes. Run <code>npx runnerproof@1.1.1 .</code> locally or add <code>uses: oriancy/runnerproof@v1</code> to
           your repository workflow to enforce security gates on every pull request.
         </p>
         <h3>How do I fix unpinned actions across dozens of workflows?</h3>

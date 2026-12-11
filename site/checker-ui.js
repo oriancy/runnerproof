@@ -699,7 +699,7 @@ jobs:
     });
   }
 
-  wireCopyButton("copy-cli-cmd-btn", "npx runnerproof@1.1.0 .", "copy-cli-status");
+  wireCopyButton("copy-cli-cmd-btn", "npx runnerproof@1.1.1 .", "copy-cli-status");
   wireCopyButton(
     "copy-action-yml-btn",
     `name: RunnerProof CI Security Gate\non: [pull_request, push]\npermissions:\n  contents: read\njobs:\n  runnerproof:\n    runs-on: ubuntu-latest\n    timeout-minutes: 10\n    steps:\n      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2\n        with:\n          persist-credentials: false\n      - uses: oriancy/runnerproof@v1\n        with:\n          path: .github/workflows\n          fail-on: error`,

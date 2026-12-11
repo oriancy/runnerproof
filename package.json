@@ -1,6 +1,6 @@
 {
   "name": "@oriancy/runnerproof",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "100% local, zero-telemetry GitHub Actions supply-chain security auditor, SHA auto-pinner, IOC retro-scanner (CVE-2025-30066 / GhostAction / Shai-Hulud), SARIF 2.1.0 & SOC 2 CC8.1 / SLSA / EU CRA Art. 14 evidence kit.",
   "license": "MIT",
   "homepage": "https://runnerproof.oriancy.com/",

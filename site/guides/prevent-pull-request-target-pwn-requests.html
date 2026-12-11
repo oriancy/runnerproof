@@ -156,12 +156,12 @@
       <h1>How to Prevent <code>pull_request_target</code> Pwn Requests &amp; Script Injection</h1>
 
       <div class="answer-capsule">
-        <strong>Direct answer:</strong> Any workflow triggered on <code>pull_request_target</code> executes in the privileged context of the base repository with access to secrets and a write-capable <code>GITHUB_TOKEN</code>. Checking out <code>github.event.pull_request.head.sha</code> or interpolating <code>github.event.pull_request.title</code> inside a shell block hands full repository takeover to any external fork. Block <code>GHA011</code>, <code>GHA012</code>, and <code>GHA013</code> automatically on every PR with <code>npx runnerproof@1.1.0</code>.
+        <strong>Direct answer:</strong> Any workflow triggered on <code>pull_request_target</code> executes in the privileged context of the base repository with access to secrets and a write-capable <code>GITHUB_TOKEN</code>. Checking out <code>github.event.pull_request.head.sha</code> or interpolating <code>github.event.pull_request.title</code> inside a shell block hands full repository takeover to any external fork. Block <code>GHA011</code>, <code>GHA012</code>, and <code>GHA013</code> automatically on every PR with <code>npx runnerproof@1.1.1</code>.
       </div>
 
       <div class="meta-grid">
         <div class="meta-box"><span class="meta-label">Critical Rules</span><span class="meta-val">GHA011 · GHA012 · GHA013</span></div>
-        <div class="meta-box"><span class="meta-label">CLI Command</span><span class="meta-val">npx runnerproof@1.1.0</span></div>
+        <div class="meta-box"><span class="meta-label">CLI Command</span><span class="meta-val">npx runnerproof@1.1.1</span></div>
         <div class="meta-box"><span class="meta-label">GitHub Action</span><span class="meta-val">oriancy/runnerproof@v1</span></div>
         <div class="meta-box"><span class="meta-label">Execution</span><span class="meta-val">100% local · 0 uploads</span></div>
       </div>
@@ -210,14 +210,14 @@ jobs:
 
       <h2>2. Scan All Repositories Locally Before Attackers Do</h2>
       <pre class="cli-box"><code># Audit current repository workflows (free MIT CLI)
-npx runnerproof@1.1.0 . --fail-on error
+npx runnerproof@1.1.1 . --fail-on error
 
 # Audit an entire directory of organization repositories (Team Pro)
-npx runnerproof@1.1.0 ./org-repos --repos-dir --format markdown --out ./pwn-audit.md \
+npx runnerproof@1.1.1 ./org-repos --repos-dir --format markdown --out ./pwn-audit.md \
   --license-key "$RUNNERPROOF_LICENSE_KEY"
 
 # Output SARIF 2.1.0 for GitHub Code Scanning PR annotations (Pro)
-npx runnerproof@1.1.0 . --format sarif --out runnerproof.sarif \
+npx runnerproof@1.1.1 . --format sarif --out runnerproof.sarif \
   --license-key "$RUNNERPROOF_LICENSE_KEY"</code></pre>
 
       <h2>3. Block Pwn Requests on Every PR With GitHub Actions</h2>

@@ -156,12 +156,12 @@
       <h1>GitHub Actions OIDC Hardening: Eliminate Static Cloud Keys &amp; Over-Scoped Tokens</h1>
 
       <div class="answer-capsule">
-        <strong>Direct answer:</strong> Migrating from static <code>AWS_SECRET_ACCESS_KEY</code> secrets to GitHub Actions OIDC still leaves production exposed if you put <code>id-token: write</code> at workflow top-level or leave third-party actions unpinned. Run <code>npx runnerproof@1.1.0 . --fail-on error</code> offline to catch <code>GHA022</code> (global OIDC), <code>GHA023</code> (static cloud keys), <code>GHA017</code> (missing top-level <code>permissions: {}</code>), and <code>GHA001</code> (unpinned actions) before merge.
+        <strong>Direct answer:</strong> Migrating from static <code>AWS_SECRET_ACCESS_KEY</code> secrets to GitHub Actions OIDC still leaves production exposed if you put <code>id-token: write</code> at workflow top-level or leave third-party actions unpinned. Run <code>npx runnerproof@1.1.1 . --fail-on error</code> offline to catch <code>GHA022</code> (global OIDC), <code>GHA023</code> (static cloud keys), <code>GHA017</code> (missing top-level <code>permissions: {}</code>), and <code>GHA001</code> (unpinned actions) before merge.
       </div>
 
       <div class="meta-grid">
         <div class="meta-box"><span class="meta-label">Core Rules</span><span class="meta-val">GHA001 · GHA017 · GHA022 · GHA023</span></div>
-        <div class="meta-box"><span class="meta-label">CLI Command</span><span class="meta-val">npx runnerproof@1.1.0</span></div>
+        <div class="meta-box"><span class="meta-label">CLI Command</span><span class="meta-val">npx runnerproof@1.1.1</span></div>
         <div class="meta-box"><span class="meta-label">GitHub Action</span><span class="meta-val">oriancy/runnerproof@v1</span></div>
         <div class="meta-box"><span class="meta-label">SOC 2 / CRA</span><span class="meta-val">CC6.1 · CC8.1 · SLSA L2</span></div>
       </div>
@@ -221,15 +221,15 @@ jobs:
         </div>
       </div>
 
-      <h2>2. Audit &amp; Auto-Pin Locally With <code>npx runnerproof@1.1.0</code></h2>
+      <h2>2. Audit &amp; Auto-Pin Locally With <code>npx runnerproof@1.1.1</code></h2>
       <pre class="cli-box"><code># 1. Audit all .github/workflows/*.yml offline (MIT free tier, 32 rules)
-npx runnerproof@1.1.0 . --fail-on error
+npx runnerproof@1.1.1 . --fail-on error
 
 # 2. Preview exact 40-char SHA pinning &amp; permission hardening diffs (Pro)
-npx runnerproof@1.1.0 . --fix --dry-run --license-key "$RUNNERPROOF_LICENSE_KEY"
+npx runnerproof@1.1.1 . --fix --dry-run --license-key "$RUNNERPROOF_LICENSE_KEY"
 
 # 3. Export GitHub Code Scanning SARIF 2.1.0 + SOC 2 CC8.1 Evidence Pack (Pro)
-npx runnerproof@1.1.0 . --format pack --out ./runnerproof-pack \
+npx runnerproof@1.1.1 . --format pack --out ./runnerproof-pack \
   --license-key "$RUNNERPROOF_LICENSE_KEY"</code></pre>
 
       <h2>3. Enforce OIDC &amp; SHA Pinning in CI With <code>oriancy/runnerproof@v1</code></h2>

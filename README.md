@@ -50,10 +50,10 @@ All 32 deterministic workflow rules, 2025–2026 IOC checks, the browser auditor
 
 ```bash
 # Audit all .github/workflows/*.yml locally (0 bytes uploaded)
-npx runnerproof@1.1.0 .
+npx runnerproof@1.1.1 .
 
 # Preview offline hardened YAML diff (SHA pins + least-privilege permissions)
-npx runnerproof@1.1.0 . --dry-run
+npx runnerproof@1.1.1 . --dry-run
 
 # Or install globally via Homebrew (macOS / Linux)
 brew install oriancy/tap/runnerproof
@@ -88,16 +88,16 @@ repos:
 
 ```bash
 # Activate license key locally (14-day offline grace cache)
-npx runnerproof@1.1.0 activate RNPR-XXXX-XXXX-XXXX
+npx runnerproof@1.1.1 activate RNPR-XXXX-XXXX-XXXX
 
 # Auto-pin public & private third-party actions via local git ls-remote
-npx runnerproof@1.1.0 . --fix --resolve-remote
+npx runnerproof@1.1.1 . --fix --resolve-remote
 
 # Export SARIF 2.1.0 for GitHub Code Scanning
-npx runnerproof@1.1.0 . --format sarif --out runnerproof.sarif --fail-on error
+npx runnerproof@1.1.1 . --format sarif --out runnerproof.sarif --fail-on error
 
 # Export tamper-evident Auditor Evidence Pack (Markdown + CSV + SARIF + JSON + MANIFEST.sha256)
-npx runnerproof@1.1.0 . --format pack --out ./auditor-evidence
+npx runnerproof@1.1.1 . --format pack --out ./auditor-evidence
 ```
 
 ---

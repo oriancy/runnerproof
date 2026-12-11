@@ -161,7 +161,7 @@ describe("Site SEO Pages, Compliance Matrix & Internal Linking", () => {
     assert.ok(html.includes('<script src="/checker-ui.js"></script>'));
     assert.ok(html.includes("Load vulnerable example"));
     assert.ok(html.includes("Load hardened example"));
-    assert.ok(html.includes("npx runnerproof@1.1.0"));
+    assert.ok(html.includes("npx runnerproof@1.1.1"));
     assert.ok(html.includes("uses: oriancy/runnerproof@v1"));
     assert.ok(html.includes('href="/go/pro"'));
     assert.ok(html.includes('href="/go/team"'));

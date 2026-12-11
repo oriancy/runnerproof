@@ -1,7 +1,7 @@
 import { Finding, MultiAuditResult } from "../engine/types";
 import { RULE_CATALOG } from "../rules/catalog";
 
-export const RUNNERPROOF_VERSION = "1.1.0";
+export const RUNNERPROOF_VERSION = "1.1.1";
 export const RUNNERPROOF_INFO_URI = "https://runnerproof.oriancy.com/";
 
 /**

@@ -9,7 +9,7 @@ Repository: https://github.com/oriancy/runnerproof
 
 ## Installation & Quickstart (Zero-Egress)
 
-- **npx (Node.js >= 20, zero runtime deps):** `npx runnerproof@1.1.0 .` (or `npx runnerproof@1.1.0 . --dry-run`)
+- **npx (Node.js >= 20, zero runtime deps):** `npx runnerproof@1.1.1 .` (or `npx runnerproof@1.1.1 . --dry-run`)
 - **Homebrew (macOS / Linux):** `brew install oriancy/tap/runnerproof`
 - **GitHub Action (Node 20 native):** `uses: oriancy/runnerproof@v1` (pin to full 40-char commit SHA in production)
 - **Browser Scanner (0 bytes uploaded, 0 OAuth):** https://runnerproof.oriancy.com/
@@ -42,7 +42,7 @@ Repository: https://github.com/oriancy/runnerproof
 
 ## Transparent Pricing (One-Time via Polar.sh — No Subscription)
 
-- **Free Browser Auditor & MIT CLI ($0)**: https://runnerproof.oriancy.com/ — All 32 deterministic rules (`GHA001–GHA032`), `npx runnerproof@1.1.0 .`, 2025–2026 IOC scanner, blast-radius matrix, offline YAML hardening diff, and SHA-256 JSON summary export. Zero login, zero email gate.
+- **Free Browser Auditor & MIT CLI ($0)**: https://runnerproof.oriancy.com/ — All 32 deterministic rules (`GHA001–GHA032`), `npx runnerproof@1.1.1 .`, 2025–2026 IOC scanner, blast-radius matrix, offline YAML hardening diff, and SHA-256 JSON summary export. Zero login, zero email gate.
 - **RunnerProof Pro — Solo CI/CD Auditor & CLI ($49 one-time)**: https://runnerproof.oriancy.com/go/pro (Polar checkout: https://buy.polar.sh/polar_cl_R1Dv8vy1a8cYwpaF0p3oyocRHiqEk0jpfm6Cu1Jpv4n) — 3 machine activations (`RNPR-*`), downloadable zero-dep `runnerproof-cli`, local exact SHA auto-pinner (`--fix --resolve-remote` via `git ls-remote`), SARIF 2.1.0 export, Auditor Markdown & anti-injection CSV dossiers, and `MANIFEST.sha256` seals.
 - **RunnerProof Team — Org CI/CD Auditor & CRA/SOC 2 Pack ($99 one-time)**: https://runnerproof.oriancy.com/go/team (Polar checkout: https://buy.polar.sh/polar_cl_0hOgebsvGIL4pPcvVWDS0m5LC7EIFxrVRcalc416Y0j) — 15 machine activations across workstations & CI runners, multi-repo `--repos-dir` org audits, GitHub Org SHA policy checklist, Renovate/Dependabot 7-day anti-worm cooldown configs, SOC 2 CC8.1 / EU CRA Art. 14 crosswalk, RFP security answers, and SARIF PR Gate workflow.
 
