@@ -43,7 +43,7 @@
         "",
         "## 5. Offline CLI & CI Gate Quickstart",
         "```bash",
-        "npx @oriancy/stackguard-cli . --fail-on error",
+        "npx @oriancy/stackguard . --fail-on error",
         "# Pro exports: SARIF 2.1.0 + SOC 2 / ISO 27001 / DORA Markdown + SHA-256 manifest",
         "stackguard-cli . --sarif-out stackguard.sarif --markdown-out stackguard-compliance.md --fail-on error",
         "```",
