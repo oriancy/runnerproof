@@ -33,6 +33,120 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="alternate" type="application/rss+xml" title="RunnerProof RSS Feed" href="https://runnerproof.oriancy.com/rss.xml" />
     <link rel="stylesheet" href="/styles.css" />
+    <style>
+      .autofix-bar {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px;
+        margin: 12px 0 14px;
+        padding: 12px 14px;
+        background: var(--surface-alt);
+        border: 1px solid var(--border);
+        border-radius: 4px;
+      }
+      .autofix-bundle-link {
+        margin-left: auto;
+        font-size: 0.82rem;
+        color: var(--navy);
+        font-weight: 600;
+        text-decoration: none;
+        border-bottom: 1px solid var(--border);
+      }
+      .autofix-bundle-link:hover {
+        color: var(--navy-hover);
+        border-bottom-color: var(--navy-hover);
+      }
+      .autofix-diff-panel {
+        margin: 0 0 16px;
+        border: 1px solid var(--border);
+        border-radius: 4px;
+        background: var(--surface);
+        overflow: hidden;
+      }
+      .autofix-diff-head {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        padding: 10px 14px;
+        background: var(--surface-alt);
+        border-bottom: 1px solid var(--border);
+        font-size: 0.86rem;
+      }
+      .autofix-diff-scroll {
+        overflow-x: auto;
+        max-height: 360px;
+        overflow-y: auto;
+        font-family: var(--mono);
+        font-size: 0.79rem;
+        line-height: 1.5;
+      }
+      .diff-line {
+        display: flex;
+        gap: 10px;
+        padding: 1px 12px;
+        white-space: pre;
+        border-left: 3px solid transparent;
+      }
+      .diff-line-sign {
+        flex: 0 0 14px;
+        user-select: none;
+        font-weight: 700;
+      }
+      .diff-line-ctx {
+        color: var(--ink-muted);
+      }
+      .diff-line-del {
+        color: var(--crimson);
+        background: var(--crimson-bg);
+        border-left-color: var(--crimson);
+      }
+      .diff-line-add {
+        color: var(--green);
+        background: var(--green-bg);
+        border-left-color: var(--green);
+      }
+      .autofix-banner {
+        margin: 0 0 14px;
+        padding: 10px 14px;
+        border: 1px solid var(--green);
+        border-left: 4px solid var(--green);
+        border-radius: 4px;
+        background: var(--green-bg);
+        color: var(--ink);
+        font-size: 0.88rem;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+      }
+      @media (max-width: 600px) {
+        .autofix-bar {
+          flex-direction: column;
+          align-items: stretch;
+        }
+        .autofix-bar .btn {
+          width: 100%;
+          text-align: center;
+        }
+        .autofix-bundle-link {
+          margin-left: 0;
+        }
+      }
+      @media print {
+        .site-header,
+        .site-footer,
+        .checker-toolbar,
+        .drop-zone,
+        .scanner-actions,
+        .autofix-bar {
+          display: none !important;
+        }
+      }
+    </style>
     <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -186,6 +300,9 @@
             <button type="button" class="btn btn-primary btn-sm" id="load-vulnerable-btn">
               Load vulnerable example
             </button>
+            <button type="button" class="btn btn-secondary btn-sm" id="load-ioc-btn">
+              Load CVE-2025-30066 IOC
+            </button>
             <button type="button" class="btn btn-secondary btn-sm" id="load-hardened-btn">
               Load hardened example
             </button>
@@ -240,6 +357,30 @@
           </div>
           <span class="finding-meta">Auto-updates as you edit · Powered by RunnerProof v1.1.0</span>
         </div>
+
+        <div class="autofix-bar" id="checker-autofix-bar" role="group" aria-label="Local Auto-Fix Diff and SARIF Exports">
+          <button type="button" id="checker-preview-diff" class="btn btn-secondary btn-sm">
+            Preview Auto-Fix Diff
+          </button>
+          <button type="button" id="checker-apply-fix" class="btn btn-green btn-sm">
+            Apply &amp; Re-Scan (&rarr; 100/100)
+          </button>
+          <button type="button" id="checker-copy-fixed" class="btn btn-secondary btn-sm">
+            Copy Hardened Workflow
+          </button>
+          <button type="button" id="checker-download-sarif" class="btn btn-secondary btn-sm">
+            Download SARIF 2.1.0
+          </button>
+          <button type="button" id="checker-print-report" class="btn btn-secondary btn-sm">
+            Print Audit Report
+          </button>
+          <a class="autofix-bundle-link" href="/go/quartet" rel="noopener">
+            DevSecOps Quartet Bundle (-20%) &rarr;
+          </a>
+        </div>
+
+        <div id="checker-autofix-banner" hidden></div>
+        <div id="checker-diff-panel" class="autofix-diff-panel" hidden aria-live="polite"></div>
 
         <div id="checker-results" aria-live="polite"></div>
       </section>

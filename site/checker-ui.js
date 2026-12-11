@@ -70,7 +70,7 @@ jobs:
           persist-credentials: false
 
       - name: Setup Node.js (SHA-pinned)
-        uses: actions/setup-node@39370e3970a6d050c480ffad7ff0ed4d3fdee5af # v4.1.0
+        uses: actions/setup-node@39370e3970a6d050c480ffad4ff0ed4d3fdee5af # v4.1.0
         with:
           node-version: "22"
 
@@ -152,17 +152,133 @@ jobs:
   const fileInputEl = document.getElementById("checker-file-input");
   const dropZoneEl = document.getElementById("checker-drop-zone");
   const loadVulnBtn = document.getElementById("load-vulnerable-btn");
+  const loadIocBtn = document.getElementById("load-ioc-btn");
   const loadHardenedBtn = document.getElementById("load-hardened-btn");
   const clearBtn = document.getElementById("clear-yaml-btn");
   const scanBtn = document.getElementById("checker-scan-btn");
   const downloadJsonBtn = document.getElementById("checker-download-json");
+  const previewDiffBtn = document.getElementById("checker-preview-diff");
+  const applyFixBtn = document.getElementById("checker-apply-fix");
+  const copyFixedBtn = document.getElementById("checker-copy-fixed");
+  const downloadSarifBtn = document.getElementById("checker-download-sarif");
+  const printReportBtn = document.getElementById("checker-print-report");
+  const diffPanelEl = document.getElementById("checker-diff-panel");
+  const bannerEl = document.getElementById("checker-autofix-banner");
   const resultsEl = document.getElementById("checker-results");
   const statusEl = document.getElementById("checker-status");
 
   if (!yamlEl || !resultsEl) return;
 
   let lastAudit = null;
+  let lastFix = null;
+  let prevYaml = null;
+  let diffOpen = false;
   let debounceTimer = null;
+
+  function domEl(tag, className, text) {
+    const node = document.createElement(tag);
+    if (className) node.className = className;
+    if (typeof text === "string") node.textContent = text;
+    return node;
+  }
+
+  function renderDiffPanel(audit, fix) {
+    if (!diffPanelEl) return;
+    diffPanelEl.textContent = "";
+    if (!diffOpen || !fix || !fix.changed) {
+      diffPanelEl.hidden = true;
+      return;
+    }
+    const projected = rp.auditWorkflowYaml(fix.patched, fix.file);
+    const head = domEl("div", "autofix-diff-head");
+    head.appendChild(
+      domEl(
+        "strong",
+        "",
+        "Auto-Fix Diff (" +
+          fix.file +
+          ") · " +
+          audit.totals.averageScore +
+          "/100 \u2192 " +
+          projected.score +
+          "/100 (" +
+          fix.changes.length +
+          " deterministic fixes)"
+      )
+    );
+    const closeBtn = domEl("button", "btn btn-secondary btn-sm", "Hide Diff");
+    closeBtn.setAttribute("type", "button");
+    closeBtn.addEventListener("click", () => {
+      diffOpen = false;
+      diffPanelEl.hidden = true;
+      if (previewDiffBtn) previewDiffBtn.textContent = "Preview Auto-Fix Diff";
+    });
+    head.appendChild(closeBtn);
+    diffPanelEl.appendChild(head);
+
+    const scroll = domEl("div", "autofix-diff-scroll");
+    for (const dl of fix.diffLines || []) {
+      const cls =
+        dl.type === "added"
+          ? "diff-line diff-line-add"
+          : dl.type === "removed"
+            ? "diff-line diff-line-del"
+            : "diff-line diff-line-ctx";
+      const sign = dl.type === "added" ? "+" : dl.type === "removed" ? "-" : " ";
+      const row = domEl("div", cls);
+      row.appendChild(domEl("span", "diff-line-sign", sign));
+      row.appendChild(domEl("span", "", dl.text));
+      scroll.appendChild(row);
+    }
+    diffPanelEl.appendChild(scroll);
+    diffPanelEl.hidden = false;
+  }
+
+  function updateAutofixControls(audit, raw, fileLabel) {
+    lastFix = raw.trim() && rp.autoFixWorkflow ? rp.autoFixWorkflow(raw, fileLabel) : null;
+    const canFix = !!(lastFix && lastFix.changed);
+    if (previewDiffBtn) {
+      previewDiffBtn.disabled = !canFix;
+      previewDiffBtn.textContent = diffOpen && canFix ? "Hide Auto-Fix Diff" : "Preview Auto-Fix Diff";
+    }
+    if (applyFixBtn) applyFixBtn.disabled = !canFix;
+    if (copyFixedBtn) copyFixedBtn.disabled = !raw.trim();
+    if (downloadSarifBtn) downloadSarifBtn.disabled = !audit;
+    renderDiffPanel(audit, lastFix);
+  }
+
+  function showAppliedBanner(beforeScore, afterScore, count) {
+    if (!bannerEl) return;
+    bannerEl.textContent = "";
+    bannerEl.className = "autofix-banner";
+    bannerEl.appendChild(
+      domEl(
+        "span",
+        "",
+        "Applied " +
+          count +
+          " CI/CD security fixes locally: " +
+          beforeScore +
+          "/100 \u2192 " +
+          afterScore +
+          "/100 (0 bytes uploaded)."
+      )
+    );
+    if (prevYaml !== null) {
+      const undoBtn = domEl("button", "btn btn-secondary btn-sm", "Undo Fix");
+      undoBtn.setAttribute("type", "button");
+      undoBtn.addEventListener("click", () => {
+        if (prevYaml !== null) {
+          yamlEl.value = prevYaml;
+          prevYaml = null;
+          bannerEl.hidden = true;
+          runCheck();
+        }
+      });
+      bannerEl.appendChild(undoBtn);
+    }
+    bannerEl.hidden = false;
+  }
 
   function escapeHtml(str) {
     return String(str)
@@ -236,6 +352,7 @@ jobs:
 
     if (!raw.trim()) {
       lastAudit = null;
+      updateAutofixControls(null, "", fileLabel);
       resultsEl.innerHTML =
         '<div class="card"><p class="finding-msg" style="margin:0;">Paste a GitHub Actions workflow YAML above, drop a <code>.yml</code> file, or click <strong>Load vulnerable example</strong> / <strong>Load hardened example</strong> to run an instant 100% local audit.</p></div>';
       if (statusEl) statusEl.textContent = "Waiting for workflow YAML · 0 bytes uploaded.";
@@ -248,6 +365,7 @@ jobs:
     lastAudit = audit;
 
     renderAudit(audit, raw, elapsedMs);
+    updateAutofixControls(audit, raw, fileLabel);
     if (statusEl) {
       statusEl.textContent = `Audited locally in ${elapsedMs} ms · 0 bytes sent · SHA-256 ${(audit.sha256 || "").slice(0, 12)}…`;
     }
@@ -355,6 +473,9 @@ jobs:
   }
 
   function loadPreset(preset) {
+    prevYaml = null;
+    diffOpen = false;
+    if (bannerEl) bannerEl.hidden = true;
     yamlEl.value = preset.content;
     if (filenameEl) filenameEl.value = preset.file;
     runCheck();
@@ -363,11 +484,72 @@ jobs:
   if (loadVulnBtn) {
     loadVulnBtn.addEventListener("click", () => loadPreset(VULNERABLE_EXAMPLE));
   }
+  if (loadIocBtn && rp.WORKFLOW_EXAMPLES && rp.WORKFLOW_EXAMPLES.supplyChainIoc) {
+    loadIocBtn.addEventListener("click", () => loadPreset(rp.WORKFLOW_EXAMPLES.supplyChainIoc));
+  }
   if (loadHardenedBtn) {
     loadHardenedBtn.addEventListener("click", () => loadPreset(HARDENED_EXAMPLE));
   }
+  if (previewDiffBtn) {
+    previewDiffBtn.addEventListener("click", () => {
+      if (!lastFix || !lastFix.changed || !lastAudit) return;
+      diffOpen = !diffOpen;
+      previewDiffBtn.textContent = diffOpen ? "Hide Auto-Fix Diff" : "Preview Auto-Fix Diff";
+      renderDiffPanel(lastAudit, lastFix);
+    });
+  }
+  if (applyFixBtn) {
+    applyFixBtn.addEventListener("click", async () => {
+      if (!lastFix || !lastFix.changed || !lastAudit) return;
+      const beforeScore = lastAudit.totals.averageScore;
+      const count = lastFix.changes.length;
+      prevYaml = yamlEl.value;
+      yamlEl.value = lastFix.patched;
+      diffOpen = false;
+      await runCheck();
+      const afterScore = lastAudit ? lastAudit.totals.averageScore : 100;
+      showAppliedBanner(beforeScore, afterScore, count);
+    });
+  }
+  if (copyFixedBtn) {
+    copyFixedBtn.addEventListener("click", async () => {
+      const out = lastFix && lastFix.changed ? lastFix.patched : yamlEl.value;
+      if (!out.trim()) return;
+      const orig = copyFixedBtn.textContent;
+      try {
+        await navigator.clipboard.writeText(out);
+        copyFixedBtn.textContent = "Copied!";
+      } catch (_e) {
+        copyFixedBtn.textContent = "Copy failed";
+      }
+      setTimeout(() => {
+        copyFixedBtn.textContent = orig;
+      }, 1600);
+    });
+  }
+  if (downloadSarifBtn) {
+    downloadSarifBtn.addEventListener("click", () => {
+      if (!lastAudit || !rp.exportSarif210) return;
+      const sarif = rp.exportSarif210(lastAudit);
+      downloadBlob(
+        "runnerproof-report.sarif",
+        JSON.stringify(sarif, null, 2),
+        "application/sarif+json;charset=utf-8"
+      );
+    });
+  }
+  if (printReportBtn) {
+    printReportBtn.addEventListener("click", () => {
+      if (typeof window !== "undefined" && typeof window.print === "function") {
+        window.print();
+      }
+    });
+  }
   if (clearBtn) {
     clearBtn.addEventListener("click", () => {
+      prevYaml = null;
+      diffOpen = false;
+      if (bannerEl) bannerEl.hidden = true;
       yamlEl.value = "";
       runCheck();
       yamlEl.focus();
@@ -378,6 +560,7 @@ jobs:
   }
 
   yamlEl.addEventListener("input", () => {
+    if (bannerEl) bannerEl.hidden = true;
     clearTimeout(debounceTimer);
     debounceTimer = setTimeout(runCheck, 220);
   });
