@@ -346,6 +346,7 @@ export function autoFixWorkflow(
   let currentJobHasTimeout = true;
   let currentJobNeedsEnv = false;
   let currentJobHasEnv = false;
+  let currentJobHasPerms = false;
   let currentJobName = "";
   let inRunBlock = false;
   let runBlockIndent = -1;
@@ -498,6 +499,7 @@ export function autoFixWorkflow(
       // Look ahead for timeout-minutes and environment in this job
       currentJobHasTimeout = false;
       currentJobHasEnv = false;
+      currentJobHasPerms = false;
       currentJobNeedsEnv = /(?:deploy|release|publish|prod)/i.test(currentJobName);
       for (let k = idx + 1; k < origLines.length; k++) {
         const l = origLines[k];
@@ -506,6 +508,7 @@ export function autoFixWorkflow(
         if (ind <= 2) break;
         if (ind === 4 && /^timeout-minutes\s*:/.test(l.trim())) currentJobHasTimeout = true;
         if (ind === 4 && /^environment\s*:/.test(l.trim())) currentJobHasEnv = true;
+        if (ind === 4 && /^permissions\s*:/.test(l.trim())) currentJobHasPerms = true;
       }
       out.push(line);
       continue;
@@ -548,11 +551,20 @@ export function autoFixWorkflow(
           after: "environment: production",
         });
       }
-      if (isReleaseWorkflow && currentJobNeedsEnv) {
+      // Never emit a second `permissions:` key on a job that already declares one (duplicate key = invalid workflow).
+      if (isReleaseWorkflow && currentJobNeedsEnv && !currentJobHasPerms) {
         out.push(`${jobPropPad}permissions:`);
         out.push(`${jobPropPad}  contents: read`);
         out.push(`${jobPropPad}  id-token: write`);
         out.push(`${jobPropPad}  attestations: write`);
+        currentJobHasPerms = true;
+        changes.push({
+          ruleId: "GHA030",
+          line: lineNo,
+          description: `Scope '${currentJobName}' job permissions to contents: read + OIDC provenance (id-token/attestations: write)`,
+          before: "(missing job permissions)",
+          after: "permissions: contents: read, id-token: write, attestations: write",
+        });
       }
       continue;
     }
