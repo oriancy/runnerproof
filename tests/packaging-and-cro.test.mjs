@@ -33,6 +33,10 @@ test("site/index.html includes live Preview Pro Output, Expense Email, compariso
   assert.ok(html.includes("mailto:?subject="), "Expense Email uses pre-filled mailto:");
   assert.ok(!html.includes("StackBlueprint storefront"), "no confusing StackBlueprint storefront label");
   assert.ok(!html.includes("upload-sarif@v3"), "no unpinned upload-sarif@v3 in site snippets");
+  assert.ok(html.includes("FOUNDING") && html.includes("$111.20") && html.includes("$39.20"), "index.html displays FOUNDING -20% launch promo");
+  assert.ok(html.includes("https://stackguard.oriancy.com/checker.html"), "index.html cross-links to StackGuard checker");
+  const checker = fs.readFileSync(path.join(ROOT, "site", "checker.html"), "utf8");
+  assert.ok(checker.includes("FOUNDING") && checker.includes("https://stackguard.oriancy.com/checker.html"), "checker.html includes FOUNDING promo and StackGuard checker cross-link");
 
   const pkg = JSON.parse(fs.readFileSync(path.join(ROOT, "package.json"), "utf8"));
   assert.equal(pkg.author, "Oriancy");
